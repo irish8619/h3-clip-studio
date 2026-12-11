@@ -1,0 +1,1723 @@
+{
+  "workflow": {
+    "id": "e8311a9b-8559-4d7b-a58f-a9b4c35d2363",
+    "revision": 0,
+    "last_node_id": 1500,
+    "last_link_id": 29,
+    "nodes": [
+      {
+        "id": 401,
+        "type": "UNETLoader",
+        "pos": [
+          0,
+          0
+        ],
+        "size": [
+          390,
+          110
+        ],
+        "flags": {},
+        "order": 0,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "MODEL",
+            "type": "MODEL",
+            "links": [
+              1
+            ]
+          }
+        ],
+        "title": "1 - Fused Ref2VA model (no extra turbo LoRA)",
+        "properties": {
+          "Node name for S&R": "UNETLoader"
+        },
+        "widgets_values": [
+          "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors",
+          "default"
+        ],
+        "widgets_values_named": {
+          "unet_name": "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      {
+        "id": 398,
+        "type": "CLIPLoader",
+        "pos": [
+          0,
+          160
+        ],
+        "size": [
+          390,
+          130
+        ],
+        "flags": {},
+        "order": 1,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "CLIP",
+            "type": "CLIP",
+            "links": [
+              9
+            ]
+          }
+        ],
+        "title": "H3 Qwen encoder",
+        "properties": {
+          "Node name for S&R": "CLIPLoader"
+        },
+        "widgets_values": [
+          "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+          "minimax",
+          "default"
+        ],
+        "widgets_values_named": {
+          "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      {
+        "id": 399,
+        "type": "VAELoader",
+        "pos": [
+          0,
+          340
+        ],
+        "size": [
+          390,
+          85
+        ],
+        "flags": {},
+        "order": 2,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "VAE",
+            "type": "VAE",
+            "links": [
+              10,
+              25
+            ]
+          }
+        ],
+        "title": "Official FP16 video VAE",
+        "properties": {
+          "Node name for S&R": "VAELoader"
+        },
+        "widgets_values": [
+          "minimax_h3_video_vae_fp16.safetensors"
+        ],
+        "widgets_values_named": {
+          "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+        }
+      },
+      {
+        "id": 400,
+        "type": "VAELoader",
+        "pos": [
+          0,
+          480
+        ],
+        "size": [
+          390,
+          85
+        ],
+        "flags": {},
+        "order": 3,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "VAE",
+            "type": "VAE",
+            "links": [
+              11,
+              27
+            ]
+          }
+        ],
+        "title": "Audio VAE",
+        "properties": {
+          "Node name for S&R": "VAELoader"
+        },
+        "widgets_values": [
+          "minimax_h3_audio_vae_fp32.safetensors"
+        ],
+        "widgets_values_named": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      {
+        "id": 434,
+        "type": "MiniMaxChunkFeedForward",
+        "pos": [
+          450,
+          0
+        ],
+        "size": [
+          310,
+          132
+        ],
+        "flags": {},
+        "order": 9,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "model",
+            "type": "MODEL",
+            "link": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "model",
+            "type": "MODEL",
+            "links": [
+              2
+            ]
+          }
+        ],
+        "title": "Author VRAM option - chunk FF",
+        "properties": {
+          "Node name for S&R": "MiniMaxChunkFeedForward"
+        },
+        "widgets_values": [
+          4,
+          2048
+        ],
+        "widgets_values_named": {
+          "chunks": 4,
+          "seq_threshold": 2048
+        }
+      },
+      {
+        "id": 433,
+        "type": "MiniMaxLowVRAMAttention",
+        "pos": [
+          450,
+          180
+        ],
+        "size": [
+          310,
+          120
+        ],
+        "flags": {},
+        "order": 11,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "model",
+            "type": "MODEL",
+            "link": 2
+          }
+        ],
+        "outputs": [
+          {
+            "name": "model",
+            "type": "MODEL",
+            "links": [
+              3
+            ]
+          }
+        ],
+        "title": "Author VRAM option - head chunks",
+        "properties": {
+          "Node name for S&R": "MiniMaxLowVRAMAttention"
+        },
+        "widgets_values": [
+          4
+        ],
+        "widgets_values_named": {
+          "head_chunks": 4
+        }
+      },
+      {
+        "id": 1475,
+        "type": "MiniMaxH3SigmaShift",
+        "pos": [
+          450,
+          340
+        ],
+        "size": [
+          310,
+          132
+        ],
+        "flags": {},
+        "order": 13,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "model",
+            "type": "MODEL",
+            "link": 3
+          }
+        ],
+        "outputs": [
+          {
+            "name": "MODEL",
+            "type": "MODEL",
+            "links": [
+              15,
+              17
+            ]
+          }
+        ],
+        "title": "Author shifts - fused turbo",
+        "properties": {
+          "Node name for S&R": "MiniMaxH3SigmaShift"
+        },
+        "widgets_values": [
+          12,
+          3
+        ],
+        "widgets_values_named": {
+          "shift_video": 12,
+          "shift_audio": 3
+        }
+      },
+      {
+        "id": 123,
+        "type": "LoadImage",
+        "pos": [
+          0,
+          700
+        ],
+        "size": [
+          390,
+          400
+        ],
+        "flags": {},
+        "order": 4,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "links": [
+              4,
+              12
+            ]
+          },
+          {
+            "name": "MASK",
+            "type": "MASK",
+            "links": []
+          }
+        ],
+        "title": "2 - <Picture 1> public two-person photo",
+        "properties": {
+          "Node name for S&R": "LoadImage"
+        },
+        "widgets_values": [
+          "Two-person portrait - full frame.png",
+          "image"
+        ],
+        "widgets_values_named": {
+          "image": "Two-person portrait - full frame.png",
+          "upload": "image"
+        }
+      },
+      {
+        "id": 250,
+        "type": "VHS_LoadVideo",
+        "pos": [
+          450,
+          700
+        ],
+        "size": [
+          390,
+          460
+        ],
+        "flags": {},
+        "order": 5,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "meta_batch",
+            "shape": 7,
+            "type": "VHS_BatchManager",
+            "link": null
+          },
+          {
+            "name": "vae",
+            "shape": 7,
+            "type": "VAE",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "links": [
+              5,
+              13
+            ]
+          },
+          {
+            "name": "frame_count",
+            "type": "INT",
+            "links": []
+          },
+          {
+            "name": "audio",
+            "type": "AUDIO",
+            "links": [
+              6,
+              14
+            ]
+          },
+          {
+            "name": "video_info",
+            "type": "VHS_VIDEOINFO",
+            "links": []
+          }
+        ],
+        "title": "3 - <Video 1> + <Audio 1> prior clip",
+        "properties": {
+          "Node name for S&R": "VHS_LoadVideo"
+        },
+        "widgets_values": {
+          "video": "Two-person reference.mp4",
+          "force_rate": 24,
+          "custom_width": 0,
+          "custom_height": 768,
+          "frame_load_cap": 124,
+          "skip_first_frames": 0,
+          "select_every_nth": 1,
+          "format": "H3",
+          "choose video to upload": "image",
+          "videopreview": {
+            "hidden": false,
+            "paused": false,
+            "params": {
+              "filename": "Two-person reference.mp4",
+              "type": "input",
+              "format": "video/mp4",
+              "force_rate": 24,
+              "custom_width": 0,
+              "custom_height": 0,
+              "frame_load_cap": 124,
+              "skip_first_frames": 0,
+              "select_every_nth": 1
+            }
+          }
+        },
+        "widgets_values_named": {
+          "video": "Two-person reference.mp4",
+          "force_rate": 24,
+          "custom_width": 0,
+          "custom_height": 768,
+          "frame_load_cap": 124,
+          "skip_first_frames": 0,
+          "select_every_nth": 1,
+          "format": "H3",
+          "choose video to upload": "image",
+          "videopreview": {
+            "hidden": false,
+            "paused": false,
+            "params": {
+              "filename": "Two-person reference.mp4",
+              "type": "input",
+              "format": "video/mp4",
+              "force_rate": 24,
+              "custom_width": 0,
+              "custom_height": 0,
+              "frame_load_cap": 124,
+              "skip_first_frames": 0,
+              "select_every_nth": 1
+            }
+          }
+        }
+      },
+      {
+        "id": 1061,
+        "type": "H3PromptReferenceInputs",
+        "pos": [
+          900,
+          700
+        ],
+        "size": [
+          300,
+          180
+        ],
+        "flags": {},
+        "order": 10,
+        "mode": 0,
+        "inputs": [
+          {
+            "label": "<Picture 1>",
+            "name": "pictures.<Picture 1>",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": 4
+          },
+          {
+            "label": "<Picture 2>",
+            "name": "pictures.<Picture 2>",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": null
+          },
+          {
+            "label": "<Picture 3>",
+            "name": "pictures.<Picture 3>",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": null
+          },
+          {
+            "label": "<Picture 4>",
+            "name": "pictures.<Picture 4>",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": null
+          },
+          {
+            "label": "<Video 1>",
+            "name": "videos.<Video 1>",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": 5
+          },
+          {
+            "label": "<Audio 1>",
+            "name": "audios.<Audio 1>",
+            "shape": 7,
+            "type": "AUDIO",
+            "link": 6
+          }
+        ],
+        "outputs": [
+          {
+            "name": "references",
+            "type": "H3_PROMPT_REFERENCES",
+            "links": [
+              7
+            ]
+          }
+        ],
+        "title": "Reference previews / prompt tokens",
+        "properties": {
+          "Node name for S&R": "H3PromptReferenceInputs"
+        }
+      },
+      {
+        "id": 806,
+        "type": "H3PromptIDE",
+        "pos": [
+          900,
+          0
+        ],
+        "size": [
+          700,
+          650
+        ],
+        "flags": {},
+        "order": 12,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "references",
+            "shape": 7,
+            "type": "H3_PROMPT_REFERENCES",
+            "link": 7
+          }
+        ],
+        "outputs": [
+          {
+            "name": "text",
+            "type": "STRING",
+            "links": [
+              8
+            ]
+          }
+        ],
+        "title": "4 - Edit full reference prompt",
+        "properties": {
+          "Node name for S&R": "H3PromptIDE",
+          "h3_prompt_ide_mode": "ref2va",
+          "h3_prompt_ide_duration": 5.167,
+          "h3_prompt_ide_references_open": true,
+          "h3_prompt_ide_structure_open": true,
+          "h3_prompt_ide_font_size": 14
+        },
+        "widgets_values": [
+          "subject_definitions:\n<Picture 1> shows the two adults whose appearance and clothing are preserved.\n<Video 1> is the reference for the same two adults, their motion, timing, framing and environment.\n<Audio 1> is the soundtrack paired with <Video 1>.\n\nsummary:\n[video editing + reference generation + audio reference] A calm cinematic remix of <Video 1>, with both adults retaining the appearance in <Picture 1>. Preserve the two-person composition and natural movement; change the atmosphere to warm golden-hour light.\n\nretention_analysis:\n<Picture 1>: fully_preserved appearance, faces, hair and clothing of both adults.\n<Video 1>: partially_preserved motion, timing, camera framing and environment; warm the lighting naturally.\n<Audio 1>: reference for the quiet environmental ambience, without adding dialogue.\n\ndetailed_description:\nCinematic realism with warm soft golden-hour lighting and natural skin texture.\n[Shot 1] A single continuous medium-wide shot. The two adults stay visible together, make subtle natural head and hand movements, exchange a relaxed smile, and look toward the camera. A gentle slow camera push-in. Warm soft golden-hour light, realistic skin texture, stable faces and hands, coherent background. No scene cuts or extra people.\n\noverall_soundscape:\nSoft natural ambient sound matching the reference scene. No spoken words or narration.\n\nnon_diegetic_music:\nNone."
+        ],
+        "widgets_values_named": {
+          "prompt": "subject_definitions:\n<Picture 1> shows the two adults whose appearance and clothing are preserved.\n<Video 1> is the reference for the same two adults, their motion, timing, framing and environment.\n<Audio 1> is the soundtrack paired with <Video 1>.\n\nsummary:\n[video editing + reference generation + audio reference] A calm cinematic remix of <Video 1>, with both adults retaining the appearance in <Picture 1>. Preserve the two-person composition and natural movement; change the atmosphere to warm golden-hour light.\n\nretention_analysis:\n<Picture 1>: fully_preserved appearance, faces, hair and clothing of both adults.\n<Video 1>: partially_preserved motion, timing, camera framing and environment; warm the lighting naturally.\n<Audio 1>: reference for the quiet environmental ambience, without adding dialogue.\n\ndetailed_description:\nCinematic realism with warm soft golden-hour lighting and natural skin texture.\n[Shot 1] A single continuous medium-wide shot. The two adults stay visible together, make subtle natural head and hand movements, exchange a relaxed smile, and look toward the camera. A gentle slow camera push-in. Warm soft golden-hour light, realistic skin texture, stable faces and hands, coherent background. No scene cuts or extra people.\n\noverall_soundscape:\nSoft natural ambient sound matching the reference scene. No spoken words or narration.\n\nnon_diegetic_music:\nNone."
+        }
+      },
+      {
+        "id": 5,
+        "type": "MiniMaxH3ReferenceToVideo",
+        "pos": [
+          1620,
+          0
+        ],
+        "size": [
+          400,
+          404
+        ],
+        "flags": {},
+        "order": 14,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "clip",
+            "type": "CLIP",
+            "link": 9
+          },
+          {
+            "name": "vae",
+            "shape": 7,
+            "type": "VAE",
+            "link": 10
+          },
+          {
+            "name": "audio_vae",
+            "shape": 7,
+            "type": "VAE",
+            "link": 11
+          },
+          {
+            "name": "ref_images.ref_image_0",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": 12
+          },
+          {
+            "name": "ref_images.ref_image_1",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": null
+          },
+          {
+            "name": "ref_images.ref_image_2",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": null
+          },
+          {
+            "name": "ref_images.ref_image_3",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": null
+          },
+          {
+            "name": "ref_videos.ref_video_0",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": 13
+          },
+          {
+            "name": "ref_videos.ref_video_1",
+            "shape": 7,
+            "type": "IMAGE",
+            "link": null
+          },
+          {
+            "name": "ref_video_audios.ref_video_audio_0",
+            "shape": 7,
+            "type": "AUDIO",
+            "link": 14
+          },
+          {
+            "name": "ref_video_audios.ref_video_audio_1",
+            "shape": 7,
+            "type": "AUDIO",
+            "link": null
+          },
+          {
+            "name": "ref_audios.ref_audio_0",
+            "shape": 7,
+            "type": "AUDIO",
+            "link": null
+          },
+          {
+            "name": "prompt",
+            "type": "STRING",
+            "widget": {
+              "name": "prompt"
+            },
+            "link": 8
+          }
+        ],
+        "outputs": [
+          {
+            "name": "positive",
+            "type": "CONDITIONING",
+            "links": [
+              16
+            ]
+          },
+          {
+            "name": "LATENT",
+            "type": "LATENT",
+            "links": [
+              22
+            ]
+          }
+        ],
+        "title": "5 - Photo + prior video + soundtrack reference",
+        "properties": {
+          "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+        },
+        "widgets_values": [
+          "",
+          1120,
+          768,
+          124,
+          "match"
+        ],
+        "widgets_values_named": {
+          "prompt": "",
+          "width": 1120,
+          "height": 768,
+          "length": 124,
+          "ref_image_size": "match"
+        }
+      },
+      {
+        "id": 418,
+        "type": "RandomNoise",
+        "pos": [
+          1620,
+          500
+        ],
+        "size": [
+          310,
+          132
+        ],
+        "flags": {},
+        "order": 6,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "NOISE",
+            "type": "NOISE",
+            "links": [
+              18
+            ]
+          }
+        ],
+        "title": "Seed - change for a new take",
+        "properties": {
+          "Node name for S&R": "RandomNoise"
+        },
+        "widgets_values": [
+          1234,
+          "fixed"
+        ],
+        "widgets_values_named": {
+          "noise_seed": 1234,
+          "control_after_generate": "fixed"
+        }
+      },
+      {
+        "id": 6,
+        "type": "KSamplerSelect",
+        "pos": [
+          1620,
+          680
+        ],
+        "size": [
+          310,
+          120
+        ],
+        "flags": {},
+        "order": 7,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "SAMPLER",
+            "type": "SAMPLER",
+            "links": [
+              20
+            ]
+          }
+        ],
+        "title": "Author turbo sampler",
+        "properties": {
+          "Node name for S&R": "KSamplerSelect"
+        },
+        "widgets_values": [
+          "euler"
+        ],
+        "widgets_values_named": {
+          "sampler_name": "euler"
+        }
+      },
+      {
+        "id": 7,
+        "type": "BasicScheduler",
+        "pos": [
+          1620,
+          840
+        ],
+        "size": [
+          310,
+          158
+        ],
+        "flags": {},
+        "order": 15,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "model",
+            "type": "MODEL",
+            "link": 17
+          }
+        ],
+        "outputs": [
+          {
+            "name": "SIGMAS",
+            "type": "SIGMAS",
+            "links": [
+              21
+            ]
+          }
+        ],
+        "title": "Author schedule - 8 steps",
+        "properties": {
+          "Node name for S&R": "BasicScheduler"
+        },
+        "widgets_values": [
+          "beta",
+          8,
+          1
+        ],
+        "widgets_values_named": {
+          "scheduler": "beta",
+          "steps": 8,
+          "denoise": 1
+        }
+      },
+      {
+        "id": 468,
+        "type": "BasicGuider",
+        "pos": [
+          2090,
+          0
+        ],
+        "size": [
+          310,
+          120
+        ],
+        "flags": {},
+        "order": 16,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "model",
+            "type": "MODEL",
+            "link": 15
+          },
+          {
+            "name": "conditioning",
+            "type": "CONDITIONING",
+            "link": 16
+          }
+        ],
+        "outputs": [
+          {
+            "name": "GUIDER",
+            "type": "GUIDER",
+            "links": [
+              19
+            ]
+          }
+        ],
+        "title": "Reference conditioning",
+        "properties": {
+          "Node name for S&R": "BasicGuider"
+        }
+      },
+      {
+        "id": 467,
+        "type": "SamplerCustomAdvanced",
+        "pos": [
+          2090,
+          220
+        ],
+        "size": [
+          310,
+          120
+        ],
+        "flags": {},
+        "order": 17,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "noise",
+            "type": "NOISE",
+            "link": 18
+          },
+          {
+            "name": "guider",
+            "type": "GUIDER",
+            "link": 19
+          },
+          {
+            "name": "sampler",
+            "type": "SAMPLER",
+            "link": 20
+          },
+          {
+            "name": "sigmas",
+            "type": "SIGMAS",
+            "link": 21
+          },
+          {
+            "name": "latent_image",
+            "type": "LATENT",
+            "link": 22
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output",
+            "type": "LATENT",
+            "links": [
+              23
+            ]
+          },
+          {
+            "name": "denoised_output",
+            "type": "LATENT",
+            "links": []
+          }
+        ],
+        "title": "6 - Generate remix",
+        "properties": {
+          "Node name for S&R": "SamplerCustomAdvanced"
+        }
+      },
+      {
+        "id": 1029,
+        "type": "LTXVSeparateAVLatent",
+        "pos": [
+          2460,
+          220
+        ],
+        "size": [
+          310,
+          120
+        ],
+        "flags": {},
+        "order": 18,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "av_latent",
+            "type": "LATENT",
+            "link": 23
+          }
+        ],
+        "outputs": [
+          {
+            "name": "video_latent",
+            "type": "LATENT",
+            "links": [
+              24
+            ]
+          },
+          {
+            "name": "audio_latent",
+            "type": "LATENT",
+            "links": [
+              26
+            ]
+          }
+        ],
+        "title": "Separate generated video and audio",
+        "properties": {
+          "Node name for S&R": "LTXVSeparateAVLatent"
+        }
+      },
+      {
+        "id": 189,
+        "type": "VAEDecode",
+        "pos": [
+          2810,
+          0
+        ],
+        "size": [
+          310,
+          120
+        ],
+        "flags": {},
+        "order": 19,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "samples",
+            "type": "LATENT",
+            "link": 24
+          },
+          {
+            "name": "vae",
+            "type": "VAE",
+            "link": 25
+          }
+        ],
+        "outputs": [
+          {
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "links": [
+              28
+            ]
+          }
+        ],
+        "title": "Decode generated video",
+        "properties": {
+          "Node name for S&R": "VAEDecode"
+        }
+      },
+      {
+        "id": 190,
+        "type": "VAEDecodeAudio",
+        "pos": [
+          2810,
+          220
+        ],
+        "size": [
+          310,
+          120
+        ],
+        "flags": {},
+        "order": 20,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "samples",
+            "type": "LATENT",
+            "link": 26
+          },
+          {
+            "name": "vae",
+            "type": "VAE",
+            "link": 27
+          }
+        ],
+        "outputs": [
+          {
+            "name": "AUDIO",
+            "type": "AUDIO",
+            "links": [
+              29
+            ]
+          }
+        ],
+        "title": "Decode generated audio",
+        "properties": {
+          "Node name for S&R": "VAEDecodeAudio"
+        }
+      },
+      {
+        "id": 464,
+        "type": "VHS_VideoCombine",
+        "pos": [
+          3180,
+          0
+        ],
+        "size": [
+          420,
+          334
+        ],
+        "flags": {},
+        "order": 21,
+        "mode": 0,
+        "inputs": [
+          {
+            "name": "images",
+            "type": "IMAGE",
+            "link": 28
+          },
+          {
+            "name": "audio",
+            "shape": 7,
+            "type": "AUDIO",
+            "link": 29
+          },
+          {
+            "name": "meta_batch",
+            "shape": 7,
+            "type": "VHS_BatchManager",
+            "link": null
+          },
+          {
+            "name": "vae",
+            "shape": 7,
+            "type": "VAE",
+            "link": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Filenames",
+            "type": "VHS_FILENAMES",
+            "links": []
+          }
+        ],
+        "title": "7 - Save 24 fps remix with generated audio",
+        "properties": {
+          "Node name for S&R": "VHS_VideoCombine"
+        },
+        "widgets_values": {
+          "frame_rate": 24,
+          "loop_count": 0,
+          "filename_prefix": "Roycho/remix_%date:yyyyMMdd_hhmmss%",
+          "format": "video/h264-mp4",
+          "pix_fmt": "yuv420p",
+          "crf": 18,
+          "save_metadata": false,
+          "trim_to_audio": false,
+          "pingpong": false,
+          "save_output": true,
+          "videopreview": {
+            "hidden": false,
+            "paused": false,
+            "params": {}
+          }
+        },
+        "widgets_values_named": {
+          "frame_rate": 24,
+          "loop_count": 0,
+          "filename_prefix": "Roycho/remix_%date:yyyyMMdd_hhmmss%",
+          "format": "video/h264-mp4",
+          "pix_fmt": "yuv420p",
+          "crf": 18,
+          "save_metadata": false,
+          "trim_to_audio": false,
+          "pingpong": false,
+          "save_output": true,
+          "videopreview": {
+            "hidden": false,
+            "paused": false,
+            "params": {}
+          }
+        }
+      },
+      {
+        "id": 1500,
+        "type": "Note",
+        "pos": [
+          0,
+          1210
+        ],
+        "size": [
+          820,
+          620
+        ],
+        "flags": {},
+        "order": 8,
+        "mode": 0,
+        "inputs": [],
+        "outputs": [],
+        "title": "READ ME - scope and use",
+        "properties": {},
+        "widgets_values": [
+          "Roycho MiniMax v7.5 - local reference-remix adaptation\n\nSource: https://github.com/roycho87/workflows/tree/main/workflows/minimax_wf\nUnmodified original: source/Roycho - MiniMax v7.5 - original.json\n\nActive route: Picture 1 + Video 1 and its Audio 1 -> native Ref2VA -> author's Euler/beta 8-step sampler with 12/3 shifts -> generated video + generated audio -> 24fps MP4. Fused model: do not add the separate turbo LoRA.\n\n1. Choose photo in node 2 and a prior clip in node 3 (upload into studio/input). Public examples selected.\n2. Edit the full prompt in node 4. Picture 1 controls appearance; Video 1 controls motion/framing; Audio 1 is a sound reference, not exact soundtrack copying.\n3. Set width/height and length in node 5. Length 124 = 5.167s at 24fps; valid frame counts are 5 + 17k. Keep node 3 at 24fps. Width 0 preserves the video aspect ratio; change node 5 width/height to match your replacement clip. It caps the reference at 124 frames, scaled to height 768 while preserving aspect ratio (width 0).\n4. Change seed for another take, then Run. Results save under studio/clips/Roycho.\n\nThis bounded copy omits the original optional SAM/masking/repair, sparse/Sage patches, upscaler/second pass, interpolation, seamless stitch and audio-refine workstations. They are not configured or tested here. Source retained separately; no optional model downloads.\n\nReference remix does not anchor the first frame or guarantee exact identity or pixel preservation. Start with the public samples; inspect both people, faces, hands, motion and sound. 1120x768 preserves the public reference clip framing without a separate upscaler. Higher resolution and reference length cost more memory and time."
+        ],
+        "widgets_values_named": {
+          "text": "Roycho MiniMax v7.5 - local reference-remix adaptation\n\nSource: https://github.com/roycho87/workflows/tree/main/workflows/minimax_wf\nUnmodified original: source/Roycho - MiniMax v7.5 - original.json\n\nActive route: Picture 1 + Video 1 and its Audio 1 -> native Ref2VA -> author's Euler/beta 8-step sampler with 12/3 shifts -> generated video + generated audio -> 24fps MP4. Fused model: do not add the separate turbo LoRA.\n\n1. Choose photo in node 2 and a prior clip in node 3 (upload into studio/input). Public examples selected.\n2. Edit the full prompt in node 4. Picture 1 controls appearance; Video 1 controls motion/framing; Audio 1 is a sound reference, not exact soundtrack copying.\n3. Set width/height and length in node 5. Length 124 = 5.167s at 24fps; valid frame counts are 5 + 17k. Keep node 3 at 24fps. Width 0 preserves the video aspect ratio; change node 5 width/height to match your replacement clip. It caps the reference at 124 frames, scaled to height 768 while preserving aspect ratio (width 0).\n4. Change seed for another take, then Run. Results save under studio/clips/Roycho.\n\nThis bounded copy omits the original optional SAM/masking/repair, sparse/Sage patches, upscaler/second pass, interpolation, seamless stitch and audio-refine workstations. They are not configured or tested here. Source retained separately; no optional model downloads.\n\nReference remix does not anchor the first frame or guarantee exact identity or pixel preservation. Start with the public samples; inspect both people, faces, hands, motion and sound. 1120x768 preserves the public reference clip framing without a separate upscaler. Higher resolution and reference length cost more memory and time."
+        },
+        "color": "#432",
+        "bgcolor": "#653"
+      }
+    ],
+    "links": [
+      [
+        1,
+        401,
+        0,
+        434,
+        0,
+        "MODEL"
+      ],
+      [
+        2,
+        434,
+        0,
+        433,
+        0,
+        "MODEL"
+      ],
+      [
+        3,
+        433,
+        0,
+        1475,
+        0,
+        "MODEL"
+      ],
+      [
+        15,
+        1475,
+        0,
+        468,
+        0,
+        "MODEL"
+      ],
+      [
+        16,
+        5,
+        0,
+        468,
+        1,
+        "CONDITIONING"
+      ],
+      [
+        17,
+        1475,
+        0,
+        7,
+        0,
+        "MODEL"
+      ],
+      [
+        18,
+        418,
+        0,
+        467,
+        0,
+        "NOISE"
+      ],
+      [
+        19,
+        468,
+        0,
+        467,
+        1,
+        "GUIDER"
+      ],
+      [
+        20,
+        6,
+        0,
+        467,
+        2,
+        "SAMPLER"
+      ],
+      [
+        21,
+        7,
+        0,
+        467,
+        3,
+        "SIGMAS"
+      ],
+      [
+        22,
+        5,
+        1,
+        467,
+        4,
+        "LATENT"
+      ],
+      [
+        23,
+        467,
+        0,
+        1029,
+        0,
+        "LATENT"
+      ],
+      [
+        24,
+        1029,
+        0,
+        189,
+        0,
+        "LATENT"
+      ],
+      [
+        25,
+        399,
+        0,
+        189,
+        1,
+        "VAE"
+      ],
+      [
+        26,
+        1029,
+        1,
+        190,
+        0,
+        "LATENT"
+      ],
+      [
+        27,
+        400,
+        0,
+        190,
+        1,
+        "VAE"
+      ],
+      [
+        28,
+        189,
+        0,
+        464,
+        0,
+        "IMAGE"
+      ],
+      [
+        4,
+        123,
+        0,
+        1061,
+        0,
+        "IMAGE"
+      ],
+      [
+        5,
+        250,
+        0,
+        1061,
+        4,
+        "IMAGE"
+      ],
+      [
+        6,
+        250,
+        2,
+        1061,
+        5,
+        "AUDIO"
+      ],
+      [
+        7,
+        1061,
+        0,
+        806,
+        0,
+        "H3_PROMPT_REFERENCES"
+      ],
+      [
+        9,
+        398,
+        0,
+        5,
+        0,
+        "CLIP"
+      ],
+      [
+        10,
+        399,
+        0,
+        5,
+        1,
+        "VAE"
+      ],
+      [
+        11,
+        400,
+        0,
+        5,
+        2,
+        "VAE"
+      ],
+      [
+        12,
+        123,
+        0,
+        5,
+        3,
+        "IMAGE"
+      ],
+      [
+        13,
+        250,
+        0,
+        5,
+        7,
+        "IMAGE"
+      ],
+      [
+        14,
+        250,
+        2,
+        5,
+        9,
+        "AUDIO"
+      ],
+      [
+        8,
+        806,
+        0,
+        5,
+        12,
+        "STRING"
+      ],
+      [
+        29,
+        190,
+        0,
+        464,
+        1,
+        "AUDIO"
+      ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {
+      "ds": {
+        "scale": 0.5,
+        "offset": [
+          100,
+          120
+        ]
+      },
+      "roycho_source_url": "https://github.com/roycho87/workflows/tree/main/workflows/minimax_wf",
+      "roycho_original_file": "source/Roycho - MiniMax v7.5 - original.json",
+      "roycho_adaptation": "Selected photo + prior-video + soundtrack Ref2VA path; optional workstations omitted",
+      "frontendVersion": "1.53.6",
+      "VHS_latentpreview": false,
+      "VHS_latentpreviewrate": 0,
+      "VHS_MetadataImage": true,
+      "VHS_KeepIntermediate": true
+    },
+    "version": 0.4
+  },
+  "output": {
+    "5": {
+      "inputs": {
+        "prompt": [
+          "806",
+          0
+        ],
+        "width": 1120,
+        "height": 768,
+        "length": 124,
+        "ref_image_size": "match",
+        "clip": [
+          "398",
+          0
+        ],
+        "vae": [
+          "399",
+          0
+        ],
+        "audio_vae": [
+          "400",
+          0
+        ],
+        "ref_images.ref_image_0": [
+          "123",
+          0
+        ],
+        "ref_videos.ref_video_0": [
+          "250",
+          0
+        ],
+        "ref_video_audios.ref_video_audio_0": [
+          "250",
+          2
+        ]
+      },
+      "class_type": "MiniMaxH3ReferenceToVideo",
+      "_meta": {
+        "title": "5 - Photo + prior video + soundtrack reference"
+      }
+    },
+    "6": {
+      "inputs": {
+        "sampler_name": "euler"
+      },
+      "class_type": "KSamplerSelect",
+      "_meta": {
+        "title": "Author turbo sampler"
+      }
+    },
+    "7": {
+      "inputs": {
+        "scheduler": "beta",
+        "steps": 8,
+        "denoise": 1,
+        "model": [
+          "1475",
+          0
+        ]
+      },
+      "class_type": "BasicScheduler",
+      "_meta": {
+        "title": "Author schedule - 8 steps"
+      }
+    },
+    "123": {
+      "inputs": {
+        "image": "Two-person portrait - full frame.png"
+      },
+      "class_type": "LoadImage",
+      "_meta": {
+        "title": "2 - <Picture 1> public two-person photo"
+      }
+    },
+    "189": {
+      "inputs": {
+        "samples": [
+          "1029",
+          0
+        ],
+        "vae": [
+          "399",
+          0
+        ]
+      },
+      "class_type": "VAEDecode",
+      "_meta": {
+        "title": "Decode generated video"
+      }
+    },
+    "190": {
+      "inputs": {
+        "samples": [
+          "1029",
+          1
+        ],
+        "vae": [
+          "400",
+          0
+        ]
+      },
+      "class_type": "VAEDecodeAudio",
+      "_meta": {
+        "title": "Decode generated audio"
+      }
+    },
+    "250": {
+      "inputs": {
+        "video": "Two-person reference.mp4",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 768,
+        "frame_load_cap": 124,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "H3"
+      },
+      "class_type": "VHS_LoadVideo",
+      "_meta": {
+        "title": "3 - <Video 1> + <Audio 1> prior clip"
+      }
+    },
+    "398": {
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      },
+      "class_type": "CLIPLoader",
+      "_meta": {
+        "title": "H3 Qwen encoder"
+      }
+    },
+    "399": {
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      },
+      "class_type": "VAELoader",
+      "_meta": {
+        "title": "Official FP16 video VAE"
+      }
+    },
+    "400": {
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      },
+      "class_type": "VAELoader",
+      "_meta": {
+        "title": "Audio VAE"
+      }
+    },
+    "401": {
+      "inputs": {
+        "unet_name": "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "class_type": "UNETLoader",
+      "_meta": {
+        "title": "1 - Fused Ref2VA model (no extra turbo LoRA)"
+      }
+    },
+    "418": {
+      "inputs": {
+        "noise_seed": 1234
+      },
+      "class_type": "RandomNoise",
+      "_meta": {
+        "title": "Seed - change for a new take"
+      }
+    },
+    "433": {
+      "inputs": {
+        "head_chunks": 4,
+        "model": [
+          "434",
+          0
+        ]
+      },
+      "class_type": "MiniMaxLowVRAMAttention",
+      "_meta": {
+        "title": "Author VRAM option - head chunks"
+      }
+    },
+    "434": {
+      "inputs": {
+        "chunks": 4,
+        "seq_threshold": 2048,
+        "model": [
+          "401",
+          0
+        ]
+      },
+      "class_type": "MiniMaxChunkFeedForward",
+      "_meta": {
+        "title": "Author VRAM option - chunk FF"
+      }
+    },
+    "464": {
+      "inputs": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "Roycho/remix_20261204_205643",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 18,
+        "save_metadata": false,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "images": [
+          "189",
+          0
+        ],
+        "audio": [
+          "190",
+          0
+        ]
+      },
+      "class_type": "VHS_VideoCombine",
+      "_meta": {
+        "title": "7 - Save 24 fps remix with generated audio"
+      }
+    },
+    "467": {
+      "inputs": {
+        "noise": [
+          "418",
+          0
+        ],
+        "guider": [
+          "468",
+          0
+        ],
+        "sampler": [
+          "6",
+          0
+        ],
+        "sigmas": [
+          "7",
+          0
+        ],
+        "latent_image": [
+          "5",
+          1
+        ]
+      },
+      "class_type": "SamplerCustomAdvanced",
+      "_meta": {
+        "title": "6 - Generate remix"
+      }
+    },
+    "468": {
+      "inputs": {
+        "model": [
+          "1475",
+          0
+        ],
+        "conditioning": [
+          "5",
+          0
+        ]
+      },
+      "class_type": "BasicGuider",
+      "_meta": {
+        "title": "Reference conditioning"
+      }
+    },
+    "806": {
+      "inputs": {
+        "prompt": "subject_definitions:\n<Picture 1> shows the two adults whose appearance and clothing are preserved.\n<Video 1> is the reference for the same two adults, their motion, timing, framing and environment.\n<Audio 1> is the soundtrack paired with <Video 1>.\n\nsummary:\n[video editing + reference generation + audio reference] A calm cinematic remix of <Video 1>, with both adults retaining the appearance in <Picture 1>. Preserve the two-person composition and natural movement; change the atmosphere to warm golden-hour light.\n\nretention_analysis:\n<Picture 1>: fully_preserved appearance, faces, hair and clothing of both adults.\n<Video 1>: partially_preserved motion, timing, camera framing and environment; warm the lighting naturally.\n<Audio 1>: reference for the quiet environmental ambience, without adding dialogue.\n\ndetailed_description:\nCinematic realism with warm soft golden-hour lighting and natural skin texture.\n[Shot 1] A single continuous medium-wide shot. The two adults stay visible together, make subtle natural head and hand movements, exchange a relaxed smile, and look toward the camera. A gentle slow camera push-in. Warm soft golden-hour light, realistic skin texture, stable faces and hands, coherent background. No scene cuts or extra people.\n\noverall_soundscape:\nSoft natural ambient sound matching the reference scene. No spoken words or narration.\n\nnon_diegetic_music:\nNone.",
+        "references": [
+          "1061",
+          0
+        ]
+      },
+      "class_type": "H3PromptIDE",
+      "_meta": {
+        "title": "4 - Edit full reference prompt"
+      }
+    },
+    "1029": {
+      "inputs": {
+        "av_latent": [
+          "467",
+          0
+        ]
+      },
+      "class_type": "LTXVSeparateAVLatent",
+      "_meta": {
+        "title": "Separate generated video and audio"
+      }
+    },
+    "1061": {
+      "inputs": {
+        "pictures.<Picture 1>": [
+          "123",
+          0
+        ],
+        "videos.<Video 1>": [
+          "250",
+          0
+        ],
+        "audios.<Audio 1>": [
+          "250",
+          2
+        ]
+      },
+      "class_type": "H3PromptReferenceInputs",
+      "_meta": {
+        "title": "Reference previews / prompt tokens"
+      }
+    },
+    "1475": {
+      "inputs": {
+        "shift_video": 12,
+        "shift_audio": 3,
+        "model": [
+          "433",
+          0
+        ]
+      },
+      "class_type": "MiniMaxH3SigmaShift",
+      "_meta": {
+        "title": "Author shifts - fused turbo"
+      }
+    }
+  }
+}

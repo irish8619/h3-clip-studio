@@ -1,0 +1,380 @@
+Open Workflows in the sidebar and choose H3 Clip Studio - Geiru chain.
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Sample chain 24910a33\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..2: first clip
+[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end); sound 5.1667s for 5.1667s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Sample chain 24910a33\latents\clip_00001.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 102..123 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Sample chain 24910a33\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Sample chain 24910a33/latents
+[Geiru Keystone] shot 2: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Sample chain 24910a33\latents\clip_00002.safetensors
+[Geiru Context Trim] shot 2 of 1..2: last clip
+[Geiru Context Trim] kept frames 22..140 of 141 (cut 22 off the front, 0 off the end); sound 4.9583s for 4.9583s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\ClipStudio\Geiru\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..9999: first clip
+[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end); sound 5.1667s for 5.1667s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 21-54-57-3e104e44\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..327 of 345 (cut 0 off the front, 17 off the end); sound 13.6667s for 13.6667s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 22-09-46-b5d26e66\latents\clip_00001.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 22-09-46-b5d26e66\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-04 22-09-46-b5d26e66/latents
+[Geiru Keystone] shot 2: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 22-09-46-b5d26e66\latents\clip_00002.safetensors
+[Geiru Context Trim] shot 2 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 22-33-55-9e07ec7b\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..327 of 345 (cut 0 off the front, 17 off the end); sound 13.6667s for 13.6667s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 22-49-09-d0834714\latents\clip_00001.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 22-49-09-d0834714\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-04 22-49-09-d0834714/latents
+[Geiru Keystone] shot 2: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 22-49-09-d0834714\latents\clip_00002.safetensors
+[Geiru Context Trim] shot 2 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 23-08-06-7dfa743b\latents\clip_00002.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 23-08-06-7dfa743b\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-04 23-08-06-7dfa743b/latents
+[Geiru Keystone] shot 3: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 23-08-06-7dfa743b\latents\clip_00003.safetensors
+[Geiru Context Trim] shot 3 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 23-31-39-c3819bc6\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end); sound 5.1667s for 5.1667s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 23-36-06-caf4eefe\latents\clip_00001.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 102..123 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 23-36-06-caf4eefe\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-04 23-36-06-caf4eefe/latents
+[Geiru Keystone] shot 2: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 23-36-06-caf4eefe\latents\clip_00002.safetensors
+[Geiru Context Trim] shot 2 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..123 of 141 (cut 22 off the front, 17 off the end); sound 4.2500s for 4.2500s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-04 23-45-43-acbe6847\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..327 of 345 (cut 0 off the front, 17 off the end); sound 13.6667s for 13.6667s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-01-47-b0cea4b0\latents\clip_00001.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-01-47-b0cea4b0\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 00-01-47-b0cea4b0/latents
+[Geiru Keystone] shot 2: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-01-47-b0cea4b0\latents\clip_00002.safetensors
+[Geiru Context Trim] shot 2 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-21-51-6a21b286\latents\clip_00002.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-21-51-6a21b286\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 00-21-51-6a21b286/latents
+[Geiru Keystone] shot 3: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-21-51-6a21b286\latents\clip_00003.safetensors
+[Geiru Context Trim] shot 3 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-41-54-4809ffc9\latents\clip_00003.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-41-54-4809ffc9\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 00-41-54-4809ffc9/latents
+[Geiru Keystone] shot 4: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 00-41-54-4809ffc9\latents\clip_00004.safetensors
+[Geiru Context Trim] shot 4 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-02-03-ecd1b96e\latents\clip_00004.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-02-03-ecd1b96e\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 01-02-03-ecd1b96e/latents
+[Geiru Keystone] shot 5: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-02-03-ecd1b96e\latents\clip_00005.safetensors
+[Geiru Context Trim] shot 5 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-22-08-caa2032a\latents\clip_00005.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-22-08-caa2032a\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 01-22-08-caa2032a/latents
+[Geiru Keystone] shot 6: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-22-08-caa2032a\latents\clip_00006.safetensors
+[Geiru Context Trim] shot 6 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-42-11-1c8e42a7\latents\clip_00006.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-42-11-1c8e42a7\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 01-42-11-1c8e42a7/latents
+[Geiru Keystone] shot 7: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 01-42-11-1c8e42a7\latents\clip_00007.safetensors
+[Geiru Context Trim] shot 7 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-02-14-fa88f0c0\latents\clip_00007.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-02-14-fa88f0c0\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 02-02-14-fa88f0c0/latents
+[Geiru Keystone] shot 8: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-02-14-fa88f0c0\latents\clip_00008.safetensors
+[Geiru Context Trim] shot 8 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-22-18-8818e509\latents\clip_00008.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-22-18-8818e509\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 02-22-18-8818e509/latents
+[Geiru Keystone] shot 9: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-22-18-8818e509\latents\clip_00009.safetensors
+[Geiru Context Trim] shot 9 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-42-23-1a468441\latents\clip_00009.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-42-23-1a468441\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 02-42-23-1a468441/latents
+[Geiru Keystone] shot 10: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 02-42-23-1a468441\latents\clip_00010.safetensors
+[Geiru Context Trim] shot 10 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 03-02-30-0ed77a51\latents\clip_00010.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 03-02-30-0ed77a51\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 03-02-30-0ed77a51/latents
+[Geiru Keystone] shot 11: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 03-02-30-0ed77a51\latents\clip_00011.safetensors
+[Geiru Context Trim] shot 11 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 03-22-37-4f415c9e\latents\clip_00011.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 03-22-37-4f415c9e\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 03-22-37-4f415c9e/latents
+[Geiru Keystone] shot 12: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 03-22-37-4f415c9e\latents\clip_00012.safetensors
+[Geiru Context Trim] shot 12 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Reddit original tests\Draft 01202b8f shot 1\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..29: first clip
+[Geiru Context Trim] kept frames 0..276 of 294 (cut 0 off the front, 17 off the end); sound 11.5417s for 11.5417s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Reddit original tests\Draft 01202b8f shot 1\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..29: first clip
+[Geiru Context Trim] kept frames 0..276 of 294 (cut 0 off the front, 17 off the end); sound 11.5417s for 11.5417s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Reddit original tests\Beach - waves only - short test\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..1: first clip
+[Geiru Context Trim] kept frames 0..123 of 124 (cut 0 off the front, 0 off the end); sound 5.1667s for 5.1667s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 15-02-01-e1df79aa\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end); sound 5.1667s for 5.1667s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 15-07-14-0124dfb6\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end); sound 5.1667s for 5.1667s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 15-56-43-22675e3c\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..327 of 345 (cut 0 off the front, 17 off the end); sound 13.6667s for 13.6667s of picture
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 16-50-56-fb2f9421\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..327 of 345 (cut 0 off the front, 17 off the end); sound 13.6667s for 13.6667s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 17-07-18-f5946500\latents\clip_00001.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 17-07-18-f5946500\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 17-07-18-f5946500/latents
+[Geiru Keystone] shot 2: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 17-07-18-f5946500\latents\clip_00002.safetensors
+[Geiru Context Trim] shot 2 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 17-27-28-d16db885\latents\clip_00002.safetensors
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 21-07-42-d245dedb\latents\clip_00001.safetensors
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..327 of 345 (cut 0 off the front, 17 off the end); sound 13.6667s for 13.6667s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 21-24-21-cc344f2f\latents\clip_00001.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 21-24-21-cc344f2f\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 21-24-21-cc344f2f/latents
+[Geiru Keystone] shot 2: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 21-24-21-cc344f2f\latents\clip_00002.safetensors
+[Geiru Context Trim] shot 2 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 21-44-46-7b98a8e1\latents\clip_00002.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), audio 65 steps (1.62s)
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 21-44-46-7b98a8e1\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 21-44-46-7b98a8e1/latents
+[Geiru Keystone] shot 3: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 21-44-46-7b98a8e1\latents\clip_00003.safetensors
+[Geiru Context Trim] shot 3 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 22-06-51-7ee10ca4\latents\clip_00003.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), no audio held
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 22-06-51-7ee10ca4\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 22-06-51-7ee10ca4/latents
+[Geiru Keystone] shot 4: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies
+[Geiru Keystone] put the original latent(s) [1, 2, 3, 4, 5, 0] back into the output
+[Geiru Context Noise] put the original latent(s) [1, 2, 3, 4, 5] back into the output
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 22-06-51-7ee10ca4\latents\clip_00004.safetensors
+[Geiru Context Trim] shot 4 of 1..99999: middle clip
+[Geiru Context Trim] kept frames 22..327 of 345 (cut 22 off the front, 17 off the end); sound 12.7500s for 12.7500s of picture
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 22-41-17-32e3c88c\latents\clip_00004.safetensors
+[Geiru Context Experimental] held latents 0..6 = frames 0..21 <- previous shot's frames 306..327 (drop_last 17, drop_first 0), no audio held
+[Geiru Context Noise] held latents get part of the current noise: {1: 1.0, 2: 0.8, 3: 0.6, 4: 0.4, 5: 0.2} (fading to clean at the join)
+[Geiru Load Latent] loaded D:\AI\H3 Clip Studio\clips\Long videos\2026-12-05 22-41-17-32e3c88c\latents\clip_00001.safetensors
+[Geiru Keystone] source clip 1 loaded from Long videos/2026-12-05 22-41-17-32e3c88c/latents
+[Geiru Keystone] shot 5: keystone front: keystone (clip 1 latent 0) -> latent 0 = frame 0
+[Geiru Keystone Attention] balance x20 on 13 blocks (lighting blocks): 31-33, 36-44, 47
+[Geiru Keystone Attention] sits on top of the attention patch already on those blocks (minimax_attn_lowmem_forward); it takes over only where the balance applies

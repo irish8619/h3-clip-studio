@@ -1,0 +1,182 @@
+[
+  {
+    "t": "2026-12-06T22:45:40.995046",
+    "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.028783",
+    "m": "\u001b[1m\u001b[33m[WARNING]\u001b[0m WARNING: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.049220",
+    "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\vae\\\\minimax_h3_video_vae_fp16.safetensors']\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.209126",
+    "m": "\u001b[32m[INFO]\u001b[0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float16\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.230697",
+    "m": "\u001b[32m[INFO]\u001b[0m Found quantization metadata version 1\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.231674",
+    "m": "\u001b[32m[INFO]\u001b[0m Detected mixed precision quantization\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.231674",
+    "m": "\u001b[32m[INFO]\u001b[0m Using mixed precision operations\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.231674",
+    "m": "\u001b[32m[INFO]\u001b[0m Native ops: convrot_w4a4, int8_tensorwise, asym_w4a8_int8, float8_e5m2, mxfp8, nvfp4, float8_e4m3fn \n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.248805",
+    "m": "\u001b[32m[INFO]\u001b[0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.251289",
+    "m": "\u001b[32m[INFO]\u001b[0m model_type FLOW_AV\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.253242",
+    "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\diffusion_models\\\\Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors']\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.543136",
+    "m": "\u001b[32m[INFO]\u001b[0m Found quantization metadata version 1\n"
+  },
+  {
+    "t": "2026-12-06T22:45:41.544116",
+    "m": "\u001b[32m[INFO]\u001b[0m Using MixedPrecisionOps for text encoder\n"
+  },
+  {
+    "t": "2026-12-06T22:45:42.020767",
+    "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\text_encoders\\\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors']\n"
+  },
+  {
+    "t": "2026-12-06T22:45:42.075724",
+    "m": "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16\n"
+  },
+  {
+    "t": "2026-12-06T22:45:42.093838",
+    "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3VideoVAE\n"
+  },
+  {
+    "t": "2026-12-06T22:45:42.165930",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:45:42.480090",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:45:42.814413",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:45:43.104154",
+    "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3TEModel_\n"
+  },
+  {
+    "t": "2026-12-06T22:45:43.228683",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 25882MB Staged. 0 patches attached. Force pre-loaded 310 weights: 1272 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:46:03.353076",
+    "m": "[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged"
+  },
+  {
+    "t": "2026-12-06T22:46:03.353076",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:46:03.363861",
+    "m": "[Geiru Context Noise] nothing held (first shot?) - latent passed through"
+  },
+  {
+    "t": "2026-12-06T22:46:03.363861",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:46:03.365815",
+    "m": "[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through"
+  },
+  {
+    "t": "2026-12-06T22:46:03.365815",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:46:03.472793",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:46:03.847145",
+    "m": "[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through"
+  },
+  {
+    "t": "2026-12-06T22:46:03.847145",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:46:03.870761",
+    "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3\n"
+  },
+  {
+    "t": "2026-12-06T22:46:03.871737",
+    "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+  },
+  {
+    "t": "2026-12-06T22:46:03.967345",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 200 patches attached. Force pre-loaded 210 weights: 1175 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:50:22.591950",
+    "m": "\r100%|##########| 8/8 [04:11<00:00, 31.82s/it]"
+  },
+  {
+    "t": "2026-12-06T22:50:22.591950",
+    "m": "\r100%|##########| 8/8 [04:11<00:00, 31.48s/it]"
+  },
+  {
+    "t": "2026-12-06T22:50:22.591950",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:50:23.983720",
+    "m": "\u001b[32m[INFO]\u001b[0m Geiru Save Latent: saved AV latent to D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\latents\\clip_00001.safetensors (video (1, 24, 42, 64, 48), audio (1, 32, 2, 235))\n"
+  },
+  {
+    "t": "2026-12-06T22:50:23.983720",
+    "m": "[Geiru Save Latent] saved D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\latents\\clip_00001.safetensors"
+  },
+  {
+    "t": "2026-12-06T22:50:23.983720",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:50:24.035197",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:51:07.037684",
+    "m": "[Geiru Context Trim] shot 1 of 1..99999: first clip"
+  },
+  {
+    "t": "2026-12-06T22:51:07.037684",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:51:07.037684",
+    "m": "[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end)"
+  },
+  {
+    "t": "2026-12-06T22:51:07.037684",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:51:09.922324",
+    "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 328.91 seconds\u001b[0m\n"
+  }
+]

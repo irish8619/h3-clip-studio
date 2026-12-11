@@ -1,0 +1,8 @@
+{
+  "original_AB_artifacts_sha256_unchanged": 36,
+  "B_summary_exactly_reproduced": true,
+  "fixed_timestamp_pairs": 12,
+  "postzero_samples_each": 11,
+  "sole_face_all_samples": true,
+  "frame_zero_excluded": true
+}

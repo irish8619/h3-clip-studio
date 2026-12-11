@@ -1,0 +1,124 @@
+A-baseline PROMPT e6ac643f-15e1-4879-a8da-24177932fbf6
+A-baseline 0.18 executing {'node': '16', 'display_node': '16', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.18 executing {'node': '13', 'display_node': '13', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.18 executing {'node': '94', 'display_node': '94', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.18 executing {'node': '98', 'display_node': '98', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.18 executing {'node': '92:86', 'display_node': '92:86', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.36 executing {'node': '92:84', 'display_node': '92:84', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.5 executing {'node': '92:79', 'display_node': '92:79', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.5 executing {'node': '92:80', 'display_node': '92:80', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.5 executing {'node': '92:81', 'display_node': '92:81', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.5 executing {'node': '92:83', 'display_node': '92:83', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.5 executing {'node': '17', 'display_node': '17', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.51 executing {'node': '65', 'display_node': '65', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 0.53 executing {'node': '92:85', 'display_node': '92:85', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 1.08 executing {'node': '107', 'display_node': '107', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 1.08 executing {'node': '116', 'display_node': '116', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 1.09 executing {'node': '106', 'display_node': '106', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 1.09 executing {'node': '105', 'display_node': '105', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 1.09 executing {'node': '78', 'display_node': '78', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 1.09 executing {'node': '77', 'display_node': '77', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 1.09 executing {'node': '27', 'display_node': '27', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 13.69 executing {'node': '93', 'display_node': '93', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 13.7 executing {'node': '99', 'display_node': '99', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 13.71 executing {'node': '100', 'display_node': '100', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 13.71 executing {'node': 'opening_fit', 'display_node': 'opening_fit', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 13.74 executing {'node': 'opening_guide', 'display_node': 'opening_guide', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 14.25 executing {'node': '101', 'display_node': '101', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 14.26 executing {'node': '14', 'display_node': '14', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 14.26 executing {'node': '8', 'display_node': '8', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 46.43 progress {'value': 1, 'max': 8, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '8'}
+A-baseline 70.23 progress {'value': 2, 'max': 8, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '8'}
+A-baseline 97.0 progress {'value': 3, 'max': 8, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '8'}
+A-baseline 126.64 progress {'value': 4, 'max': 8, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '8'}
+A-baseline 153.4 progress {'value': 5, 'max': 8, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '8'}
+A-baseline 180.22 progress {'value': 6, 'max': 8, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '8'}
+A-baseline 207.03 progress {'value': 7, 'max': 8, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '8'}
+A-baseline 233.86 progress {'value': 8, 'max': 8, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '8'}
+A-baseline 234.47 executing {'node': '95', 'display_node': '95', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 234.51 executing {'node': '49', 'display_node': '49', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 277.64 executing {'node': '97', 'display_node': '97', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 277.66 executing {'node': '102', 'display_node': '102', 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+A-baseline 277.68 progress {'value': 1, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 277.79 progress {'value': 3, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 277.9 progress {'value': 9, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.01 progress {'value': 16, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.11 progress {'value': 22, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.21 progress {'value': 28, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.33 progress {'value': 34, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.45 progress {'value': 40, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.55 progress {'value': 45, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.66 progress {'value': 50, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.77 progress {'value': 55, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 278.88 progress {'value': 60, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.0 progress {'value': 65, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.11 progress {'value': 70, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.22 progress {'value': 75, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.34 progress {'value': 80, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.45 progress {'value': 85, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.56 progress {'value': 90, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.67 progress {'value': 95, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.78 progress {'value': 100, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.89 progress {'value': 105, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 279.99 progress {'value': 110, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 280.1 progress {'value': 115, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 280.21 progress {'value': 121, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 280.28 progress {'value': 124, 'max': 124, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6', 'node': '102'}
+A-baseline 280.48 executing {'node': None, 'prompt_id': 'e6ac643f-15e1-4879-a8da-24177932fbf6'}
+RESULT {"label": "A-baseline", "native_seconds_including_load_and_mux": 282.5069346000091, "assembly_export_seconds": 0.29502160000265576, "total_seconds_through_assembly": 282.8044077999948, "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\Long video.mp4", "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\A-baseline.mp4", "latent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\latents\\clip_00001.safetensors", "patched_consumers": [], "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-34-12-31693245", "sha256": "889da4adb392d5ef94a0cb17ea1adf3917f0e56aab1436d33823d29cef84cbfc"}
+B-adapter-0.8 PROMPT af17e65d-1d9f-4ca8-a3e7-94ad792db892
+B-adapter-0.8 0.06 executing {'node': '94', 'display_node': '94', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.17 executing {'node': '98', 'display_node': '98', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.17 executing {'node': 'trial_identity_lora', 'display_node': 'trial_identity_lora', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.24 executing {'node': '92:79', 'display_node': '92:79', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.24 executing {'node': '92:80', 'display_node': '92:80', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.24 executing {'node': '92:81', 'display_node': '92:81', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.24 executing {'node': '92:83', 'display_node': '92:83', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.24 executing {'node': '17', 'display_node': '17', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.24 executing {'node': '93', 'display_node': '93', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.24 executing {'node': '99', 'display_node': '99', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.25 executing {'node': '100', 'display_node': '100', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.25 executing {'node': '101', 'display_node': '101', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.26 executing {'node': '14', 'display_node': '14', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 0.26 executing {'node': '8', 'display_node': '8', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 29.38 progress {'value': 1, 'max': 8, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '8'}
+B-adapter-0.8 54.66 progress {'value': 2, 'max': 8, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '8'}
+B-adapter-0.8 82.44 progress {'value': 3, 'max': 8, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '8'}
+B-adapter-0.8 112.72 progress {'value': 4, 'max': 8, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '8'}
+B-adapter-0.8 140.54 progress {'value': 5, 'max': 8, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '8'}
+B-adapter-0.8 168.26 progress {'value': 6, 'max': 8, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '8'}
+B-adapter-0.8 196.12 progress {'value': 7, 'max': 8, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '8'}
+B-adapter-0.8 223.95 progress {'value': 8, 'max': 8, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '8'}
+B-adapter-0.8 224.63 executing {'node': '95', 'display_node': '95', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 224.63 executing {'node': '49', 'display_node': '49', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 267.72 executing {'node': '97', 'display_node': '97', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 267.74 executing {'node': '102', 'display_node': '102', 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+B-adapter-0.8 267.77 progress {'value': 1, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 267.89 progress {'value': 3, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.0 progress {'value': 8, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.1 progress {'value': 13, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.2 progress {'value': 18, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.3 progress {'value': 23, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.4 progress {'value': 28, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.52 progress {'value': 34, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.62 progress {'value': 39, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.73 progress {'value': 44, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.84 progress {'value': 49, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 268.94 progress {'value': 54, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.04 progress {'value': 59, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.14 progress {'value': 64, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.24 progress {'value': 69, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.35 progress {'value': 74, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.45 progress {'value': 79, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.55 progress {'value': 84, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.65 progress {'value': 89, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.75 progress {'value': 94, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.86 progress {'value': 99, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 269.96 progress {'value': 104, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 270.06 progress {'value': 109, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 270.17 progress {'value': 114, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 270.27 progress {'value': 119, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 270.37 progress {'value': 124, 'max': 124, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892', 'node': '102'}
+B-adapter-0.8 270.59 executing {'node': None, 'prompt_id': 'af17e65d-1d9f-4ca8-a3e7-94ad792db892'}
+RESULT {"label": "B-adapter-0.8", "native_seconds_including_load_and_mux": 272.6234521000006, "assembly_export_seconds": 0.29604240000480786, "total_seconds_through_assembly": 272.92231439999887, "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\Long video.mp4", "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\B-adapter-0.8.mp4", "latent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\latents\\clip_00001.safetensors", "patched_consumers": [["92:79", "model"]], "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-38-56-1dad57c8", "sha256": "49fa9a48ca1d94f0d47e1c313955be24a0a5c3075960b289a97eee2a0a227d67"}
+PAIR COMPLETE GPU FREE

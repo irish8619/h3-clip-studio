@@ -1,0 +1,67 @@
+[
+  {
+    "label": "A-baseline",
+    "native_seconds_including_load_and_mux": 282.5069346000091,
+    "assembly_export_seconds": 0.29502160000265576,
+    "total_seconds_through_assembly": 282.8044077999948,
+    "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\Long video.mp4",
+    "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\A-baseline.mp4",
+    "latent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\latents\\clip_00001.safetensors",
+    "patched_consumers": [],
+    "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-34-12-31693245",
+    "sha256": "889da4adb392d5ef94a0cb17ea1adf3917f0e56aab1436d33823d29cef84cbfc",
+    "sampler_node_seconds": 220.2539065000019,
+    "step_seconds": [
+      32.176,
+      23.793,
+      26.775,
+      29.637,
+      26.764,
+      26.82,
+      26.809,
+      26.826
+    ],
+    "phone_local_range_check": {
+      "status": 206,
+      "content_type": "video/mp4",
+      "content_range": "bytes 0-1023/3559208",
+      "received_bytes": 1024
+    }
+  },
+  {
+    "label": "B-adapter-0.8",
+    "native_seconds_including_load_and_mux": 272.6234521000006,
+    "assembly_export_seconds": 0.29604240000480786,
+    "total_seconds_through_assembly": 272.92231439999887,
+    "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\Long video.mp4",
+    "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\B-adapter-0.8.mp4",
+    "latent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\latents\\clip_00001.safetensors",
+    "patched_consumers": [
+      [
+        "92:79",
+        "model"
+      ]
+    ],
+    "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-38-56-1dad57c8",
+    "sha256": "49fa9a48ca1d94f0d47e1c313955be24a0a5c3075960b289a97eee2a0a227d67",
+    "continuation_model": "triprism_her",
+    "product_graph_matches_after_loader_node_rename": true,
+    "sampler_node_seconds": 224.3748038999911,
+    "step_seconds": [
+      29.127,
+      25.275,
+      27.782,
+      30.276,
+      27.821,
+      27.718,
+      27.864,
+      27.827
+    ],
+    "phone_local_range_check": {
+      "status": 206,
+      "content_type": "video/mp4",
+      "content_range": "bytes 0-1023/3599590",
+      "received_bytes": 1024
+    }
+  }
+]

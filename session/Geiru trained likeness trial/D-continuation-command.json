@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "C:\\AI\\Comfy-runtime-cu130\\Scripts\\python.exe",
+    "-u",
+    "D:\\AI\\H3 Clip Studio\\geiru_app_engine.py",
+    "render",
+    "--source",
+    "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.mp4",
+    "--frames",
+    "141",
+    "--prompts-file",
+    "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\D-continuation-prompt.txt",
+    "--seed",
+    "102602068207"
+  ],
+  "started": "2026-12-06T22:54:55.934798-05:00",
+  "parent_hashes_before": {
+    "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.mp4": "a555867ef5667ee9e27142dc98ec359931d78a2aba80ae70199c16145ee2bb71",
+    "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.geiru.json": "2a3c749a53e4e6c924b0d64bc2da84b0e5d519b52354984f536469a1a48634ab",
+    "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\latents\\clip_00001.safetensors": "ef04ebd8a9351d84fc743d3dd7319e5b0b1823bfe5934c14075001f4a5643474"
+  },
+  "preflight_jobs": [
+    [
+      "01202b8feb3f479eb0dc08cd89fb30ef",
+      "failed"
+    ]
+  ]
+}

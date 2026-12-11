@@ -1,0 +1,149 @@
+H3 Clip Studio
+
+Desktop app
+
+Double-click Geiru - Make a Long Video on the Windows desktop, or open
+Make a Long Video.cmd in this folder.
+
+Use the Video model menu to choose TriPRISM TurboFusion or FastH3 Omni before
+starting a shot or prompt queue. Every shot in a queue uses the selected
+model. Opening a saved timeline selects the model used for its last shot.
+
+1. Choose photo, write the whole prompt, choose a shot length and click
+   Generate first shot. The frame adapts to your photo.
+   Open People & references to choose Just me, Just her, Both of us, or
+   Follow photo and prompt. For a solo video, start with a photo of the
+   person you want. For a couple, start with a photo of both people.
+   The starting photo is <Picture 1>. You can add eight more pictures,
+   three videos and three audio files from this PC. Enable a video's
+   soundtrack if you want to use its sound too. The picker shows the
+   prompt label for every file. For example, "Use the face in <Picture 2>
+   and the camera movement in <Video 1>."
+   The app uses up to the first 15 seconds of a video or sound reference.
+   A shorter generated shot uses only the opening part of a reference video.
+   Saved timelines remember the subject choice and reference files.
+   When private local identity presets are configured, choosing Just me,
+   Just her or Both of us loads that choice's saved portraits automatically.
+   With no photo selected, its saved starting photo is selected too. Switching
+   between saved starting photos follows the person choice; a photo you chose
+   for a scene, or an existing timeline, stays selected. Review the visible
+   identity binding for each picture before applying. You can change a binding,
+   remove or reorder pictures, or add other pictures, videos and sounds.
+   Reload saved portraits restores the selected person's saved pictures.
+   Switching or reloading a saved choice replaces identity-bound pictures,
+   including copies from a saved timeline. General pictures, videos and sounds
+   remain. Follow photo and prompt clears identity portraits on explicit choice.
+   Opening a saved timeline or the picker preserves its existing settings;
+   choosing a different person or reloading portraits explicitly changes them.
+   Without configured presets, the manual picture picker works as before.
+2. Click Play video to review. Click Continue this clip, describe the next
+   action, then Generate continuation. Each result includes the full timeline.
+   Sound applies to the new shots in a queue. Generated audio includes scene
+   sounds and any speech you request. Ambience only (prompt) asks for natural
+   background sounds and a non-speaking performance with still mouths. It uses
+   the native soundtrack without speech separation or CPU filtering, so voices
+   can still occur. No audio skips sound decoding and saves new shots
+   silent. A video started and continued that way has no audio track. When
+   changing modes mid-video, earlier shots keep their existing sound.
+   H3 still samples picture and audio together internally. The saved timeline
+   remembers the sound setting for its next continuation.
+   To give someone a line, choose Generated audio, describe who speaks, what
+   they mean and their tone, then click Draft wording with local AI. Edit the
+   suggestion and choose Use draft before generating. For example, "She looks
+   at the ocean and says something playful about the cold water."
+3. Reroll latest shot as alternate makes another version from the same
+   starting point. Earlier versions stay available.
+4. Choose existing timeline reopens a previous app result or the finished
+   sample under clips\Joined videos. You can also select a completed Geiru
+   browser shot while the studio still has its job record, reference photo
+   and matching saved motion. The app continues from the MP4 you selected.
+   To use a standalone MP4 as a motion reference, add it on the Videos
+   tab of People & references.
+5. To run several shots automatically, choose a photo or timeline and a
+   shot length, then open Prompt queue. Click Use latest video if you want
+   to extend the latest result. Paste the prompts in order, with --- on
+   its own line between shots, or click Add shot break. Blank lines belong
+   to the same prompt. Click Run queue. Each shot extends the previous
+   result and saves the full video so far.
+   If a single shot is already rendering in this window, choose Run after
+   current shot to queue continuations from that shot as soon as it finishes.
+   While a queue is running, Add more prompts appends shots to its end.
+   Pause after this shot lets the current shot finish. If you pause or a
+   shot fails, the remaining prompts stay in the queue while the app is
+   open. Click Run queue to continue from the last successful shot.
+
+The app keeps the reference photo, the first shot's anchor, motion and sound
+state, and the timeline's .geiru.json file. Keep these project files on disk
+to continue later. App results are in clips\Long videos. Each shot is ready
+to extend immediately. At 141 raw frames, a new timeline starts at 5.17 s
+and each continuation adds 4.25 s. The app handles the overlap and joining.
+
+The engine accepts --audio-mode generated, --audio-mode reduce_voices, or
+--audio-mode silent. Omitting the option inherits the source timeline's mode.
+The saved reduce_voices ID and older --reduce-voices / --no-reduce-voices flags
+remain compatible. reduce_voices now means Ambience only (prompt); it never
+runs an audio filter. Existing project and output filenames stay the same.
+
+ComfyUI
+
+Open Start H3 Clip Studio.cmd, press W in ComfyUI, then double-click a workflow.
+The server uses http://127.0.0.1:8206. Run one GPU video job at a time.
+The public two-person sample is selected so both workflows can run immediately.
+
+Continue a scene with Geiru
+
+1. Open H3 Clip Studio - Geiru chain. Select a reference photo. The frame
+   fits its orientation automatically. Enter the entire first prompt in H3
+   Prompt IDE, including any paragraphs. The photo is a character and scene
+   reference. H3 can vary the opening pose and composition.
+2. On Geiru Chain, click Run/Re-roll to make shot 1. Play the result.
+3. Edit the prompt to say what should happen next and click Approve. This
+   accepts the current shot and renders the next from its saved motion and
+   audio. Repeat for each new shot. Run/Re-roll repeats the current shot.
+4. To finish with the complete ending, set last_shot on Geiru Context Trim
+   to the current Save number and Run/Re-roll with that shot's original
+   prompt and seed. Use the new export as your final take. If you know the
+   final shot number in advance, set last_shot before rendering it.
+5. Open Join approved Geiru shots.cmd and select one numbered MP4 with audio
+   for each approved shot, from the same folder. The tool joins them in
+   filename order, opens the result, and saves it under clips\Joined videos.
+
+The default is 141 generated frames per shot at 24 fps. Geiru trims the
+overlap before writing each MP4. A completed two-shot chain contains 243
+frames, about 10.1 seconds. Manual Approve works one shot at a time.
+The Chain button runs automatically using the current prompt and segment count.
+
+On the RTX 5060 Ti 16 GB, the two-person sample at 1120 x 768 took 5 min
+9 sec for shot 1 and 6 min 19 sec for shot 2. The finished example is
+clips\Joined videos\Geiru 2026-12-04 21-10-43-0bded6.mp4.
+
+To resume the same chain, keep its saved latents. If reopening the saved
+workflow resets its counters, set Load to the last approved shot number
+and Save to the following number, enter the new prompt and use Run/Re-roll.
+Keep the canvas size consistent throughout a chain.
+
+The default working MP4s are in clips\ClipStudio\Geiru\clips. Saved motion
+and audio latents are in clips\ClipStudio\Geiru\latents. To keep a separate
+project, close an idle render and copy the complete ClipStudio\Geiru folder
+to a new archive folder before starting again with Reset. To resume that
+archive later, give its own paths to Load, Save, Keystone, Shot Counter and
+Video Combine. Reset returns the counters to Load 0 / Save 1. Rendering again
+at those indices replaces the latent in slot 1.
+
+Use a previous video as a reference with Roycho v7.5
+
+Open Roycho - MiniMax v7.5. Select a reference photo and a prior video,
+enter the full prompt, then click ComfyUI's Run. The previous video supplies
+motion and sound references. The default canvas fits the public sample at
+1120 x 768. When changing the aspect ratio, set the output width and height
+on the MiniMax node to match, using multiples of 32. Finished MP4s go under
+clips\Roycho. This local version runs the reference-video branch. The full
+upstream graph with its optional editing and upscaling branches is preserved
+in source\Roycho - MiniMax v7.5 - original.json.
+
+Workflow and node sources
+https://github.com/roycho87/geiru_context_suite
+https://github.com/roycho87/workflows/tree/main/workflows/minimax_wf
+https://github.com/ethanfel/ComfyUI-H3-Prompt-IDE
+https://github.com/kijai/ComfyUI-KJNodes
+https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite

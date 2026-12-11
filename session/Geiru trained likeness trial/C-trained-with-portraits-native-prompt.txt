@@ -1,0 +1,23 @@
+subject_definitions:
+<Picture 1> is the original scene photograph.
+<Picture 2> is a face portrait of the person labelled "her".
+<Picture 3> is a face portrait of the person labelled "her".
+Show exactly one person: the person the user identifies as "her". Keep that person recognizable throughout. Use these identity references for the named people: "her" = <Picture 2>, <Picture 3>. Each named person's portraits show different views of that same face. Keep that person's facial proportions, nose, eyes and jawline consistent as they move.
+
+summary:
+[keyframe completion + reference generation]
+Use <Picture 1> for the starting scene and composition. Begin in the photographed pose.
+
+retention_analysis:
+Preserve each visible person's own facial features across changes of angle and expression. Keep the appearance and setting from <Picture 1> except for changes requested in the shot. Use the assigned faces in <Picture 2>, <Picture 3>. Follow the actions in the order described. Keep the established cast, props and framing unless the shot calls for a change. Once the action finishes, hold its end state.
+
+detailed_description:
+Natural, coherent live-action footage.
+[Shot 1] ohwx woman. She turns slightly to her right, raises one open hand in a small wave, lowers it and looks back toward the camera.
+Throughout the shot, each visible person keeps their lips gently together and their jaw still. They express themselves through their eyes, cheeks and gestures as they carry out the action.
+
+overall_soundscape:
+N/A
+
+non_diegetic_music:
+N/A

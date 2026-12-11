@@ -1,0 +1,16 @@
+[32m[INFO][0m got prompt
+[1m[33m[WARNING][0m WARNING: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[32m[INFO][0m Requested to load MiniMaxH3
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 200 patches attached. Force pre-loaded 210 weights: 1175 KB.
+100%|##########| 8/8 [03:39<00:00, 27.83s/it]100%|##########| 8/8 [03:39<00:00, 27.48s/it]
+[32m[INFO][0m Geiru Save Latent: saved AV latent to D:\AI\H3 Clip Studio\clips\Long videos\2026-12-06 22-38-56-1dad57c8\latents\clip_00001.safetensors (video (1, 24, 42, 64, 48), audio (1, 32, 2, 235))
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-06 22-38-56-1dad57c8\latents\clip_00001.safetensors
+[32m[INFO][0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end)
+[32m[INFO][0m [32mPrompt executed in 270.58 seconds[0m

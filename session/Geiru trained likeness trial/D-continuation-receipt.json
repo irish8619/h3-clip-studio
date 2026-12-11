@@ -1,0 +1,94 @@
+{
+  "label": "D-C-with-continuation",
+  "parent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.mp4",
+  "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-54-56-850d4f4c\\Long video.mp4",
+  "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\D-C-with-continuation.mp4",
+  "seed": 102602068207,
+  "cli_argv": [
+    "C:\\AI\\Comfy-runtime-cu130\\Scripts\\python.exe",
+    "-u",
+    "D:\\AI\\H3 Clip Studio\\geiru_app_engine.py",
+    "render",
+    "--source",
+    "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.mp4",
+    "--frames",
+    "141",
+    "--prompts-file",
+    "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\D-continuation-prompt.txt",
+    "--seed",
+    "102602068207"
+  ],
+  "exit_code": 0,
+  "total_cli_seconds_including_export": 399.97755020001205,
+  "verification_seconds": 1.0301196000073105,
+  "inherited_model": "triprism_her",
+  "inherited_audio_mode": "silent",
+  "inherited_references": {
+    "subject": "her",
+    "pictures": [
+      "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-1-Her-in-daylight---IMG_0976.png",
+      "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-2-Her-alternate-angle---IMG_5299.png"
+    ],
+    "videos": [],
+    "audios": [],
+    "picture_roles": [
+      "her",
+      "her"
+    ]
+  },
+  "shot_number": 2,
+  "parent_frames": 124,
+  "new_native_frames": 141,
+  "added_usable_frames": 102,
+  "output_frames": 226,
+  "fps": 24,
+  "duration_seconds": "9.416667",
+  "join_frame_index": 124,
+  "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-54-56-850d4f4c",
+  "phone_local_range_check": {
+    "status": 206,
+    "content_type": "video/mp4",
+    "content_range": "bytes 0-1023/6883591",
+    "received_bytes": 1024
+  },
+  "parent_hashes_unchanged": true,
+  "sha256": "d7937ee6a69c2a6e33cbba5b357958a167432a665e3b9408912f921c19c76aab",
+  "queue_after": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "automatic_trigger_verified": true,
+  "engine_settings": {
+    "seed": 102602068207,
+    "raw_frames": 141,
+    "shot_number": 2,
+    "prior_full_tail": false,
+    "expected_added_frames": 102,
+    "reduce_voices": false,
+    "audio_mode": "silent",
+    "model": "triprism_her",
+    "diffusion_checkpoint": "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors",
+    "identity_lora": "Her H3 Ref2VA 100 102602dd.safetensors",
+    "identity_lora_strength": 0.8
+  },
+  "parent_first124_decoded_frames_identical": true,
+  "transition_sheet": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\D-continuation-transition-sheet.jpg",
+  "join_face_sheet": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\D-continuation-join-face-sheet.jpg",
+  "packet_timing_verified": {
+    "count": 226,
+    "all_pts_match_frame_index_div24": true,
+    "all_packet_durations_1_over24": true,
+    "join_pts_seconds": [
+      5.083333,
+      5.125,
+      5.166667,
+      5.208333,
+      5.25
+    ]
+  },
+  "visual_review": {
+    "join": "No visible cut or pose reset across frames123/124 in sampled join sheet; face, hair, hand, railing align.",
+    "action": "Looks away over railing, turning some upper body along with head, then returns toward camera with small closed-mouth smile; hands stay down/holding existing item.",
+    "limitations": "Visual review uses extracted frames; no additional GPU render was run."
+  }
+}

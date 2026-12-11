@@ -1,0 +1,174 @@
+[
+  {
+    "t": "2026-12-06T22:34:13.012048",
+    "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.171163",
+    "m": "\u001b[1m\u001b[33m[WARNING]\u001b[0m WARNING: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.191760",
+    "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\vae\\\\minimax_h3_video_vae_fp16.safetensors']\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.357311",
+    "m": "\u001b[32m[INFO]\u001b[0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float16\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.383492",
+    "m": "\u001b[32m[INFO]\u001b[0m Found quantization metadata version 1\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.383492",
+    "m": "\u001b[32m[INFO]\u001b[0m Detected mixed precision quantization\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.383492",
+    "m": "\u001b[32m[INFO]\u001b[0m Using mixed precision operations\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.383492",
+    "m": "\u001b[32m[INFO]\u001b[0m Native ops: convrot_w4a4, int8_tensorwise, asym_w4a8_int8, float8_e5m2, mxfp8, nvfp4, float8_e4m3fn \n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.403588",
+    "m": "\u001b[32m[INFO]\u001b[0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.406070",
+    "m": "\u001b[32m[INFO]\u001b[0m model_type FLOW_AV\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.408027",
+    "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\diffusion_models\\\\Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors']\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.548729",
+    "m": "\u001b[32m[INFO]\u001b[0m Found quantization metadata version 1\n"
+  },
+  {
+    "t": "2026-12-06T22:34:13.548729",
+    "m": "\u001b[32m[INFO]\u001b[0m Using MixedPrecisionOps for text encoder\n"
+  },
+  {
+    "t": "2026-12-06T22:34:14.025653",
+    "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\text_encoders\\\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors']\n"
+  },
+  {
+    "t": "2026-12-06T22:34:14.079285",
+    "m": "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16\n"
+  },
+  {
+    "t": "2026-12-06T22:34:14.099882",
+    "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3VideoVAE\n"
+  },
+  {
+    "t": "2026-12-06T22:34:14.157746",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:34:14.381812",
+    "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3TEModel_\n"
+  },
+  {
+    "t": "2026-12-06T22:34:14.503442",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 25882MB Staged. 0 patches attached. Force pre-loaded 310 weights: 1272 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:34:26.693034",
+    "m": "[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged"
+  },
+  {
+    "t": "2026-12-06T22:34:26.693034",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:34:26.703869",
+    "m": "[Geiru Context Noise] nothing held (first shot?) - latent passed through"
+  },
+  {
+    "t": "2026-12-06T22:34:26.703869",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:34:26.707513",
+    "m": "[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through"
+  },
+  {
+    "t": "2026-12-06T22:34:26.707513",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:34:26.853248",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:34:27.252364",
+    "m": "[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through"
+  },
+  {
+    "t": "2026-12-06T22:34:27.252364",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:34:27.312185",
+    "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3\n"
+  },
+  {
+    "t": "2026-12-06T22:34:27.313161",
+    "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+  },
+  {
+    "t": "2026-12-06T22:34:27.425585",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:38:06.857821",
+    "m": "\r100%|##########| 8/8 [03:31<00:00, 26.83s/it]"
+  },
+  {
+    "t": "2026-12-06T22:38:06.857821",
+    "m": "\r100%|##########| 8/8 [03:31<00:00, 26.40s/it]"
+  },
+  {
+    "t": "2026-12-06T22:38:06.858804",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:38:07.508413",
+    "m": "\u001b[32m[INFO]\u001b[0m Geiru Save Latent: saved AV latent to D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\latents\\clip_00001.safetensors (video (1, 24, 42, 64, 48), audio (1, 32, 2, 235))\n"
+  },
+  {
+    "t": "2026-12-06T22:38:07.508413",
+    "m": "[Geiru Save Latent] saved D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\latents\\clip_00001.safetensors"
+  },
+  {
+    "t": "2026-12-06T22:38:07.508413",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:38:07.559897",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:38:50.638108",
+    "m": "[Geiru Context Trim] shot 1 of 1..99999: first clip"
+  },
+  {
+    "t": "2026-12-06T22:38:50.638108",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:38:50.638108",
+    "m": "[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end)"
+  },
+  {
+    "t": "2026-12-06T22:38:50.638108",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:38:53.477318",
+    "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 280.31 seconds\u001b[0m\n"
+  }
+]

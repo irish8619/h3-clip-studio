@@ -1,0 +1,24 @@
+{
+  "name": "FastH3 Omni - Beach - Corrected Opening",
+  "source": "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-05 21-07-42-d245dedb\\reference.png",
+  "references": {
+    "subject": "both",
+    "pictures": [
+      "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-05 21-07-42-d245dedb\\References\\references-ecbildxg\\picture-1-Her-in-daylight---IMG_0976.png",
+      "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-05 21-07-42-d245dedb\\References\\references-ecbildxg\\picture-2-Her-alternate-angle---IMG_5299.png"
+    ],
+    "videos": [],
+    "audios": [],
+    "picture_roles": [
+      "her",
+      "her"
+    ]
+  },
+  "prompts": [
+    "Both people stand on the sandy beach facing the camera. The woman is on the left, completely nude. The man is on the right. She smiles at the camera. She shifts her weight onto one leg, bends the other knee and lifts that foot clear of the sand. She slowly extends the raised leg forward, leaving visible space between her heel and the sand. With that leg still in the air, she points her toes tightly, holds the point, then flexes them open and closed so the sole is clearly shown. Her foot remains raised at the end of the shot. She keeps looking straight into the lens. He stands relaxed beside her, watching. The camera holds a fixed tripod wide shot at one focal length. Both people are visible from head to toe, with sand below their feet and the ocean behind them. The framing stays the same while she lifts her leg. Bright natural daylight, soft sound of waves and a light breeze.",
+    "Start with her foot still raised from the previous shot. She draws the extended leg back, lowers her foot to the sand beside her other foot, and settles into a comfortable standing pose. Both continue facing the camera. She makes small natural movements while looking into the lens, completely nude. He stays on her right side, relaxed. The camera stays on the same fixed tripod with the same focal length as the previous shot. Both people remain visible head to toe against the beach and ocean. Through the final frame the standing man stays the same size in the image, the horizon stays level at the same height, and sand is visible below their feet. Bright natural daylight, soft waves, light breeze."
+  ],
+  "frames": 345,
+  "audio_mode": "reduce_voices",
+  "model": "fast_h3_omni"
+}

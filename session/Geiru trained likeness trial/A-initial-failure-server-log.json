@@ -1,0 +1,1208 @@
+{
+  "entries": [
+    {
+      "t": "2026-12-06T01:29:44.310821",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.62s/it]"
+    },
+    {
+      "t": "2026-12-06T01:29:44.310821",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:29:47.561124",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:29:47.674411",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:30:44.830110",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.68s/it]"
+    },
+    {
+      "t": "2026-12-06T01:30:44.830110",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.68s/it]"
+    },
+    {
+      "t": "2026-12-06T01:30:44.830110",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:30:48.096158",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:31:11.036573",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 183.38 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:31:14.596275",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:31:14.774346",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:31:17.445267",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:31:17.465865",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:31:25.475517",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:31:25.595193",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:32:22.776374",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.66s/it]"
+    },
+    {
+      "t": "2026-12-06T01:32:22.776374",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.66s/it]"
+    },
+    {
+      "t": "2026-12-06T01:32:22.776374",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:32:26.132991",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:33:23.269708",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.65s/it]"
+    },
+    {
+      "t": "2026-12-06T01:33:23.269708",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.65s/it]"
+    },
+    {
+      "t": "2026-12-06T01:33:23.269708",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:33:26.522980",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:33:49.502921",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.90 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:33:52.466880",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:33:52.655610",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:33:55.316384",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:33:55.333303",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:34:17.119135",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:34:17.233051",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:35:14.277440",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.63s/it]"
+    },
+    {
+      "t": "2026-12-06T01:35:14.277440",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.63s/it]"
+    },
+    {
+      "t": "2026-12-06T01:35:14.277440",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:35:17.632866",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:36:14.797132",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.68s/it]"
+    },
+    {
+      "t": "2026-12-06T01:36:14.797132",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.68s/it]"
+    },
+    {
+      "t": "2026-12-06T01:36:14.797132",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:36:18.058452",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:36:41.377652",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 168.90 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:36:44.950391",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:36:45.133386",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:36:47.772283",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:36:47.789949",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:36:55.795621",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:36:55.911408",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:37:53.107916",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.68s/it]"
+    },
+    {
+      "t": "2026-12-06T01:37:53.107916",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.68s/it]"
+    },
+    {
+      "t": "2026-12-06T01:37:53.107916",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:37:56.467520",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:38:53.600415",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.65s/it]"
+    },
+    {
+      "t": "2026-12-06T01:38:53.600415",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.65s/it]"
+    },
+    {
+      "t": "2026-12-06T01:38:53.600415",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:38:56.862938",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:39:19.918849",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.96 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:39:22.970965",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:39:23.150670",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:39:25.818601",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:39:25.839223",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:40:05.021223",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:40:05.136969",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:41:02.168727",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.60s/it]"
+    },
+    {
+      "t": "2026-12-06T01:41:02.168727",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.60s/it]"
+    },
+    {
+      "t": "2026-12-06T01:41:02.168727",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:41:05.520727",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:42:02.658035",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.68s/it]"
+    },
+    {
+      "t": "2026-12-06T01:42:02.658035",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.68s/it]"
+    },
+    {
+      "t": "2026-12-06T01:42:02.658035",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:42:05.911683",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:42:28.849561",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 185.87 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:42:32.637128",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:42:32.816202",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:42:35.469727",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:42:35.491825",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:42:43.606959",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:42:43.721213",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:43:40.811954",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.63s/it]"
+    },
+    {
+      "t": "2026-12-06T01:43:40.811954",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.63s/it]"
+    },
+    {
+      "t": "2026-12-06T01:43:40.811954",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:43:44.047632",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:43:44.133909",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:44:41.144616",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.61s/it]"
+    },
+    {
+      "t": "2026-12-06T01:44:41.144616",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.61s/it]"
+    },
+    {
+      "t": "2026-12-06T01:44:41.144616",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:44:44.410952",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:45:07.389865",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.75 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:45:10.375855",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:45:10.548101",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:45:13.195677",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:45:13.211866",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:45:21.224535",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:45:21.326437",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:46:18.186974",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.42s/it]"
+    },
+    {
+      "t": "2026-12-06T01:46:18.186974",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.42s/it]"
+    },
+    {
+      "t": "2026-12-06T01:46:18.186974",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:46:21.409157",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:46:21.522440",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:47:18.361036",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.47s/it]"
+    },
+    {
+      "t": "2026-12-06T01:47:18.361036",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.47s/it]"
+    },
+    {
+      "t": "2026-12-06T01:47:18.361036",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:47:21.614452",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:47:44.655767",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.27 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:47:48.507673",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:47:48.704517",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:47:51.381810",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:47:51.402201",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:47:59.283400",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:47:59.384255",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:48:56.397045",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.60s/it]"
+    },
+    {
+      "t": "2026-12-06T01:48:56.397045",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.60s/it]"
+    },
+    {
+      "t": "2026-12-06T01:48:56.397045",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:48:59.638595",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:48:59.751846",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:49:56.714229",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.50s/it]"
+    },
+    {
+      "t": "2026-12-06T01:49:56.714229",
+      "m": "\r100%|##########| 2/2 [00:53<00:00, 26.50s/it]"
+    },
+    {
+      "t": "2026-12-06T01:49:56.714229",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:49:59.968830",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:50:22.931049",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.42 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:50:25.839976",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:50:26.008732",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:50:28.690523",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:50:28.707665",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:50:36.571219",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:50:36.684525",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:51:33.578861",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T01:51:33.578861",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T01:51:33.578861",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:51:36.822807",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:51:36.950425",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:52:33.915303",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.49s/it]"
+    },
+    {
+      "t": "2026-12-06T01:52:33.915303",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.49s/it]"
+    },
+    {
+      "t": "2026-12-06T01:52:33.915303",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:52:37.168095",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:53:00.191763",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.35 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:53:01.845239",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:53:02.016752",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:53:04.688162",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:53:04.705867",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:53:12.582822",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:53:12.682253",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:54:09.587848",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T01:54:09.587848",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T01:54:09.587848",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:54:12.820127",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:54:12.924086",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:55:09.861530",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.49s/it]"
+    },
+    {
+      "t": "2026-12-06T01:55:09.861530",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.49s/it]"
+    },
+    {
+      "t": "2026-12-06T01:55:09.861530",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:55:13.116895",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:55:36.125704",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.27 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:55:39.142639",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:55:39.338103",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:55:42.015075",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:55:42.032741",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:55:50.555674",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:55:50.676299",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:56:47.577098",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.44s/it]"
+    },
+    {
+      "t": "2026-12-06T01:56:47.577098",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.44s/it]"
+    },
+    {
+      "t": "2026-12-06T01:56:47.577098",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:56:50.804125",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:56:50.919378",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:57:47.858288",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.46s/it]"
+    },
+    {
+      "t": "2026-12-06T01:57:47.858288",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.46s/it]"
+    },
+    {
+      "t": "2026-12-06T01:57:47.858288",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:57:51.102370",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:58:14.146085",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 155.00 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T01:58:18.065494",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T01:58:18.256834",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:58:20.955945",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:58:20.975598",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:58:28.781318",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:58:28.895499",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T01:59:25.742043",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.44s/it]"
+    },
+    {
+      "t": "2026-12-06T01:59:25.742043",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.44s/it]"
+    },
+    {
+      "t": "2026-12-06T01:59:25.742043",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T01:59:28.983583",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T01:59:29.101364",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:00:26.054116",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T02:00:26.054116",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T02:00:26.054116",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T02:00:29.302581",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:00:52.303938",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.23 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T02:00:55.214160",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T02:00:55.407446",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:00:58.072786",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:00:58.094380",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:01:05.900821",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:01:06.015076",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:02:02.899674",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.47s/it]"
+    },
+    {
+      "t": "2026-12-06T02:02:02.899674",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.47s/it]"
+    },
+    {
+      "t": "2026-12-06T02:02:02.899674",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T02:02:06.157343",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:02:06.263285",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:03:03.200051",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T02:03:03.200051",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T02:03:03.200051",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T02:03:06.445441",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:03:29.391097",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.17 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T02:03:31.155471",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T02:03:31.347589",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:03:34.029460",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:03:34.052004",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:03:41.840500",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:03:41.943493",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:04:38.850278",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.47s/it]"
+    },
+    {
+      "t": "2026-12-06T02:04:38.850278",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.47s/it]"
+    },
+    {
+      "t": "2026-12-06T02:04:38.850278",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T02:04:42.090252",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:04:42.199631",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:05:39.164877",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.49s/it]"
+    },
+    {
+      "t": "2026-12-06T02:05:39.164877",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.49s/it]"
+    },
+    {
+      "t": "2026-12-06T02:05:39.164877",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T02:05:42.411071",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:06:05.380003",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.22 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T02:06:08.304789",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T02:06:08.492202",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:06:11.151022",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:06:11.171620",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:06:18.980106",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:06:19.094399",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:07:16.001385",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T02:07:16.001385",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.48s/it]"
+    },
+    {
+      "t": "2026-12-06T02:07:16.001385",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T02:07:19.240719",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T02:07:19.333080",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:08:16.295078",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.49s/it]"
+    },
+    {
+      "t": "2026-12-06T02:08:16.295078",
+      "m": "\r100%|##########| 2/2 [00:52<00:00, 26.49s/it]"
+    },
+    {
+      "t": "2026-12-06T02:08:16.295078",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T02:08:19.546124",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T02:08:42.519434",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 154.21 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T12:42:37.217855",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T12:42:37.584528",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:42:40.556459",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T12:42:40.590295",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:42:52.338493",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:44:14.273889",
+      "m": "\r100%|##########| 2/2 [01:17<00:00, 38.77s/it]"
+    },
+    {
+      "t": "2026-12-06T12:44:14.273889",
+      "m": "\r100%|##########| 2/2 [01:17<00:00, 38.77s/it]"
+    },
+    {
+      "t": "2026-12-06T12:44:14.273889",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T12:44:18.825991",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:45:41.909027",
+      "m": "\r100%|##########| 2/2 [01:21<00:00, 40.96s/it]"
+    },
+    {
+      "t": "2026-12-06T12:45:41.909027",
+      "m": "\r100%|##########| 2/2 [01:21<00:00, 40.96s/it]"
+    },
+    {
+      "t": "2026-12-06T12:45:41.909027",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T12:45:42.134534",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:46:04.974925",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 207.73 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T12:46:16.621970",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T12:46:16.842665",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:46:19.659728",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T12:46:19.680214",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:46:44.479062",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T12:46:44.570763",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:47:45.169159",
+      "m": "\r100%|##########| 2/2 [00:56<00:00, 28.06s/it]"
+    },
+    {
+      "t": "2026-12-06T12:47:45.169159",
+      "m": "\r100%|##########| 2/2 [00:56<00:00, 28.07s/it]"
+    },
+    {
+      "t": "2026-12-06T12:47:45.169159",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T12:47:48.635140",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:48:48.359817",
+      "m": "\r100%|##########| 2/2 [00:56<00:00, 28.05s/it]"
+    },
+    {
+      "t": "2026-12-06T12:48:48.359817",
+      "m": "\r100%|##########| 2/2 [00:56<00:00, 28.05s/it]"
+    },
+    {
+      "t": "2026-12-06T12:48:48.359817",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T12:48:51.880655",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:49:14.415704",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:49:38.920025",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 202.29 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T12:49:47.394111",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T12:49:47.611329",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanTEModel prepared for dynamic VRAM loading. 6419MB Staged. 0 patches attached. Force pre-loaded 73 weights: 488 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:49:50.418291",
+      "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+    },
+    {
+      "t": "2026-12-06T12:49:50.440834",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:50:01.043635",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:51:23.001877",
+      "m": "\r100%|##########| 2/2 [01:15<00:00, 37.79s/it]"
+    },
+    {
+      "t": "2026-12-06T12:51:23.001877",
+      "m": "\r100%|##########| 2/2 [01:15<00:00, 37.79s/it]"
+    },
+    {
+      "t": "2026-12-06T12:51:23.001877",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T12:51:27.518739",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WAN21 prepared for dynamic VRAM loading. 13630MB Staged. 400 patches attached. Force pre-loaded 160 weights: 1603 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:52:47.781219",
+      "m": "\r100%|##########| 2/2 [01:16<00:00, 38.09s/it]"
+    },
+    {
+      "t": "2026-12-06T12:52:47.781219",
+      "m": "\r100%|##########| 2/2 [01:16<00:00, 38.09s/it]"
+    },
+    {
+      "t": "2026-12-06T12:52:47.781219",
+      "m": "\n"
+    },
+    {
+      "t": "2026-12-06T12:52:52.114853",
+      "m": "\u001b[32m[INFO]\u001b[0m Model WanVAE prepared for dynamic VRAM loading. 241MB Staged. 0 patches attached. Force pre-loaded 60 weights: 61 KB.\n"
+    },
+    {
+      "t": "2026-12-06T12:53:14.427382",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 207.03 seconds\u001b[0m\n"
+    },
+    {
+      "t": "2026-12-06T13:10:14.651564",
+      "m": "\u001b[32m[INFO]\u001b[0m Using RAM pressure cache.\n"
+    },
+    {
+      "t": "2026-12-06T15:09:47.967220",
+      "m": "\u001b[32m[INFO]\u001b[0m Using RAM pressure cache.\n"
+    },
+    {
+      "t": "2026-12-06T22:33:25.624358",
+      "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+    },
+    {
+      "t": "2026-12-06T22:33:25.806621",
+      "m": "\u001b[1m\u001b[33m[WARNING]\u001b[0m WARNING: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'\n"
+    },
+    {
+      "t": "2026-12-06T22:33:25.911910",
+      "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\vae\\\\minimax_h3_video_vae_fp16.safetensors']\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.134125",
+      "m": "\u001b[32m[INFO]\u001b[0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float16\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.173804",
+      "m": "\u001b[32m[INFO]\u001b[0m Found quantization metadata version 1\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.173804",
+      "m": "\u001b[32m[INFO]\u001b[0m Detected mixed precision quantization\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.175308",
+      "m": "\u001b[32m[INFO]\u001b[0m Using mixed precision operations\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.176288",
+      "m": "\u001b[32m[INFO]\u001b[0m Native ops: convrot_w4a4, int8_tensorwise, asym_w4a8_int8, float8_e5m2, mxfp8, nvfp4, float8_e4m3fn \n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.204690",
+      "m": "\u001b[32m[INFO]\u001b[0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.210104",
+      "m": "\u001b[32m[INFO]\u001b[0m model_type FLOW_AV\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.212057",
+      "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\diffusion_models\\\\Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors']\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.549043",
+      "m": "\u001b[32m[INFO]\u001b[0m Found quantization metadata version 1\n"
+    },
+    {
+      "t": "2026-12-06T22:33:26.553928",
+      "m": "\u001b[32m[INFO]\u001b[0m Using MixedPrecisionOps for text encoder\n"
+    },
+    {
+      "t": "2026-12-06T22:33:27.245179",
+      "m": "\u001b[32m[INFO]\u001b[0m Model storage policy: fast_disk=True paths=['C:\\\\AI\\\\ComfyUI-models\\\\text_encoders\\\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors']\n"
+    },
+    {
+      "t": "2026-12-06T22:33:27.350892",
+      "m": "\u001b[32m[INFO]\u001b[0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16\n"
+    },
+    {
+      "t": "2026-12-06T22:33:27.381958",
+      "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3VideoVAE\n"
+    },
+    {
+      "t": "2026-12-06T22:33:27.889449",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:33:28.169314",
+      "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3TEModel_\n"
+    },
+    {
+      "t": "2026-12-06T22:33:28.312561",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 25882MB Staged. 0 patches attached. Force pre-loaded 310 weights: 1272 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:33:39.906538",
+      "m": "\u001b[1m\u001b[31m[ERROR]\u001b[0m aimdo: src-win/xfer-file-plat.c:43:ERROR:xfer_file_read_at: GetOverlappedResult failed error=1450 handle=0000000000001254 offset=21988614488 size=2097152\n"
+    },
+    {
+      "t": "2026-12-06T22:33:39.906538",
+      "m": "\u001b[1m\u001b[31m[ERROR]\u001b[0m aimdo: src/xfer-file.c:118:ERROR:xfer_file_read: worker failed handle=0x1254 offset=21976031576 size=63963136\n"
+    },
+    {
+      "t": "2026-12-06T22:33:39.906538",
+      "m": "\u001b[1m\u001b[31m[ERROR]\u001b[0m aimdo: src/hostbuf.c:275:ERROR:hostbuf_read_file_slice: file read failed handle=0x1254 file_offset=21976031576 size=63963136 host_offset=13635644416\n"
+    },
+    {
+      "t": "2026-12-06T22:33:40.098268",
+      "m": "\u001b[1m\u001b[31m[ERROR]\u001b[0m !!! Exception during processing !!! HostBuffer.read_file_slice failed\n"
+    },
+    {
+      "t": "2026-12-06T22:33:40.470099",
+      "m": "\u001b[1m\u001b[31m[ERROR]\u001b[0m Traceback (most recent call last):\n  File \"D:\\AI\\ComfyUI\\execution.py\", line 547, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n  File \"D:\\AI\\ComfyUI\\execution.py\", line 352, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n  File \"D:\\AI\\ComfyUI\\execution.py\", line 326, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n  File \"D:\\AI\\ComfyUI\\execution.py\", line 314, in process_inputs\n    result = f(**inputs)\n  File \"D:\\AI\\ComfyUI\\comfy_api\\internal\\__init__.py\", line 149, in wrapped_func\n    return method(locked_class, **inputs)\n  File \"D:\\AI\\ComfyUI\\comfy_api\\latest\\_io.py\", line 2053, in EXECUTE_NORMALIZED\n    to_return = cls.execute(*args, **kwargs)\n  File \"D:\\AI\\ComfyUI\\comfy_extras\\nodes_minimax_h3.py\", line 361, in execute\n    cond = clip.encode_from_tokens_scheduled(tokens)\n  File \"D:\\AI\\ComfyUI\\comfy\\sd.py\", line 346, in encode_from_tokens_scheduled\n    pooled_dict = self.encode_from_tokens(tokens, return_pooled=return_pooled, return_dict=True)\n  File \"D:\\AI\\ComfyUI\\comfy\\sd.py\", line 417, in encode_from_tokens\n    o = self.cond_stage_model.encode_token_weights(tokens)\n  File \"D:\\AI\\ComfyUI\\comfy\\sd1_clip.py\", line 743, in encode_token_weights\n    out = getattr(self, self.clip).encode_token_weights(token_weight_pairs)\n  File \"D:\\AI\\ComfyUI\\comfy\\text_encoders\\minimax.py\", line 114, in encode_token_weights\n    out = super().encode_token_weights(token_weight_pairs)\n  File \"D:\\AI\\ComfyUI\\comfy\\sd1_clip.py\", line 45, in encode_token_weights\n    o = self.encode(to_encode)\n  File \"D:\\AI\\ComfyUI\\comfy\\sd1_clip.py\", line 306, in encode\n    return self(tokens)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\AI\\ComfyUI\\comfy\\sd1_clip.py\", line 279, in forward\n    outputs = self.transformer(None, attention_mask_model, embeds=embeds, num_tokens=num_tokens, intermediate_output=intermediate_output, final_layer_norm_intermediate=self.layer_norm_hidden_state, dtype=torch.float32, embeds_info=embeds_info)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\AI\\ComfyUI\\comfy\\text_encoders\\minimax.py\", line 100, in forward\n    return super().forward(input_ids, attention_mask=attention_mask, embeds=embeds,\n  File \"D:\\AI\\ComfyUI\\comfy\\text_encoders\\qwen3vl.py\", line 100, in forward\n    return self.model(\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\AI\\ComfyUI\\comfy\\text_encoders\\llama.py\", line 1022, in forward\n    comfy.model_prefetch.prefetch_queue_pop(\n  File \"D:\\AI\\ComfyUI\\comfy\\model_prefetch.py\", line 184, in prefetch_queue_pop\n    core()\n  File \"D:\\AI\\ComfyUI\\comfy\\text_encoders\\llama.py\", line 1008, in core\n    output, current_kv = layer(\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\AI\\ComfyUI\\comfy\\text_encoders\\llama.py\", line 786, in forward\n    x = self.mlp(x)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\AI\\ComfyUI\\comfy\\text_encoders\\llama.py\", line 752, in forward\n    return self.down_proj(self.activation(self.gate_proj(x)) * self.up_proj(x))\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"C:\\AI\\Comfy-runtime-cu130\\lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\AI\\ComfyUI\\comfy\\ops.py\", line 1474, in forward\n    output = self.forward_comfy_cast_weights(\n  File \"D:\\AI\\ComfyUI\\comfy\\ops.py\", line 1396, in forward_comfy_cast_weights\n    with CastBiasWeightContext(\n  File \"D:\\AI\\ComfyUI\\comfy\\ops.py\", line 469, in __init__\n    self.state = (None, None) if self.slf is None else cast_bias_weight(*args, **kwargs)\n  File \"D:\\AI\\ComfyUI\\comfy\\ops.py\", line 380, in cast_bias_weight\n    offload_stream = cast_modules_with_vbar([s], dtype, device, bias_dtype, non_blocking)\n  File \"D:\\AI\\ComfyUI\\comfy\\ops.py\", line 237, in cast_modules_with_vbar\n    handle_pin(s, pin, xfer_source, xfer_dest, subset=subset, size=dest_size)\n  File \"D:\\AI\\ComfyUI\\comfy\\ops.py\", line 235, in handle_pin\n    cast_maybe_lowvram_patch(source, pin, offload_stream, xfer_dest2=dest)\n  File \"D:\\AI\\ComfyUI\\comfy\\ops.py\", line 226, in cast_maybe_lowvram_patch\n    comfy.model_management.cast_to_gathered(xfer_source, xfer_dest, non_blocking=non_blocking, stream=stream, r2=xfer_dest2)\n  File \"D:\\AI\\ComfyUI\\comfy\\model_management.py\", line 1563, in cast_to_gathered\n    if comfy.memory_management.read_tensor_file_slice_into(tensor, dest_view, stream=stream, destination2=dest2_view):\n  File \"D:\\AI\\ComfyUI\\comfy\\memory_management.py\", line 21, in read_tensor_file_slice_into\n    if not read_tensor_file_slice_into(tensor._qdata,\n  File \"D:\\AI\\ComfyUI\\comfy\\memory_management.py\", line 70, in read_tensor_file_slice_into\n    hostbuf.read_file_slice(file_obj, info.offset, info.size,\n  File \"D:\\AI\\ComfyUI\\venv\\Lib\\site-packages\\comfy_aimdo\\host_buffer.py\", line 109, in read_file_slice\n    raise RuntimeError(\"HostBuffer.read_file_slice failed\")\nRuntimeError: HostBuffer.read_file_slice failed\n\n"
+    },
+    {
+      "t": "2026-12-06T22:33:40.474984",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 14.69 seconds\u001b[0m\n"
+    }
+  ],
+  "size": {
+    "cols": 80,
+    "rows": 24
+  }
+}

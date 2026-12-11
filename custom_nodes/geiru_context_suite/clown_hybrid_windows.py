@@ -1,0 +1,1153 @@
+"""Geiru Hybrid Windows (was Clowntext Hybrid Windows). Geiru Window Director plugs in after it (optional).
+
+Memory: the full-length copies of the video that are kept between window passes (state, clean guesses, starting
+latent and mask, snapshots, keystone, capstone) wait in system RAM and only go to the GPU when a pass needs them, and
+each window's own steps run on just that window (video and sound) instead of the whole video with the rest frozen.
+The math is the same, so the result is bit for bit what the full-length way gives; the GPU memory stays the size of
+one window however long the video is.
+
+One long MiniMax H3 render in overlapping windows, done the HybridWindows way (JalenBrunson's ComfyUI-HybridWindows,
+from the Rolling Diffusion paper), on top of kijai's MiniMax H3 context windows in ComfyUI (PR #17425,
+comfy/context_windows.py, GPL-3). What this node adds is the keystone and capstone.
+
+1. Window 1 runs the first switch_step steps. A snapshot is saved.
+2. Window 1 carries on to the last step, only to get its finished frame 0 (the keystone) and its last single-frame
+   latent (the capstone). That finish is thrown away and window 1 goes back to the snapshot.
+3. Windows 2, 3... run the first switch_step steps in order. The overlap with the windows before is locked to those
+   windows' clean guess at switch_step (finished_handoff: their finished frames). The keystone is locked into each
+   window's first slot, and the capstone is tacked onto its back from capstone_step (and cut off again).
+4. The rest of the steps run as kijai's blended windows over the whole video.
+
+context_noise (off by default): ethanfel's (Lumifel's) context noise on each window's pinned overlap during its own
+steps: part of the current noise, fading to none at the join, instead of locking the overlap fully clean.
+
+sound_first (off by default): the sound is rendered first on its own (blended windows on every step, picture at 64x64), then locked in,
+so the main render only makes the picture.
+
+keystone_attention (off by default): during each window's own steps, the keystone pulls harder than the overlap from
+the windows before (Geiru Keystone Attention's balance) on the chosen blocks (the 13 lighting blocks by default).
+
+The sampler itself is unchanged: it's re-run in short passes, one window at a time.
+"""
+import copy
+import inspect
+import logging
+import os
+
+import torch
+
+import comfy.conds
+import comfy.context_windows as cw
+import comfy.nested_tensor
+import comfy.model_sampling
+import comfy.patcher_extension
+import comfy.utils
+
+from .nodes import _split
+from .hybrid_keystone_attention import add_keystone_attention, parse_blocks, _ranges, LIGHTING_BLOCKS, BLOCK_MODES as KA_BLOCK_MODES
+
+KA_TAKE_FROM = ["context slice", "whole pie"]
+
+CATEGORY = "Geiru Context Suite"
+WHO = "Geiru Hybrid Windows"
+PROGRESS_DIR = "geiru_hybrid_progress"     # in ComfyUI's output folder
+PROGRESS_FILE = "crash_protection.pt"
+
+
+def _free_vram():
+    try:
+        import comfy.model_management as mm
+        mm.soft_empty_cache()
+    except Exception:
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+
+def _with_room(fn, like=None):
+    """Run fn (a small job that puts a window's result together). On a card that is full (ComfyUI's low-VRAM
+    loading can leave no free memory between model calls) it asks ComfyUI to give some model memory back and tries
+    once more, instead of stopping the run with an out-of-memory error."""
+    try:
+        return fn()
+    except Exception as exc:
+        import comfy.model_management as mm
+        if not mm.is_oom(exc):
+            raise
+    # outside the except block, so the failed attempt's tensors are already let go
+    try:
+        import comfy.model_management as mm
+        need = 512 * 1024 * 1024
+        if like is not None:
+            need += 4 * int(like.numel()) * int(like.element_size())
+        logging.info("[%s] the card was full while putting a window's result together; freeing %.0f MB and "
+                     "trying again", WHO, need / 2 ** 20)
+        mm.soft_empty_cache()
+        mm.free_memory(need, getattr(like, "device", None) if like is not None else mm.get_torch_device())
+        mm.soft_empty_cache()
+    except Exception as exc:
+        logging.warning("[%s] could not free memory: %s", WHO, exc)
+    return fn()
+
+
+def _progress_path():
+    try:
+        import folder_paths
+        base = folder_paths.get_output_directory()
+    except Exception:
+        base = "output"
+    d = os.path.join(base, PROGRESS_DIR)
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, PROGRESS_FILE)
+
+
+def _cond_sig(conds):
+    """A fingerprint of the prompts (the conditioning tensors), so a changed prompt is never picked up as the same run."""
+    sig = []
+    for c in (conds[0] if conds else []) or []:
+        mc = c.get("model_conds", {}) if isinstance(c, dict) else {}
+        for name in sorted(mc):
+            t = getattr(mc[name], "cond", None)
+            if torch.is_tensor(t):
+                f = t.detach().float()
+                flat = f.flatten()
+                step = max(1, flat.numel() // 64)
+                sig.append([name, list(map(int, f.shape)), round(float(f.sum()), 3), round(float(f.abs().sum()), 3),
+                            [round(float(v), 4) for v in flat[::step][:64].cpu()]])
+    return sig
+
+
+def _run_id(extra_args, shapes, sigmas, windows, k, h):
+    """What a saved run must match to be picked up again: seed, prompts, latent size, schedule, windows and settings."""
+    return {"seed": int(extra_args.get("seed", 0) or 0), "conds": getattr(h, "cond_sig", None),
+            "shapes": [list(map(int, sh)) for sh in shapes],
+            "sigmas": [round(float(x), 5) for x in sigmas], "windows": [list(map(int, w)) for w in windows],
+            "k": int(k), "keystone": bool(h.detail_swap), "capstone": bool(h.back_capstone),
+            "handoff": bool(getattr(h, "finished_handoff", False)), "noise": float(h.context_noise),
+            "fade": str(h.context_noise_fade),
+            **({"keystone_step": int(h.keystone_step)} if int(getattr(h, "keystone_step", 0)) > 0 else {})}
+
+
+def _cpu(t):
+    return None if t is None else t.detach().to("cpu")
+
+
+def _save_progress(run_id, **data):
+    path = _progress_path()
+    tmp = path + ".tmp"
+    torch.save({"run_id": run_id, **data}, tmp)
+    os.replace(tmp, path)
+    return path
+
+
+def _load_progress(run_id):
+    """The saved progress of this exact run if it crashed partway, else None."""
+    path = _progress_path()
+    if not os.path.isfile(path):
+        return None
+    try:
+        data = torch.load(path, map_location="cpu", weights_only=True)   # tensors, lists and numbers only; never runs code from the file
+    except Exception as e:
+        logging.warning(f"[{WHO}] crash protection: couldn't read the saved progress ({e}) - starting from the beginning")
+        return None
+    if data.get("run_id") != run_id:
+        logging.info(f"[{WHO}] crash protection: the saved progress is from a different run - starting from the beginning")
+        return None
+    return data
+
+
+def _clear_progress():
+    path = _progress_path()
+    for f in (path, path + ".tmp"):
+        try:
+            if os.path.isfile(f):
+                os.remove(f)
+        except Exception as e:
+            logging.warning(f"[{WHO}] crash protection: couldn't remove {f}: {e}")
+HYBRID = "hybrid"
+
+
+def _video_latent_t(frames):
+    """H3 pixel frames (17n + 5) -> video latents (5n + 2)."""
+    return ((int(frames) - 5) // 17) * 5 + 2
+
+
+def _ix(dim, ids):
+    return tuple([slice(None)] * dim + [list(ids)])
+
+
+def _supported(base_model):
+    return (hasattr(cw, "WindowingState") and hasattr(base_model, "map_context_window_to_modalities")
+            and hasattr(base_model, "_window_payload") and hasattr(base_model, "_denoise_mask_values"))
+
+class ClownContextHandler(cw.IndexListContextHandler):
+    """kijai's handler, plus a mode that runs only one window (with its own keep mask) for the window-by-window passes."""
+
+    def __init__(self, detail_swap=True, detail_latent=None, sound_first=False, **kwargs):
+        super().__init__(**kwargs)
+        self.schedule = HYBRID
+        self.sound_first = bool(sound_first)
+        self.sound_pass = False              # True while the 64x64 sound render runs (plain kijai windows)
+        self.back_capstone = False
+        self.capstone_step = 4
+        self.keystone_step = 0               # steps before the keystone is locked in (0 = from the first step)
+        self.capstone = None                 # window 1's capstone while a later window runs, else None
+        self.detail_swap = bool(detail_swap)
+        self.detail_latent = detail_latent   # optional [B, C, 1, H, W] (real latent space)
+        self.switch_step = 6
+        self.finished_handoff = False
+        self.crash_protection = True         # save after every window; pick a crashed run back up; delete on finish
+        self.cond_sig = None                 # fingerprint of the prompts, set per sampling run
+        self.only_window = None              # None = normal blended windows, int = run only this window
+        self.window_subset = None
+        self.mask_conds = None               # model mask conds for the single-window pass
+        self.context_noise = 0.0             # ethanfel's context noise on the pinned overlap (0 = off)
+        self.context_noise_fade = "linear"   # linear / ease / ethanfel
+        self.system_ram = True               # the full-length copies wait in system RAM between passes
+        self.crop_windows = True             # each window's own pass runs on just that window
+        self.crop = None                     # set while a cropped pass runs: its shapes and spans
+        self.ka_slot = False                 # keystone attention: the keystone is locked in this pass's first slot
+        self.ka_len = 0                      # keystone attention: the window's length in video latents
+
+    def _with_masks(self, cond_list):
+        if cond_list is None or self.mask_conds is None:
+            return cond_list
+        out = []
+        for c in cond_list:
+            c2 = c.copy()
+            mc = dict(c2.get("model_conds", {}))
+            for name in ("denoise_mask", "audio_denoise_mask"):
+                if name in self.mask_conds:
+                    mc[name] = comfy.conds.CONDRegular(self.mask_conds[name])
+                else:
+                    mc.pop(name, None)
+            c2["model_conds"] = mc
+            out.append(c2)
+        return out
+
+    def should_use_context(self, model, conds, x_in, timestep, model_options):
+        if self.only_window is not None and self.crop is not None:
+            return True                      # a cropped window pass: the latent is shorter than a window's worth
+        return super().should_use_context(model, conds, x_in, timestep, model_options)
+
+    def execute(self, calc_cond_batch, model, conds, x_in, timestep, model_options):
+        if self.only_window is None:
+            return super().execute(calc_cond_batch, model, conds, x_in, timestep, model_options)
+        crop = self.crop
+        if crop is None:
+            return self._execute_one(calc_cond_batch, model, conds, x_in, timestep, model_options)
+        # cropped pass: the sampler hands over just the window. Put it into a full-length latent for this model call
+        # (the conds are full length, and only the window's part is ever read), then cut the window back out.
+        full_shapes, run_shapes, spans = crop["full_shapes"], crop["shapes"], crop["spans"]
+        multi = len(full_shapes) > 1
+        dims = model.context_window_modality_dims(full_shapes, self.dim) if multi else [self.dim]
+        def widen():
+            parts = list(comfy.utils.unpack_latents(x_in, run_shapes)) if multi else [x_in]
+            full = []
+            for mi, (p, (a, b)) in enumerate(zip(parts, spans)):
+                f = torch.zeros(tuple(full_shapes[mi]), dtype=p.dtype, device=p.device)
+                f.narrow(dims[mi], a, b - a).copy_(p)
+                full.append(f)
+            return comfy.utils.pack_latents(full)[0] if multi else full[0]
+
+        x_full = _with_room(widen, x_in)
+        outs = self._execute_one(calc_cond_batch, model, conds, x_full, timestep, model_options)
+        del x_full
+
+        def cut_back():
+            res = []
+            for o in outs:
+                op = list(comfy.utils.unpack_latents(o, full_shapes)) if multi else [o]
+                cut = [op[mi].narrow(dims[mi], a, b - a) for mi, (a, b) in enumerate(spans)]
+                res.append(comfy.utils.pack_latents(cut)[0] if multi else cut[0].contiguous())
+            return res
+
+        return _with_room(cut_back, outs[0] if outs else None)
+
+    def _execute_one(self, calc_cond_batch, model, conds, x_in, timestep, model_options):
+        self._model = model
+        self.set_step(timestep, model_options)
+        # the model reads its keep mask from the conds (per-token timestep), so it must match this pass's mask
+        conds = [self._with_masks(c) for c in conds]
+        ws = self._build_window_state(x_in, conds, model)
+        windows = self.get_context_windows(model, ws.latents[0], model_options)
+        wi = min(int(self.only_window), len(windows) - 1)
+        res = self.evaluate_context_windows(calc_cond_batch, model, x_in, conds, timestep, [(wi, windows[wi])],
+                                            model_options, window_state=ws, total_windows=len(windows))[0]
+        def put_together():
+            out = []
+            for ci in range(len(conds)):
+                finalized = []
+                for mi in range(len(ws.latents)):
+                    full = ws.latents[mi].clone()        # outside the window: denoised = x (frozen, masked anyway)
+                    mw = res.window.get_window_for_modality(mi)
+                    full[_ix(mw.dim, mw.index_list)] = res.sub_conds_out[ci][mi].to(full.dtype)
+                    if ws.guide_latents[mi] is not None:
+                        full = torch.cat([full, ws.guide_latents[mi]], dim=self.dim)
+                    finalized.append(full)
+                if ws.is_multimodal and len(finalized) > 1:
+                    out.append(comfy.utils.pack_latents(finalized)[0])
+                else:
+                    out.append(finalized[0])
+            return out
+
+        return _with_room(put_together, x_in)
+
+
+FADES = ["linear", "ease", "ethanfel"]
+
+
+def _fade_weight(j, n, fade):
+    """Weight of the j-th of n pinned overlap latents (0 = start of the overlap, n-1 = next to the join)."""
+    if n <= 1:
+        return 0.0
+    if fade == "ethanfel":                           # ethanfel's drift_control: full, then .75/.5/.25/0 over the last 4
+        k = n - 1 - j
+        return 1.0 if k >= 4 else k / 4.0
+    pos = j / (n - 1)
+    return (1.0 - pos) if fade != "ease" else (1.0 - pos) ** 2
+
+
+def _ratio_fn(prev, ramp, dim, unpack, pack, shape):
+    """ethanfel's matched_noise_ratio: at every step the noised overlap values are scaled by next sigma / current sigma."""
+    def fn(sigma, mask, extra_options):
+        if prev is not None:
+            mask = prev(sigma, mask, extra_options)
+        sigmas = extra_options.get("sigmas")
+        if sigmas is None or tuple(mask.shape) != tuple(shape):
+            return mask
+        sg = sigmas.float().cpu()
+        sv = float(torch.as_tensor(sigma).flatten()[0])
+        i = int(torch.argmin((sg - sv).abs()))
+        nxt = float(sg[i + 1]) if i + 1 < len(sg) else 0.0
+        r = max(0.0, min(1.0, nxt / sv)) if sv > 0 else 0.0
+        parts = unpack(mask)
+        for t, v in ramp:
+            parts[0][_ix(dim, [t])] = v * r
+        return pack(parts)
+    return fn
+
+
+def _noise_ramp(mask, pinned, new, strength, dim, fade="linear"):
+    """ethanfel's (Lumifel's) context noise on a window's pinned overlap: instead of locking the overlap fully clean, give
+    it part of the current noise, most at the start of the overlap and fading to none at the join with the new latents.
+    The sampler and the model both read the partial mask (a value m = m x the current noise level). Window positions
+    already made by an earlier window are never changed by this window, so the real overlap is kept."""
+    pinned = sorted(pinned)
+    if not pinned:
+        return []
+    join = min(new) if new else pinned[-1] + 1
+    before = [i for i in pinned if i < join]          # the run of pinned latents leading up to the new ones
+    if not before:
+        return []
+    out = []
+    n = len(before)
+    for j, i in enumerate(before):
+        w = _fade_weight(j, n, fade)                    # 1 at the start of the overlap, 0 at the join
+        v = float(strength) * w
+        if v <= 0:
+            continue
+        mask[_ix(dim, [i])] = v
+        out.append((i, round(v, 3)))
+    return out
+
+
+def _pass_args(extra_args, n):
+    """Each restarted sampler pass gets its own seed. Samplers that add noise every step (er_sde, euler_ancestral...)
+    seed their noise from extra_args["seed"], so without this every pass would add the exact same noise again and
+    it would pile up on the later windows."""
+    seed = extra_args.get("seed", None)
+    if seed is None or n == 0:
+        return extra_args
+    args = dict(extra_args)
+    args["seed"] = (int(seed) + 7919 * n) % (2 ** 63)
+    return args
+
+def _clown_sampler_sample(executor, guider, sigmas, extra_args, callback, noise, latent_image=None, denoise_mask=None,
+                          disable_pbar=False):
+    mo = extra_args["model_options"]
+    h = mo.get("context_handler", None)
+    if not isinstance(h, ClownContextHandler):
+        return executor(guider, sigmas, extra_args, callback, noise, latent_image, denoise_mask, disable_pbar)
+    model = guider.model_patcher.model
+    conds = [guider.conds.get("positive", guider.conds.get("negative", []))]
+    if h.freenoise:
+        noise = h._apply_freenoise(noise, conds, extra_args["seed"], model)
+    shapes = h._get_latent_shapes(conds) or [latent_image.shape]
+    try:
+        h.cond_sig = _cond_sig(conds)
+    except Exception:
+        h.cond_sig = None
+    multi = len(shapes) > 1
+    dims = model.context_window_modality_dims(shapes, h.dim) if multi else [h.dim]
+
+    def unpack(t):
+        return [p.clone() for p in comfy.utils.unpack_latents(t, shapes)] if multi else [t.clone()]
+
+    def pack(parts):
+        return comfy.utils.pack_latents(parts)[0] if multi else parts[0]
+
+    total = shapes[0][h.dim]
+    windows = cw.create_windows_static_standard(total, h, mo)
+    steps = len(sigmas) - 1
+    h.only_window, h.mask_conds = None, None
+    if h.sound_pass or len(windows) < 2 or steps < 1:
+        return executor(guider, sigmas, extra_args, callback, noise, latent_image, denoise_mask, disable_pbar)
+    return _hybrid(executor, guider, sigmas, extra_args, callback, noise, latent_image, denoise_mask, disable_pbar,
+                   h, model, shapes, multi, dims, unpack, pack, windows)
+
+
+def _hybrid(executor, guider, sigmas, extra_args, callback, noise, latent_image, denoise_mask, disable_pbar,
+            h, model, shapes, multi, dims, unpack, pack, windows):
+    """Geiru Hybrid Windows (like JalenBrunson's HybridWindows / Rolling Diffusion, plus keystone and capstone).
+    1. Window 1 runs steps 1..switch_step. Snapshot.
+    2. Window 1 carries on to the end from the snapshot, only to get its finished frame 0 (keystone) and its last
+       single-frame latent (capstone). That finish is thrown away and window 1 goes back to the snapshot.
+    3. Windows 2, 3... run steps 1..switch_step in order. Their overlap with the windows before is pinned (locked) to
+       those windows' clean guess from their last early step; the keystone goes in the window's first slot, the
+       capstone is tacked onto the back from capstone_step. Each position keeps the state of the first window that made it.
+    4. The rest of the steps: kijai's blended windows over everything.
+    finished_handoff: every window (not just window 1) is run to the last step, from a snapshot saved at switch_step,
+    and the next window's overlap is pinned to those finished frames instead of a clean guess. The finished frames are
+    only for handing over: every window goes back to its switch_step snapshot before the blended finish."""
+    ms = model.model_sampling
+    if not isinstance(ms, comfy.model_sampling.CONST):
+        raise RuntimeError(f"{WHO}: only flow models (like MiniMax H3) are supported.")
+    steps = len(sigmas) - 1
+    k = max(1, min(int(h.switch_step), steps))
+    nscale = float(getattr(ms, "noise_scale", 1.0))
+    work_dev = latent_image.device                           # where the sampler and its math run
+    # where the full-length copies wait between passes: system RAM (system_ram on) or the GPU (off, like the original)
+    store = torch.device("cpu") if getattr(h, "system_ram", True) else work_dev
+
+    def to_store(parts):
+        return [p.to(store) for p in parts]
+
+    base_parts = to_store(unpack(denoise_mask if denoise_mask is not None else torch.ones_like(latent_image)))
+    clean_parts = to_store(unpack(latent_image))
+    st = to_store(unpack(ms.noise_scaling(sigmas[0], noise, latent_image)))
+    pins = [p.clone() for p in clean_parts]             # clean guess for each position, from the window that made it
+    done = [set() for _ in shapes]
+    per_window = [model.map_context_window_to_modalities(w, shapes, h.dim) if multi else [w] for w in windows]
+    detail = None
+    if h.detail_latent is not None:
+        d = model.latent_format.process_in(h.detail_latent.float())
+        v = st[0]
+        if d.shape[1] == v.shape[1] and d.shape[3:] == v.shape[3:]:
+            detail = d.to(device=v.device, dtype=v.dtype).expand(v.shape[0], -1, -1, -1, -1)
+    handoff = bool(getattr(h, "finished_handoff", False)) and k < steps
+    need_key = (h.detail_swap and detail is None) or h.back_capstone
+    if handoff:
+        extra = (len(windows) - 1) * (steps - k)       # the last window has no next window to hand off to
+    else:
+        extra = (steps - k) if (k < steps and need_key) else 0
+    total_all = len(windows) * k + extra + (steps - k)
+    counter = {"n": 0, "pass": 0}
+    guess = {}
+
+    _dir = (extra_args.get("model_options") or {}).get("geiru_window_director")
+    # the live preview: plain Hybrid Windows shows the whole video, the rest filled in with the windows made so far.
+    # Window Director: "this window" shows just the window, "all windows so far" shows the start of the video up to
+    # the end of this window (the windows made so far plus this one), so nothing that isn't made yet is shown
+    fill_preview = _dir is None or _dir.get("preview") == "all windows so far"
+    so_far = _dir is not None and _dir.get("preview") == "all windows so far"
+
+    def raw_callback():
+        """The preview callback under ComfyUI's wrapper. The wrapper splits video and sound with the full-length
+        sizes, so a shorter preview has to skip it. None if it can't be found (then the full length is used)."""
+        if not multi:
+            return callback
+        code, clo = getattr(callback, "__code__", None), getattr(callback, "__closure__", None)
+        if code is None or not clo or "packed_callback" not in code.co_freevars:
+            return None
+        return clo[code.co_freevars.index("packed_callback")].cell_contents
+
+    inner_cb = None if _dir is None or callback is None else raw_callback()
+
+    def window_view(t, c, wi, bg=None):
+        """Window Director's previews, as ComfyUI's previews take them: just the window, or (bg given) from the
+        start of the video up to the end of the window, the part before it taken from bg (the windows made so far)."""
+        if c is not None:
+            spans = c["spans"]
+            parts = list(comfy.utils.unpack_latents(t, c["shapes"])) if multi else [t]
+        else:
+            spans = crop_spans(wi) if wi is not None else None
+            if spans is None:
+                return None
+            parts = cut(list(comfy.utils.unpack_latents(t, shapes)) if multi else [t], spans)
+        if bg is not None:
+            out = []
+            for mi, (p, (a, b)) in enumerate(zip(parts, spans)):
+                if tuple(bg[mi].shape) != tuple(shapes[mi]):
+                    return None
+                f = bg[mi].narrow(dims[mi], 0, b).to(device=p.device, dtype=p.dtype, copy=True)
+                f.narrow(dims[mi], a, b - a).copy_(p)
+                out.append(f)
+            parts = out
+        return comfy.nested_tensor.NestedTensor(parts) if multi else parts[0]
+
+    def full_view(t, c, bg=None):
+        ps = list(comfy.utils.unpack_latents(t, c["shapes"])) if multi else [t]
+        full = []
+        for mi, (p, (a, b)) in enumerate(zip(ps, c["spans"])):
+            if bg is not None and tuple(bg[mi].shape) == tuple(c["full_shapes"][mi]):
+                f = bg[mi].to(device=p.device, dtype=p.dtype, copy=True)
+            else:
+                f = torch.zeros(tuple(c["full_shapes"][mi]), dtype=p.dtype, device=p.device)
+            f.narrow(dims[mi], a, b - a).copy_(p)
+            full.append(f)
+        return comfy.utils.pack_latents(full)[0] if multi else full[0]
+
+    def progress():
+        offset = counter["n"]
+
+        def cb(step, x0, x, total):
+            guess["x0"] = x0
+            cap = getattr(h, "step_capture", None)        # Window Director's keep_late_steps
+            if cap is not None:
+                take = getattr(h, "step_capture_fn", None)  # Window Director: just its window, straight to RAM
+                cap.append(take(x) if take is not None else x.detach().clone())
+            if callback is not None:
+                c = h.crop
+                if inner_cb is not None:
+                    # Window Director: only the window, or everything made so far
+                    bx0, bx = (pins, st) if so_far else (None, None)
+                    v0, v = window_view(x0, c, h.only_window, bx0), window_view(x, c, h.only_window, bx)
+                    if v0 is not None and v is not None:
+                        inner_cb(offset + step, v0, v, total_all)
+                        return
+                if c is None:
+                    callback(offset + step, x0, x, total_all)
+                else:
+                    # a cropped pass: previews expect the full length, so hand them the window in its place
+                    bx0, bx = (pins, st) if fill_preview else (None, None)
+                    callback(offset + step, full_view(x0, c, bx0), full_view(x, c, bx), total_all)
+        return cb
+
+    def crop_spans(wi):
+        """The window's own stretch of each stream, if it's one unbroken run (else None = run on the full length)."""
+        spans = []
+        for mi in range(len(shapes)):
+            idx = sorted(per_window[wi][mi])
+            if not idx or idx != list(range(idx[0], idx[-1] + 1)):
+                return None
+            spans.append((idx[0], idx[-1] + 1))
+        return spans
+
+    def cut(parts, spans):
+        return [p.narrow(dims[mi], a, b - a) for mi, (p, (a, b)) in enumerate(zip(parts, spans))]
+
+    def pack_any(parts):
+        return comfy.utils.pack_latents(list(parts))[0] if multi else parts[0]
+
+    def unpack_any(t, shp):
+        return list(comfy.utils.unpack_latents(t, shp)) if multi else [t]
+
+    def put_back(base, part_list, spans):
+        """A full-length copy of `base` with the cropped window written back into place (only window positions
+        are ever read from it)."""
+        outp = [p.clone() for p in base]
+        for mi, (a, b) in enumerate(spans):
+            outp[mi].narrow(dims[mi], a, b - a).copy_(part_list[mi].to(device=outp[mi].device, dtype=outp[mi].dtype))
+        return outp
+
+    def one_window(sig, wi, state, slot=None, slot_src=None):
+        """Run window wi on sig from `state`. Pinned positions (done) are locked to their clean guess."""
+        act = per_window[wi]
+        ramp = []
+        li = [p.clone() for p in state]
+        m = [torch.zeros_like(p) for p in base_parts]
+        for mi in range(len(shapes)):
+            new = [i for i in act[mi] if i not in done[mi]]
+            pinned = [i for i in act[mi] if i in done[mi]]
+            if new:
+                sl = _ix(dims[mi], new)
+                li[mi][sl] = clean_parts[mi][sl]
+                m[mi][sl] = base_parts[mi][sl]
+            if pinned:
+                sl = _ix(dims[mi], pinned)
+                li[mi][sl] = pins[mi][sl]
+                if mi == 0 and h.context_noise > 0:
+                    ramp.extend(_noise_ramp(m[mi], pinned, new, h.context_noise, dims[mi], h.context_noise_fade))
+        if slot is not None:
+            li[0][:, :, slot:slot + 1] = slot_src.to(li[0].dtype)
+            m[0][:, :, slot:slot + 1] = 0.0
+            ramp = [(i, v) for i, v in ramp if i != slot]     # the keystone slot stays locked and clean
+        s0 = float(sig[0])
+        args = _pass_args(extra_args, counter["pass"])
+        spans = crop_spans(wi) if h.crop_windows else None
+        # the model reads its keep mask from the conds at full length, so that one is always built full length
+        m_full = pack(m).to(work_dev)
+        h.mask_conds = model._denoise_mask_values(m_full, shapes) if multi else {}
+        if spans is None:
+            li_p, m_p = pack(li).to(work_dev), m_full
+            state_p = pack(state).to(work_dev)
+            run_shapes = list(shapes)
+        else:
+            # cropped pass: the sampler only works on this window's stretch of the video and sound
+            del m_full
+            li_c, m_c, st_c = cut(li, spans), cut(m, spans), cut(state, spans)
+            run_shapes = [p.shape for p in li_c]
+            li_p, m_p = pack_any(li_c).to(work_dev), pack_any(m_c).to(work_dev)
+            state_p = pack_any(st_c).to(work_dev)
+            del li_c, m_c, st_c
+        del li, m
+        noise_w = (state_p - (1.0 - s0) * li_p) / (s0 * nscale)
+        del state_p
+        if ramp:
+            # the noised overlap latents need real noise, like any other noisy latent
+            nw = unpack_any(noise_w, run_shapes)
+            nw = [p.clone() for p in nw]
+            off = 0 if spans is None else spans[0][0]
+            g = torch.Generator(device="cpu").manual_seed(int(extra_args.get("seed", 0) or 0) + 104729 * (wi + 1))
+            sl = _ix(dims[0], [i - off for i, _ in ramp])
+            nw[0][sl] = torch.randn(nw[0][sl].shape, generator=g).to(device=nw[0].device, dtype=nw[0].dtype)
+            noise_w = pack_any(nw)
+            del nw
+            if counter.get("noted") != wi:
+                counter["noted"] = wi
+                logging.info(f"[{WHO}] context noise on window {wi + 1}'s overlap: "
+                             + ", ".join(f"latent {i} {v:.2f}" for i, v in ramp))
+        h.only_window, h.window_subset = wi, None
+        h.ka_slot, h.ka_len = slot is not None, len(act[0])
+        guess.pop("x0", None)
+        if ramp and h.context_noise_fade == "ethanfel":
+            args = dict(args)
+            mo2 = dict(args["model_options"])
+            if spans is None:
+                r_ramp, r_unpack, r_pack = ramp, unpack, pack
+            else:                                           # cropped pass: overlap positions inside the window
+                off_r = spans[0][0]
+                r_ramp = [(i - off_r, v) for i, v in ramp]
+                r_unpack, r_pack = (lambda x, _s=run_shapes: unpack_any(x, _s)), pack_any
+            mo2["denoise_mask_function"] = _ratio_fn(mo2.get("denoise_mask_function"), r_ramp, dims[0], r_unpack,
+                                                     r_pack, m_p.shape)
+            args["model_options"] = mo2
+        ks = getattr(executor, "class_obj", None)
+        old_opts, old_shapes = None, None
+        if spans is not None:
+            h.crop = {"shapes": run_shapes, "spans": spans, "full_shapes": list(shapes)}
+            old_shapes = model.latent_shapes
+            if multi:
+                model.latent_shapes = list(run_shapes)     # the sampler unpacks the packed latent with these
+            # the same random noise as a full-length pass, cut to the window, so the result doesn't change
+            seed = args.get("seed", None)
+            fn = getattr(ks, "sampler_function", None)
+            if seed is not None and fn is not None and "noise_sampler" in inspect.signature(fn).parameters \
+                    and "noise_sampler" not in (ks.extra_options or {}):
+                full_shape = tuple(noise.shape)
+                gen = torch.Generator(device=work_dev)
+                gen.manual_seed(int(seed) + (1 if work_dev.type == "cpu" else 0))
+                ndt = noise_w.dtype
+
+                def window_noise(sigma, sigma_next, _spans=spans):
+                    full = torch.randn(full_shape, dtype=ndt, device=work_dev, generator=gen)
+                    sub = pack_any(cut(unpack_any(full, shapes), _spans))
+                    del full
+                    return sub.contiguous()
+                old_opts = ks.extra_options
+                ks.extra_options = {**(old_opts or {}), "noise_sampler": window_noise}
+        try:
+            out = executor(guider, sig, args, progress(), noise_w, li_p, m_p,
+                           disable_pbar)
+        finally:
+            h.only_window, h.window_subset, h.mask_conds, h.crop = None, None, None, None
+            h.ka_slot, h.ka_len = False, 0
+            if old_opts is not None:
+                ks.extra_options = old_opts
+            if spans is not None:
+                model.latent_shapes = old_shapes
+        counter["n"] += len(sig) - 1
+        counter["pass"] += 1
+        del noise_w, li_p, m_p
+        if spans is None:
+            x0 = to_store(unpack(guess["x0"])) if "x0" in guess else None
+            res = to_store(unpack(out * (1.0 - float(sig[-1]))))
+        else:
+            x0 = put_back(state, unpack_any(guess["x0"], run_shapes), spans) if "x0" in guess else None
+            res = put_back(state, unpack_any(out * (1.0 - float(sig[-1])), run_shapes), spans)
+        guess.pop("x0", None)
+        del out
+        return res, x0
+
+    def run_win(a, b, wi, state, slot=None, slot_src=None):
+        """Run window wi on steps a+1..b. The keystone (slot) is only locked in from keystone_step on: before that,
+        its slot is treated like the rest of the overlap."""
+        ks = int(getattr(h, "keystone_step", 0))
+        if slot is None or ks <= a:
+            return one_window(sigmas[a:b + 1], wi, state, slot, slot_src)
+        if ks >= b:
+            return one_window(sigmas[a:b + 1], wi, state)
+        out, _ = one_window(sigmas[a:ks + 1], wi, state)
+        mid = [p.clone() for p in state]
+        for mi in range(len(shapes)):
+            sl = _ix(dims[mi], per_window[wi][mi])
+            mid[mi][sl] = out[mi][sl].to(mid[mi].dtype)
+        del out
+        return one_window(sigmas[ks:b + 1], wi, mid, slot, slot_src)
+
+    def keep(wi, out, x0):
+        for mi in range(len(shapes)):
+            new = [i for i in per_window[wi][mi] if i not in done[mi]]
+            if new:
+                sl = _ix(dims[mi], new)
+                st[mi][sl] = out[mi][sl].to(st[mi].dtype)
+                if x0 is not None:
+                    pins[mi][sl] = x0[mi][sl].to(pins[mi].dtype)
+                done[mi].update(new)
+
+    key_src = cap_src = None
+    run_id = _run_id(extra_args, shapes, sigmas, windows, k, h)
+    start = 0
+    if h.crash_protection:
+        saved = _load_progress(run_id)
+        if saved is not None:
+            dev = st[0].device
+            st = [t.to(device=dev, dtype=p.dtype) for t, p in zip(saved["st"], st)]
+            pins = [t.to(device=dev, dtype=p.dtype) for t, p in zip(saved["pins"], pins)]
+            done = [set(d) for d in saved["done"]]
+            key_src = None if saved["key_src"] is None else saved["key_src"].to(device=dev, dtype=st[0].dtype)
+            cap_src = None if saved["cap_src"] is None else saved["cap_src"].to(device=dev, dtype=st[0].dtype)
+            start = int(saved["next_window"])
+            counter["pass"] = int(saved.get("pass", 0))
+            logging.info(f"[{WHO}] crash protection: picking up the crashed run from window {start + 1} of "
+                         f"{len(windows)}" if start < len(windows) else
+                         f"[{WHO}] crash protection: picking up the crashed run - all windows done, going to the "
+                         f"blended finish")
+
+    def checkpoint(next_window):
+        if not h.crash_protection:
+            return
+        try:
+            path = _save_progress(run_id, st=[_cpu(t) for t in st], pins=[_cpu(t) for t in pins],
+                                  done=[sorted(d) for d in done], key_src=_cpu(key_src), cap_src=_cpu(cap_src),
+                                  next_window=next_window, **{"pass": counter["pass"]})
+            logging.info(f"[{WHO}] crash protection: progress saved after window {next_window} ({path})")
+        except Exception as e:
+            logging.warning(f"[{WHO}] crash protection: couldn't save progress: {e}")
+
+    def view_parts(t):
+        """A sampler latent as (stream, offset) pairs: full length (offset 0), or the cropped window and where it starts."""
+        c = h.crop
+        if c is None:
+            return [(p, 0) for p in (list(comfy.utils.unpack_latents(t, shapes)) if multi else [t])]
+        ps = list(comfy.utils.unpack_latents(t, c["shapes"])) if multi else [t]
+        return [(p, a) for p, (a, _) in zip(ps, c["spans"])]
+
+    director = (extra_args.get("model_options") or {}).get("geiru_window_director")
+    if director is not None:
+        from .window_director import run_directed
+        api = dict(windows=windows, shapes=shapes, sigmas=sigmas, steps=steps, k=k, h=h, handoff=handoff,
+                   detail=detail, dims=dims, per_window=per_window, clean_parts=clean_parts, base_parts=base_parts,
+                   pack=pack, unpack=unpack, run_win=run_win, one_window=one_window, keep=keep, counter=counter,
+                   extra_args=extra_args, executor=executor, guider=guider, progress=progress,
+                   disable_pbar=disable_pbar, nscale=nscale, ms=ms, latent_image=latent_image, noise=noise,
+                   denoise_mask=denoise_mask,
+                   ix=_ix, free_vram=_free_vram, pass_args=_pass_args, who=WHO, model=model,
+                   dev=work_dev, store=store, to_store=to_store,
+                   unpack_view=(lambda t: list(comfy.utils.unpack_latents(t, shapes)) if multi else [t]),
+                   view_parts=view_parts)
+        state = dict(st=st, pins=pins, done=done)
+        try:
+            return run_directed(director, api, state)
+        finally:
+            h.capstone = None
+            h.only_window, h.window_subset, h.mask_conds = None, None, None
+
+    try:
+        for wi, idxs in enumerate(windows):
+            if wi < start:
+                continue
+            h.capstone, slot, note = None, None, ""
+            if wi > 0:
+                if h.detail_swap and key_src is not None and idxs[0] in done[0]:
+                    slot = idxs[0]
+                    note += f", keystone in latent {slot}" + (f" from step {h.keystone_step + 1}"
+                                                                    if h.keystone_step > 0 else "")
+                if h.back_capstone and cap_src is not None:
+                    h.capstone = cap_src
+                    note += f", capstone on the back from step {h.capstone_step + 1}"
+            n_pin = sum(1 for i in idxs if i in done[0])
+            logging.info(f"[{WHO}] hybrid: window {wi + 1} steps 1-{k}"
+                         + (f", {n_pin} overlap latents pinned to the windows before"
+                            + (" (finished frames)" if handoff else "") if n_pin else "") + note)
+            out, x0 = run_win(0, k, wi, st, slot, key_src)
+            if handoff and wi < len(windows) - 1:
+                # run this window on to the end from its step-k snapshot, same pins / keystone / capstone; the
+                # finished frames are what the next window's overlap gets pinned to
+                logging.info(f"[{WHO}] hybrid: window {wi + 1} finished on steps {k + 1}-{steps} for the handoff, "
+                             f"then rewound to step {k}")
+                snap = [p.clone() for p in st]
+                for mi in range(len(shapes)):
+                    sl = _ix(dims[mi], per_window[wi][mi])
+                    snap[mi][sl] = out[mi][sl].to(snap[mi].dtype)
+                fin, _ = run_win(k, steps, wi, snap, slot, key_src)
+                if wi == 0:
+                    k0 = idxs[0]
+                    key_src = detail if detail is not None else fin[0][:, :, k0:k0 + 1].clone()
+                    ci = idxs[5 * ((len(idxs) - 1) // 5)]
+                    cap_src = fin[0][:, :, ci:ci + 1].clone()
+                keep(wi, out, fin)
+                del out, fin, snap
+                _free_vram()
+                checkpoint(wi + 1)
+                continue
+            if wi == 0:
+                if k < steps and need_key:
+                    # carry window 1 on to the end, only for its finished keystone / capstone, then go back
+                    logging.info(f"[{WHO}] hybrid: window 1 finished on steps {k + 1}-{steps} for the keystone / "
+                                 f"capstone, then rewound to step {k}")
+                    snap = [p.clone() for p in st]
+                    for mi in range(len(shapes)):
+                        sl = _ix(dims[mi], per_window[0][mi])
+                        snap[mi][sl] = out[mi][sl].to(snap[mi].dtype)
+                    fin, _ = one_window(sigmas[k:], 0, snap)
+                else:
+                    fin = out
+                k0 = idxs[0]
+                key_src = detail if detail is not None else fin[0][:, :, k0:k0 + 1].clone()
+                ci = idxs[5 * ((len(idxs) - 1) // 5)]
+                cap_src = fin[0][:, :, ci:ci + 1].clone()
+            keep(wi, out, x0)
+            del out, x0
+            _free_vram()
+            checkpoint(wi + 1)
+        h.capstone = None
+        if k >= steps:
+            result = pack(st).to(work_dev) / max(1.0 - float(sigmas[-1]), 1e-8)
+        else:
+            logging.info(f"[{WHO}] hybrid: steps {k + 1}-{steps} blended over all {len(windows)} windows")
+            # the blend gets ComfyUI's own latent and mask (the same values as our copies, so no second copy on the
+            # GPU), and the starting noise is made in place
+            li_p = latent_image
+            m_p = denoise_mask if denoise_mask is not None else pack(base_parts).to(work_dev)
+            sk = float(sigmas[k])
+            noise_w = pack(st).to(work_dev)          # st is freed below, so changing it in place is fine
+            tmp = li_p * (1.0 - sk)
+            noise_w -= tmp
+            del tmp
+            noise_w /= (sk * nscale)
+            # nothing reads the windows' full-length copies during the blend: free them first (kijai's PR #17993 fix)
+            for lst in (st, pins, clean_parts, base_parts):
+                lst.clear()
+            snap = fin = None
+            guess.clear()
+            _free_vram()
+            result = executor(guider, sigmas[k:], _pass_args(extra_args, counter["pass"]), progress(), noise_w, li_p,
+                              m_p, disable_pbar)
+        if h.crash_protection:
+            _clear_progress()
+            logging.info(f"[{WHO}] crash protection: run finished, saved progress removed")
+        return result
+    finally:
+        h.capstone = None
+        h.only_window, h.window_subset, h.mask_conds = None, None, None
+
+
+def _make_capstone_wrapper(h, prev):
+    """model_function_wrapper: while a later window finishes, tack window 1's capstone onto the back of the window
+    (locked) from capstone_step on, and cut it off the output again."""
+    def wrapper(apply_model, args):
+        x, t, c = args["input"], args["timestep"], args["c"]
+
+        def run(xx, cc):
+            if prev is None:
+                return apply_model(xx, t, **cc)
+            return prev(apply_model, {"input": xx, "timestep": t, "c": cc, "cond_or_uncond": args.get("cond_or_uncond")})
+
+        cap = h.capstone
+        shapes = c.get("latent_shapes", None)
+        if cap is None or shapes is None or len(shapes) < 2:
+            return run(x, c)
+        to = c.get("transformer_options", {}) or {}
+        sigmas = to.get("sample_sigmas", None)
+        if sigmas is not None:
+            step = int(torch.argmin((sigmas.float().cpu() - float(t.flatten()[0])).abs()))
+            if step < h.capstone_step:
+                return run(x, c)
+        parts = comfy.utils.unpack_latents(x, shapes)
+        v = parts[0]
+        if v.ndim != 5 or cap.shape[1] != v.shape[1] or cap.shape[3:] != v.shape[3:]:
+            return run(x, c)
+        n = v.shape[2]
+        d = cap.to(device=v.device, dtype=v.dtype).expand(v.shape[0], -1, -1, -1, -1)
+        x2, shapes2 = comfy.utils.pack_latents([torch.cat([v, d], dim=2)] + list(parts[1:]))
+        c2 = dict(c)
+        c2["latent_shapes"] = shapes2
+        dm = c.get("denoise_mask", None)
+        if dm is None:
+            dm = torch.ones((v.shape[0], 1, n) + tuple(v.shape[3:]), device=v.device, dtype=torch.float32)
+        k = int(cap.shape[2])
+        c2["denoise_mask"] = torch.cat([dm, torch.zeros_like(dm[:, :, :1]).expand(-1, -1, k, -1, -1)], dim=2)   # locked
+        out = comfy.utils.unpack_latents(run(x2, c2), shapes2)
+        return comfy.utils.pack_latents([out[0][:, :, :n]] + list(out[1:]))[0]
+    return wrapper
+
+
+SOUND_SIZE = 4   # latent pixels: 64 / 16
+
+
+def _clown_outer_sample(executor, noise, latent_image, sampler, sigmas, denoise_mask=None, callback=None,
+                        disable_pbar=False, seed=None, latent_shapes=None):
+    guider = executor.class_obj
+    h = guider.model_options.get("context_handler", None)
+    if (not isinstance(h, ClownContextHandler) or not h.sound_first or h.sound_pass
+            or latent_shapes is None or len(latent_shapes) < 2):
+        return executor(noise, latent_image, sampler, sigmas, denoise_mask, callback, disable_pbar, seed,
+                        latent_shapes=latent_shapes)
+    nv, na = comfy.utils.unpack_latents(noise, latent_shapes)[:2]
+    lv, la = comfy.utils.unpack_latents(latent_image, latent_shapes)[:2]
+    if denoise_mask is not None:
+        mv, ma = comfy.utils.unpack_latents(denoise_mask, latent_shapes)[:2]
+    else:
+        mv, ma = torch.ones_like(lv), torch.ones_like(la)
+
+    # ---- sound render: picture at 64x64, every step kijai's way, held sound kept ----
+    s = SOUND_SIZE
+    small_shape = tuple(lv.shape[:3]) + (s, s)
+    small_noise = torch.zeros(small_shape, dtype=nv.dtype, device=nv.device)
+    hh, ww = min(s, nv.shape[3]), min(s, nv.shape[4])
+    small_noise[:, :, :, :hh, :ww] = nv[:, :, :, :hh, :ww]
+    small_lat = torch.zeros(small_shape, dtype=lv.dtype, device=lv.device)
+    small_mask = torch.ones(small_shape, dtype=mv.dtype, device=mv.device)
+    NT = comfy.nested_tensor.NestedTensor
+    steps = len(sigmas) - 1
+    pbar = comfy.utils.ProgressBar(steps)
+
+    def cb(step, x0, x, total):          # progress bar only, no preview picture
+        pbar.update_absolute(step + 1, total, None)
+
+    g2 = copy.copy(guider)
+    logging.info(f"[{WHO}] rendering the sound first (picture at 64x64)")
+    h.sound_pass = True
+    try:
+        out = g2.sample(NT([small_noise, na.clone()]), NT([small_lat, la.clone()]), sampler, sigmas,
+                        denoise_mask=NT([small_mask, ma.clone()]), callback=cb, disable_pbar=disable_pbar, seed=seed)
+    finally:
+        h.sound_pass = False
+    sound = out.unbind()[1]
+
+    # ---- main render: the finished sound locked in, only the picture is made ----
+    li2 = comfy.utils.pack_latents([lv, sound.to(device=la.device, dtype=la.dtype)])[0]
+    dev = denoise_mask.device if denoise_mask is not None else guider.model_patcher.load_device
+    m2 = comfy.utils.pack_latents([mv.to(dev).float(), torch.zeros_like(ma).to(dev).float()])[0]
+    logging.info(f"[{WHO}] sound done, locked in for the picture")
+    return executor(noise, li2, sampler, sigmas, m2, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+
+
+class H3ClownHybridWindows:
+    CATEGORY = CATEGORY
+    RETURN_TYPES = ("MODEL",)
+    RETURN_NAMES = ("model",)
+    FUNCTION = "patch"
+    DESCRIPTION = ("MiniMax H3 hybrid windows (like JalenBrunson's HybridWindows): each window runs the first "
+                   "switch_step steps in order, its overlap pinned to the windows before it, then the rest of the steps "
+                   "are blended windows. Window 1 is carried on to the end once for a keystone (its frame 0) and a "
+                   "capstone (its last single-frame latent), then rewound. Needs a ComfyUI with MiniMax H3 context windows (PR #17425).")
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        fuse = cw.ContextFuseMethods.LIST_STATIC
+        return {
+            "required": {
+                "model": ("MODEL",),
+                "context_length": ("INT", {"default": 124, "min": 22, "max": 16384, "step": 17,
+                                           "tooltip": "Window length in frames (17n + 5)."}),
+                "context_overlap": ("INT", {"default": 39, "min": 5, "max": 16384, "step": 17,
+                                            "tooltip": "Overlap in frames (17n + 5)."}),
+                "switch_step": ("INT", {"default": 6, "min": 1, "max": 200,
+                                        "tooltip": "Steps each window runs on its own, in order, before everything is "
+                                                   "blended. 6 of 8 = steps 1-6 window by window, 7-8 blended."}),
+                "fuse_method": (fuse, {"default": cw.ContextFuseMethods.PYRAMID,
+                                       "tooltip": "How the blended steps average the windows."}),
+                "freenoise": ("BOOLEAN", {"default": True}),
+                "split_conds_to_windows": ("BOOLEAN", {"default": False,
+                                                       "tooltip": "Give each window its own prompt (combine prompts "
+                                                                  "with Conditioning Combine)."}),
+            },
+            "optional": {
+                "detail_latent": ("LATENT", {"tooltip": "🎈 Optional: use this latent's first latent as the keystone "
+                                                        "instead of window 1's finished frame 0. With Window Director "
+                                                        "the keystone is taken once, when window 1 is made, so changing "
+                                                        "this later does nothing for that take."}),
+                "crash_protection": ("BOOLEAN", {"default": True,
+                                                 "tooltip": "Saves the progress after every window to "
+                                                            "output/geiru_hybrid_progress/crash_protection.pt and clears "
+                                                            "unused GPU memory between windows. If ComfyUI crashes or runs "
+                                                            "out of memory, press Run again on the same run (same seed, "
+                                                            "prompts, size, length and settings) and it picks up from the "
+                                                            "last saved window. The file is deleted when the run finishes. "
+                                                            "It can't see a changed LoRA, turbo or sampler: change the seed "
+                                                            "if you change those after a crash."}),
+                # advanced: tucked away until "show advanced inputs" is opened on the node
+                "keystone_swap": ("BOOLEAN", {"default": False,
+                                              "tooltip": "Window 1's finished frame 0 (or detail_latent's) is locked into "
+                                                         "the first slot of every later window during its own steps.",
+                    "advanced": True}),
+                "keystone_step": ("INT", {"default": 0, "min": 0, "max": 200,
+                                          "tooltip": "Steps before the keystone is locked in (late lock). 0 = locked from the first step (the usual keystone). 2 with switch_step 6 = locked for steps 3-6.",
+                    "advanced": True}),
+                "keystone_attention": ("BOOLEAN", {"default": False,
+                                                   "tooltip": "During each window's own steps, the keystone pulls harder "
+                                                              "than the overlap from the windows before (Geiru Keystone "
+                                                              "Attention's balance), on the chosen blocks. Holds the "
+                                                              "brightness and look of window 1. Needs keystone_swap. Off on "
+                                                              "the blend steps (there's no keystone there).",
+                    "advanced": True}),
+                "balance": ("FLOAT", {"default": 20.0, "min": 0.0, "max": 100000.0, "step": 0.01, "round": 0.01,
+                                      "tooltip": "A weight on the keystone. 20 = each keystone token counts 20 times as "
+                                                 "much as it normally would when attention is shared out. 1 = off.\n"
+                                                 "context slice: shares out only between the keystone and the overlap, "
+                                                 "so 20 ends up as about 4x the keystone's normal attention (tops out "
+                                                 "around 6x).\n"
+                                                 "whole pie: shares out with everything, so 20 ends up as about 8x (no "
+                                                 "limit).\n"
+                                                 "Measured on the lighting blocks; varies by scene. The console shows the "
+                                                 "exact amount for your window when it starts.",
+                    "advanced": True}),
+                "take_from": (KA_TAKE_FROM, {"default": "context slice",
+                                             "tooltip": "Who gives up attention so the keystone can pull harder.\n"
+                                                        "context slice (default, recommended): only the overlap from the "
+                                                        "windows before gives it up; the prompt, references, audio and new "
+                                                        "frames keep their exact share. Holds the keystone's look best, at "
+                                                        "the cost of a slight sampling slowdown (about 5-10%).\n"
+                                                        "whole pie: everything gives up a little. Close to no speed cost "
+                                                        "on any attention, but holds the keystone's look less well.",
+                    "advanced": True}),
+                "block_mode": (KA_BLOCK_MODES, {"default": "lighting blocks",
+                                                "tooltip": "lighting blocks = the 13 blocks found to carry brightness "
+                                                           "(31-33, 36-44, 47). custom blocks = type your own below.",
+                    "advanced": True}),
+                "blocks": ("STRING", {"default": LIGHTING_BLOCKS, "multiline": False,
+                                      "tooltip": "Which transformer blocks (0-49), for custom blocks. Ranges and single "
+                                                 "numbers, commas between: 31-33, 36-44, 47  or  31,32,33. Spaces don't "
+                                                 "matter.",
+                    "advanced": True}),
+                "head_chunks": ("INT", {"default": 0, "min": 0, "max": 64,
+                                        "tooltip": "How many pieces the keystone attention is done in. More pieces = less memory, a little "
+                                           "slower. Same result either way.\n"
+                                           "Only applies to the blocks chosen above (the keystone attention blocks). Every other block "
+                                           "keeps its normal settings.\n"
+                                           "0 = auto: follows Kijai's Low VRAM head_chunks if it's set, otherwise 4.\n"
+                                           "Out of memory in the keystone attention? Raise it (try 8, then 14).",
+                    "advanced": True}),
+                "back_capstone": ("BOOLEAN", {"default": False,
+                                              "tooltip": "Window 1's finished last single-frame latent is tacked onto the "
+                                                         "back of every later window (locked) from capstone_step, and cut "
+                                                         "off again.",
+                    "advanced": True}),
+                "capstone_step": ("INT", {"default": 4, "min": 0, "max": 200,
+                                          "tooltip": "Steps before the capstone is tacked on. 4 with switch_step 6 = "
+                                                     "on for steps 5-6.",
+                    "advanced": True}),
+                "context_noise": ("BOOLEAN", {"default": False,
+                                              "tooltip": "ethanfel's context noise: during each window's own steps, its "
+                                                         "pinned overlap gets part of the current noise instead of being "
+                                                         "locked fully clean, most at the start of the overlap and fading "
+                                                         "to none at the join, so H3 doesn't copy the overlap so exactly. "
+                                                         "The keystone slot stays clean, and the overlap the windows before "
+                                                         "made is kept as it was.",
+                    "advanced": True}),
+                "context_noise_strength": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05,
+                                                     "tooltip": "How much of the current noise the first overlap latent "
+                                                                "gets (1 = the same as the new latents). Fades to 0 at the join.",
+                    "advanced": True}),
+                "context_noise_fade": (FADES, {"default": "linear",
+                                               "tooltip": "How the context noise fades to clean at the join. linear = an "
+                                                          "even fade (best in testing). ease = drops off faster near the "
+                                                          "start. ethanfel = his drift_control recipe: full on the overlap, "
+                                                          "a 4-latent taper to clean at the join, times next/current noise "
+                                                          "level at every step.",
+                    "advanced": True}),
+                "sound_first": ("BOOLEAN", {"default": False,
+                                            "tooltip": "Render the sound first on its own (blended windows, picture at "
+                                                       "64x64), then lock it in and render the picture.",
+                    "advanced": True}),
+                "finished_handoff": ("BOOLEAN", {"default": False,
+                                                 "tooltip": "On: every window is run all the way to the last step, and "
+                                                            "the next window's overlap is locked to those finished frames "
+                                                            "(like context motion). Each window is saved at switch_step "
+                                                            "and goes back to that save before the blended finish. Costs "
+                                                            "the last steps once more per window. Off: the overlap is "
+                                                            "locked to the window before's clean guess at switch_step.",
+                    "advanced": True}),
+            },
+        }
+
+    def patch(self, model, context_length=124, context_overlap=39, switch_step=6, keystone_swap=False,
+              back_capstone=False, capstone_step=4, fuse_method=cw.ContextFuseMethods.PYRAMID, freenoise=True,
+              split_conds_to_windows=False, detail_latent=None, finished_handoff=False, sound_first=False,
+              context_noise=False, keystone_step=0, context_noise_strength=1.0, context_noise_fade="linear",
+              crash_protection=True, keystone_attention=False, balance=20.0, block_mode="lighting blocks",
+              blocks=LIGHTING_BLOCKS, take_from="context slice", head_chunks=0, **_old):
+        if not _supported(model.model):
+            raise RuntimeError(f"{WHO} needs a newer ComfyUI with MiniMax H3 context windows (PR #17425). Update ComfyUI.")
+        length = _video_latent_t(context_length)
+        overlap = min(_video_latent_t(context_overlap), length - 5)
+        detail = None
+        if detail_latent is not None and isinstance(detail_latent, dict) and detail_latent.get("samples") is not None:
+            s = detail_latent["samples"]
+            if isinstance(s, (list, tuple)):
+                s = [p for p in s if p is not None]
+            parts = _split(s)
+            src = max(parts, key=lambda p: p.ndim)
+            if src.ndim == 5:
+                detail = src[:, :, 0:1].clone()
+        handler = ClownContextHandler(
+            detail_swap=keystone_swap, detail_latent=detail, sound_first=sound_first,
+            context_schedule=cw.get_matching_context_schedule(cw.ContextSchedules.STATIC_STANDARD),
+            fuse_method=cw.get_matching_fuse_method(fuse_method),
+            context_length=length, context_overlap=overlap, context_stride=1, closed_loop=False, dim=2,
+            freenoise=freenoise, cond_retain_index_list="", split_conds_to_windows=split_conds_to_windows,
+            latent_retain_index_list="", causal_window_fix=False)
+        handler.back_capstone = bool(back_capstone)
+        handler.capstone_step = int(capstone_step)
+        handler.keystone_step = int(keystone_step)
+        handler.switch_step = int(switch_step)
+        handler.finished_handoff = bool(finished_handoff)
+        handler.context_noise = float(context_noise_strength) if context_noise else 0.0
+        handler.context_noise_fade = context_noise_fade if context_noise_fade in FADES else "linear"
+        handler.crash_protection = bool(crash_protection)
+        m = model.clone()
+        m.model_options["context_handler"] = handler
+        ka_blocks = parse_blocks(LIGHTING_BLOCKS if block_mode == "lighting blocks" else blocks)
+        ka_on = bool(keystone_attention) and bool(keystone_swap) and abs(float(balance) - 1.0) > 1e-6 and bool(ka_blocks)
+        ka_whole = str(take_from).strip().lower().startswith("whole")
+        handler.ka_settings = {"keystone_attention": ka_on, "balance": float(balance), "blocks": _ranges(ka_blocks),
+                               "take_from": "whole pie" if ka_whole else "context slice"}
+        if keystone_attention and not keystone_swap:
+            print(f"[{WHO}] keystone_attention needs keystone_swap on - left off")
+        if ka_on:
+            def anchors(lt, _h=handler):
+                if _h.only_window is None or not _h.ka_slot:
+                    return None                      # blend steps, window 1, or before keystone_step: off
+                if lt is None:
+                    return []
+                out = [0]                            # the keystone sits in the window's first slot
+                if _h.capstone is not None and lt == _h.ka_len + 1:
+                    out.append(lt - 1)               # window 1's capstone, tacked on the back (locked)
+                return out
+            m = add_keystone_attention(m, float(balance), ka_blocks, anchors, whole=ka_whole,
+                                       head_chunks=int(head_chunks or 0))
+        if handler.back_capstone:
+            m.set_model_unet_function_wrapper(_make_capstone_wrapper(handler, m.model_options.get("model_function_wrapper")))
+        cw.create_prepare_sampling_wrapper(m)
+        m.add_wrapper_with_key(comfy.patcher_extension.WrappersMP.SAMPLER_SAMPLE, "ClownHybridWindows_sampler_sample",
+                               _clown_sampler_sample)
+        m.add_wrapper_with_key(comfy.patcher_extension.WrappersMP.OUTER_SAMPLE, "ClownHybridWindows_outer_sample",
+                               _clown_outer_sample)
+        print(f"[{WHO}] window {length} latents, overlap {overlap}: steps 1-{switch_step} window by window, then blended"
+              + (", finished handoff" if finished_handoff else "") + ((", keystone" + (f" from step {int(keystone_step) + 1}" if int(keystone_step) > 0 else ""))
+                                                   if keystone_swap else "")
+              + (f", capstone from step {int(capstone_step) + 1}" if back_capstone else "")
+              + (", sound first" if sound_first else "")
+              + (f", context noise {float(context_noise_strength):.2f} {handler.context_noise_fade}"
+                 if handler.context_noise > 0 else "")
+              + (", crash protection" if crash_protection else "")
+              + (f", keystone attention x{float(balance):g} ({'whole pie' if ka_whole else 'context slice'}) on "
+                 f"{_ranges(ka_blocks)}" if ka_on else ""))
+        return (m,)
+
+
+NODE_CLASS_MAPPINGS = {"H3ClownHybridWindows": H3ClownHybridWindows}
+NODE_DISPLAY_NAME_MAPPINGS = {"H3ClownHybridWindows": "Geiru Hybrid Windows"}
+

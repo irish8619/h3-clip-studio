@@ -1,0 +1,65 @@
+[
+  {
+    "id": "opening_1546",
+    "path": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\matched-opening.png",
+    "role": "opening_diagnostic_only",
+    "face_index": 0,
+    "sha256": "b6dc02717b2ab0ea9e309e9c23394f160a94caf6035f38881d81f47ed2311b2b",
+    "detected_faces": 1,
+    "faces": [
+      {
+        "index": 0,
+        "box": [
+          159.44662475585938,
+          77.425048828125,
+          219.30372619628906,
+          164.322509765625
+        ],
+        "confidence": 0.8253605365753174,
+        "face_width_px": 59.85710144042969
+      }
+    ]
+  },
+  {
+    "id": "heldout_3031",
+    "path": "D:\\AI\\Solo Motion Studio\\LongTake\\identity_training\\dataset\\validation\\02_IMG_3031.png",
+    "role": "heldout_scoring_only",
+    "face_index": 0,
+    "sha256": "8696e8526eb40ce81ca3960630cc1842c68d4f02ffe329b5d9777f0fcd37da94",
+    "detected_faces": 1,
+    "faces": [
+      {
+        "index": 0,
+        "box": [
+          635.5558471679688,
+          401.41607666015625,
+          941.9664916992188,
+          879.6398315429688
+        ],
+        "confidence": 0.8152934312820435,
+        "face_width_px": 306.41064453125
+      }
+    ]
+  },
+  {
+    "id": "heldout_7369",
+    "path": "D:\\AI\\Solo Motion Studio\\LongTake\\identity_training\\dataset\\validation\\03_IMG_7369.png",
+    "role": "heldout_scoring_only",
+    "face_index": 0,
+    "sha256": "ba42af2ade86837978fc1815ebf6001b7982930555cf66503c7be64b0283a235",
+    "detected_faces": 1,
+    "faces": [
+      {
+        "index": 0,
+        "box": [
+          1166.887939453125,
+          32.11463928222656,
+          1945.1080322265625,
+          1249.1246337890625
+        ],
+        "confidence": 0.8837487697601318,
+        "face_width_px": 778.2200927734375
+      }
+    ]
+  }
+]

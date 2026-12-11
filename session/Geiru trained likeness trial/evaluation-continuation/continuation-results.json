@@ -1,0 +1,339 @@
+{
+  "provider": "CPUExecutionProvider",
+  "video": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-54-56-850d4f4c\\Long video.mp4",
+  "video_sha256": "d7937ee6a69c2a6e33cbba5b357958a167432a665e3b9408912f921c19c76aab",
+  "fps": 24.0,
+  "total_frame_count": 226,
+  "dimensions": [
+    768,
+    1024
+  ],
+  "first_new_frame": 124,
+  "added_frames": 102,
+  "sampling": "First new frame, then 0.5-second intervals relative to added segment, plus final new frame; no parent frames scored",
+  "reference_roles": {
+    "opening_1546": "opening_diagnostic_only",
+    "heldout_3031": "heldout_scoring_only",
+    "heldout_7369": "heldout_scoring_only"
+  },
+  "sample_count": 10,
+  "selected_count": 7,
+  "summary": {
+    "arcface_opening_1546": {
+      "count": 7,
+      "mean": 0.6079188883304596,
+      "median": 0.7081029415130615,
+      "minimum": 0.2830710709095001,
+      "maximum": 0.7828487157821655,
+      "standard_deviation": 0.185847873828386,
+      "p10": 0.3356360197067261
+    },
+    "arcface_heldout_3031": {
+      "count": 7,
+      "mean": 0.5073026376111167,
+      "median": 0.5895012021064758,
+      "minimum": 0.2169584333896637,
+      "maximum": 0.6198364496231079,
+      "standard_deviation": 0.1483462180457284,
+      "p10": 0.2933111071586609
+    },
+    "arcface_heldout_7369": {
+      "count": 7,
+      "mean": 0.4543829347406115,
+      "median": 0.4887477159500122,
+      "minimum": 0.23142290115356445,
+      "maximum": 0.5881506204605103,
+      "standard_deviation": 0.12599057908680214,
+      "p10": 0.2747712254524231
+    },
+    "sface_opening_1546": {
+      "count": 7,
+      "mean": 0.6773815155029297,
+      "median": 0.7377177476882935,
+      "minimum": 0.42972421646118164,
+      "maximum": 0.8098020553588867,
+      "standard_deviation": 0.1399798493777904,
+      "p10": 0.47368072271347045
+    },
+    "sface_heldout_3031": {
+      "count": 7,
+      "mean": 0.5098623377936227,
+      "median": 0.5398424863815308,
+      "minimum": 0.4048342704772949,
+      "maximum": 0.5621410012245178,
+      "standard_deviation": 0.061818446377168317,
+      "p10": 0.41550999879837036
+    },
+    "sface_heldout_7369": {
+      "count": 7,
+      "mean": 0.5290110920156751,
+      "median": 0.5591214895248413,
+      "minimum": 0.44021084904670715,
+      "maximum": 0.6119798421859741,
+      "standard_deviation": 0.06209221165375742,
+      "p10": 0.44227534532546997
+    },
+    "arcface_heldout_mean": {
+      "count": 7,
+      "mean": 0.48084278617586407,
+      "median": 0.539124459028244,
+      "minimum": 0.22419066727161407,
+      "maximum": 0.6019124388694763,
+      "standard_deviation": 0.13632657428006364,
+      "p10": 0.284041166305542
+    },
+    "sface_heldout_mean": {
+      "count": 7,
+      "mean": 0.5194367149046489,
+      "median": 0.544590413570404,
+      "minimum": 0.42252255976200104,
+      "maximum": 0.5855320692062378,
+      "standard_deviation": 0.06072839571557954,
+      "p10": 0.42889267206192017
+    },
+    "face_width_px": {
+      "count": 7,
+      "mean": 118.27664184570312,
+      "median": 120.0977783203125,
+      "minimum": 104.1650390625,
+      "maximum": 125.64151000976562,
+      "standard_deviation": 6.264487052425615,
+      "p10": 111.74144897460937
+    }
+  },
+  "samples": [
+    {
+      "frame": 124,
+      "added_frame_offset": 0,
+      "added_time_seconds": 0.0,
+      "timeline_time_seconds": 5.166666666666667,
+      "face_count": 1,
+      "selected_face_index": 0,
+      "selection": "sole_face_geometry",
+      "all_face_boxes": [
+        [
+          292.397705078125,
+          230.33609008789062,
+          411.6493225097656,
+          396.3821716308594
+        ]
+      ],
+      "face_width_px": 119.25161743164062,
+      "confidence": 0.8269361853599548,
+      "sharpness": 341.1987381394532,
+      "center_displacement": null,
+      "arcface_opening_1546": 0.7425245046615601,
+      "sface_opening_1546": 0.8098020553588867,
+      "arcface_heldout_3031": 0.6198364496231079,
+      "sface_heldout_3031": 0.5621410012245178,
+      "arcface_heldout_7369": 0.5633392333984375,
+      "sface_heldout_7369": 0.5796282887458801,
+      "arcface_heldout_mean": 0.5915878415107727,
+      "sface_heldout_mean": 0.570884644985199
+    },
+    {
+      "frame": 136,
+      "added_frame_offset": 12,
+      "added_time_seconds": 0.5,
+      "timeline_time_seconds": 5.666666666666667,
+      "face_count": 1,
+      "selected_face_index": 0,
+      "selection": "sole_face_geometry",
+      "all_face_boxes": [
+        [
+          346.430419921875,
+          220.35214233398438,
+          450.595458984375,
+          372.12042236328125
+        ]
+      ],
+      "face_width_px": 104.1650390625,
+      "confidence": 0.7644594311714172,
+      "sharpness": 511.00594883052474,
+      "center_displacement": 0.06280024349689484,
+      "arcface_opening_1546": 0.3706793189048767,
+      "sface_opening_1546": 0.5029850602149963,
+      "arcface_heldout_3031": 0.3442128896713257,
+      "sface_heldout_3031": 0.42262715101242065,
+      "arcface_heldout_7369": 0.30367010831832886,
+      "sface_heldout_7369": 0.4436516761779785,
+      "arcface_heldout_mean": 0.32394149899482727,
+      "sface_heldout_mean": 0.4331394135951996
+    },
+    {
+      "frame": 148,
+      "added_frame_offset": 24,
+      "added_time_seconds": 1.0,
+      "timeline_time_seconds": 6.166666666666667,
+      "face_count": 0,
+      "selected_face_index": null,
+      "selection": "no_face_detected",
+      "all_face_boxes": []
+    },
+    {
+      "frame": 160,
+      "added_frame_offset": 36,
+      "added_time_seconds": 1.5,
+      "timeline_time_seconds": 6.666666666666667,
+      "face_count": 0,
+      "selected_face_index": null,
+      "selection": "no_face_detected",
+      "all_face_boxes": []
+    },
+    {
+      "frame": 172,
+      "added_frame_offset": 48,
+      "added_time_seconds": 2.0,
+      "timeline_time_seconds": 7.166666666666667,
+      "face_count": 0,
+      "selected_face_index": null,
+      "selection": "no_face_detected",
+      "all_face_boxes": []
+    },
+    {
+      "frame": 184,
+      "added_frame_offset": 60,
+      "added_time_seconds": 2.5,
+      "timeline_time_seconds": 7.666666666666667,
+      "face_count": 1,
+      "selected_face_index": 0,
+      "selection": "sole_face_geometry",
+      "all_face_boxes": [
+        [
+          289.5965881347656,
+          203.13861083984375,
+          406.38897705078125,
+          356.986083984375
+        ]
+      ],
+      "face_width_px": 116.79238891601562,
+      "confidence": 0.7744028568267822,
+      "sharpness": 507.6389976669877,
+      "center_displacement": null,
+      "arcface_opening_1546": 0.2830710709095001,
+      "sface_opening_1546": 0.42972421646118164,
+      "arcface_heldout_3031": 0.2169584333896637,
+      "sface_heldout_3031": 0.4048342704772949,
+      "arcface_heldout_7369": 0.23142290115356445,
+      "sface_heldout_7369": 0.44021084904670715,
+      "arcface_heldout_mean": 0.22419066727161407,
+      "sface_heldout_mean": 0.42252255976200104
+    },
+    {
+      "frame": 196,
+      "added_frame_offset": 72,
+      "added_time_seconds": 3.0,
+      "timeline_time_seconds": 8.166666666666666,
+      "face_count": 1,
+      "selected_face_index": 0,
+      "selection": "sole_face_geometry",
+      "all_face_boxes": [
+        [
+          261.13690185546875,
+          208.42227172851562,
+          386.7784118652344,
+          365.64251708984375
+        ]
+      ],
+      "face_width_px": 125.64151000976562,
+      "confidence": 0.854756772518158,
+      "sharpness": 511.83440483376063,
+      "center_displacement": 0.032027438282966614,
+      "arcface_opening_1546": 0.6148086786270142,
+      "sface_opening_1546": 0.6869280338287354,
+      "arcface_heldout_3031": 0.5639775991439819,
+      "sface_heldout_3031": 0.5504478216171265,
+      "arcface_heldout_7369": 0.46343597769737244,
+      "sface_heldout_7369": 0.5607860684394836,
+      "arcface_heldout_mean": 0.5137067884206772,
+      "sface_heldout_mean": 0.555616945028305
+    },
+    {
+      "frame": 208,
+      "added_frame_offset": 84,
+      "added_time_seconds": 3.5,
+      "timeline_time_seconds": 8.666666666666666,
+      "face_count": 1,
+      "selected_face_index": 0,
+      "selection": "sole_face_geometry",
+      "all_face_boxes": [
+        [
+          260.23992919921875,
+          225.57260131835938,
+          381.4448547363281,
+          390.26239013671875
+        ]
+      ],
+      "face_width_px": 121.20492553710938,
+      "confidence": 0.8441952466964722,
+      "sharpness": 381.88647460937506,
+      "center_displacement": 0.020795021206140518,
+      "arcface_opening_1546": 0.7081029415130615,
+      "sface_opening_1546": 0.7377177476882935,
+      "arcface_heldout_3031": 0.5895012021064758,
+      "sface_heldout_3031": 0.5398424863815308,
+      "arcface_heldout_7369": 0.4887477159500122,
+      "sface_heldout_7369": 0.5076994299888611,
+      "arcface_heldout_mean": 0.539124459028244,
+      "sface_heldout_mean": 0.5237709581851959
+    },
+    {
+      "frame": 220,
+      "added_frame_offset": 96,
+      "added_time_seconds": 4.0,
+      "timeline_time_seconds": 9.166666666666666,
+      "face_count": 1,
+      "selected_face_index": 0,
+      "selection": "sole_face_geometry",
+      "all_face_boxes": [
+        [
+          270.8990478515625,
+          226.5936279296875,
+          391.6822814941406,
+          392.9924621582031
+        ]
+      ],
+      "face_width_px": 120.78323364257812,
+      "confidence": 0.8135483264923096,
+      "sharpness": 445.3085114821847,
+      "center_displacement": 0.013727203011512756,
+      "arcface_opening_1546": 0.7828487157821655,
+      "sface_opening_1546": 0.78765469789505,
+      "arcface_heldout_3031": 0.6156742572784424,
+      "sface_heldout_3031": 0.5590842962265015,
+      "arcface_heldout_7369": 0.5881506204605103,
+      "sface_heldout_7369": 0.6119798421859741,
+      "arcface_heldout_mean": 0.6019124388694763,
+      "sface_heldout_mean": 0.5855320692062378
+    },
+    {
+      "frame": 225,
+      "added_frame_offset": 101,
+      "added_time_seconds": 4.208333333333333,
+      "timeline_time_seconds": 9.375,
+      "face_count": 1,
+      "selected_face_index": 0,
+      "selection": "sole_face_geometry",
+      "all_face_boxes": [
+        [
+          275.51080322265625,
+          226.3583526611328,
+          395.60858154296875,
+          392.9258728027344
+        ]
+      ],
+      "face_width_px": 120.0977783203125,
+      "confidence": 0.8106490969657898,
+      "sharpness": 431.91599790675593,
+      "center_displacement": 0.005560622550547123,
+      "arcface_opening_1546": 0.7533969879150391,
+      "sface_opening_1546": 0.7868587970733643,
+      "arcface_heldout_3031": 0.6009576320648193,
+      "sface_heldout_3031": 0.5300593376159668,
+      "arcface_heldout_7369": 0.5419139862060547,
+      "sface_heldout_7369": 0.5591214895248413,
+      "arcface_heldout_mean": 0.571435809135437,
+      "sface_heldout_mean": 0.544590413570404
+    }
+  ]
+}

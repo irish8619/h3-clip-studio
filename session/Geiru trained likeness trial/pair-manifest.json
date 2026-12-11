@@ -1,0 +1,68 @@
+{
+  "started": "2026-12-06T22:34:12.960026-05:00",
+  "seed": 102602068206,
+  "raw_frames": 141,
+  "expected_usable_frames": 124,
+  "fps": 24,
+  "steps": 8,
+  "source": "D:\\AI\\H3 Clip Studio\\input\\Solo studio - cruise deck IMG_1546.png",
+  "source_size": [
+    768,
+    1024
+  ],
+  "crop_xyxy": [
+    180,
+    275,
+    570,
+    795
+  ],
+  "crop_size": [
+    390,
+    520
+  ],
+  "native_canvas_expected": [
+    768,
+    1024
+  ],
+  "input": "D:\\AI\\H3 Clip Studio\\input\\geiru-likeness-heldout-crop-8ee8fd53.png",
+  "input_sha256": "b6dc02717b2ab0ea9e309e9c23394f160a94caf6035f38881d81f47ed2311b2b",
+  "heldout_evidence": "D:\\AI\\H3 Clip Studio\\input\\natural-reference-prep-20261206\\training-curation.json",
+  "action": "ohwx woman. She turns slightly to her right, raises one open hand in a small wave, lowers it and looks back toward the camera.",
+  "adapter": "Her H3 Ref2VA 100 102602dd.safetensors",
+  "strength": 0.8,
+  "timing_caveat": "A runs first and may incur cold model/text/VAE loading. B reuses caches. Compare sampling and load stages separately; total difference is not adapter overhead.",
+  "results": [
+    {
+      "label": "A-baseline",
+      "native_seconds_including_load_and_mux": 282.5069346000091,
+      "assembly_export_seconds": 0.29502160000265576,
+      "total_seconds_through_assembly": 282.8044077999948,
+      "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\Long video.mp4",
+      "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\A-baseline.mp4",
+      "latent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\latents\\clip_00001.safetensors",
+      "patched_consumers": [],
+      "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-34-12-31693245",
+      "sha256": "889da4adb392d5ef94a0cb17ea1adf3917f0e56aab1436d33823d29cef84cbfc"
+    },
+    {
+      "label": "B-adapter-0.8",
+      "native_seconds_including_load_and_mux": 272.6234521000006,
+      "assembly_export_seconds": 0.29604240000480786,
+      "total_seconds_through_assembly": 272.92231439999887,
+      "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\Long video.mp4",
+      "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\B-adapter-0.8.mp4",
+      "latent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\latents\\clip_00001.safetensors",
+      "patched_consumers": [
+        [
+          "92:79",
+          "model"
+        ]
+      ],
+      "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-38-56-1dad57c8",
+      "sha256": "49fa9a48ca1d94f0d47e1c313955be24a0a5c3075960b289a97eee2a0a227d67",
+      "continuation_model": "triprism_her",
+      "product_graph_matches_after_loader_node_rename": true
+    }
+  ],
+  "finished": "2026-12-06T22:43:29.936766-05:00"
+}

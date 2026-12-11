@@ -1,0 +1,36 @@
+[32m[INFO][0m got prompt
+[1m[33m[WARNING][0m WARNING: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['C:\\AI\\ComfyUI-models\\vae\\minimax_h3_video_vae_fp16.safetensors']
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Detected mixed precision quantization
+[32m[INFO][0m Using mixed precision operations
+[32m[INFO][0m Native ops: convrot_w4a4, int8_tensorwise, asym_w4a8_int8, float8_e5m2, mxfp8, nvfp4, float8_e4m3fn 
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW_AV
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['C:\\AI\\ComfyUI-models\\diffusion_models\\Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors']
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Using MixedPrecisionOps for text encoder
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['C:\\AI\\ComfyUI-models\\text_encoders\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors']
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load MiniMaxH3VideoVAE
+[32m[INFO][0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+[32m[INFO][0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+[32m[INFO][0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+[32m[INFO][0m Requested to load MiniMaxH3TEModel_
+[32m[INFO][0m Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 25882MB Staged. 0 patches attached. Force pre-loaded 310 weights: 1272 KB.
+[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged
+[Geiru Context Noise] nothing held (first shot?) - latent passed through
+[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through
+[32m[INFO][0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through
+[32m[INFO][0m Requested to load MiniMaxH3
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 200 patches attached. Force pre-loaded 210 weights: 1175 KB.
+100%|##########| 8/8 [04:11<00:00, 31.82s/it]100%|##########| 8/8 [04:11<00:00, 31.48s/it]
+[32m[INFO][0m Geiru Save Latent: saved AV latent to D:\AI\H3 Clip Studio\clips\Long videos\2026-12-06 22-45-40-44a227a3\latents\clip_00001.safetensors (video (1, 24, 42, 64, 48), audio (1, 32, 2, 235))
+[Geiru Save Latent] saved D:\AI\H3 Clip Studio\clips\Long videos\2026-12-06 22-45-40-44a227a3\latents\clip_00001.safetensors
+[32m[INFO][0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.
+[Geiru Context Trim] shot 1 of 1..99999: first clip
+[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end)
+[32m[INFO][0m [32mPrompt executed in 328.91 seconds[0m

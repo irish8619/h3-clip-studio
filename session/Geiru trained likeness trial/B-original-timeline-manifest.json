@@ -1,0 +1,19 @@
+{
+  "format": "geiru-timeline-v1",
+  "reference": "input/geiru-likeness-heldout-crop-8ee8fd53.png",
+  "first_latent": "clips/Long videos/2026-12-06 22-38-56-1dad57c8/latents/clip_00001.safetensors",
+  "last_latent": "clips/Long videos/2026-12-06 22-38-56-1dad57c8/latents/clip_00001.safetensors",
+  "shot_number": 1,
+  "frames": 124,
+  "full_tail": false,
+  "video_bytes": 3599590,
+  "reduce_voices": false,
+  "model": "triprism",
+  "audio_mode": "silent",
+  "references": {
+    "subject": "her",
+    "pictures": [],
+    "videos": [],
+    "audios": []
+  }
+}

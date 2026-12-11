@@ -1,0 +1,50 @@
+# Large / private media — keep local only
+clips/
+input/
+models/
+identity-presets/
+Photo library/
+session/phone-uploads/
+session/phone-gallery-thumbs/
+session/w6a8-server/
+session/temp/
+session/backups/
+session/previous-comfy-history*.json
+session/web-jobs/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Runtime / local secrets
+.env
+.env.*
+session/phone-config.json
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.mov
+*.wav
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+!geiru_web_static/**
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+source/dialogue-weights/
+source/bandit-infer/
+
+
+session/gh-auth-*.txt
+

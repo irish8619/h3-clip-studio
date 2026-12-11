@@ -1,0 +1,16 @@
+STATUS Preparing a separate take and keeping its reference on disk
+STATUS Take prepared; seed 102602068207; 141 native frames
+STATUS Preparing reference, text encoding and native motion context
+STATUS Generating picture (8 sampling steps)
+PROGRESS 1/8
+PROGRESS 2/8
+PROGRESS 3/8
+PROGRESS 4/8
+PROGRESS 5/8
+PROGRESS 6/8
+PROGRESS 7/8
+PROGRESS 8/8
+STATUS Decoding picture
+STATUS Saving the video and continuation state
+STATUS Assembling and verifying the cumulative video
+OUTPUT D:\AI\H3 Clip Studio\clips\Long videos\2026-12-06 22-54-56-850d4f4c\Long video.mp4

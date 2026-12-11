@@ -1,0 +1,24 @@
+{
+  "source_sha256_matches_render_receipt": true,
+  "only_new_frame_indices_scored": true,
+  "fixed_sample_frames": [
+    124,
+    136,
+    148,
+    160,
+    172,
+    184,
+    196,
+    208,
+    220,
+    225
+  ],
+  "selected_sample_count": 7,
+  "missing_detection_frames": [
+    148,
+    160,
+    172
+  ],
+  "missing_scores_not_zero_filled": true,
+  "combined_mean_arithmetic": true
+}

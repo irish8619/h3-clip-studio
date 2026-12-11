@@ -1,0 +1,11 @@
+# Continuation inspection
+
+The manageable review sheet shows every fixed new-segment sample. The foreground subject turns toward the railing by +0.5 seconds. At +1.0, +1.5 and +2.0 seconds, her face is hidden by the back of her head/hair; the detector returns no face. She is returning through a side angle with lowered/closed eyes at +2.5 seconds, faces the camera by +3.0 seconds, and finishes with a small front-facing smile. The sampled sequence supports a turn and return. Full playback is needed to judge smoothness, anatomy and the transition from C.
+
+Only frames 124 through 225, the 102 newly added frames, were eligible. The fixed relative sample offsets are 0, 12, 24, 36, 48, 60, 72, 84, 96 and 101 frames. This includes the first new generated frame and final new frame; no source/parent frames are scored. Seven samples have a sole detected target face and three have no detection. Missing detections remain explicitly listed and are never assigned zero similarity.
+
+Across the seven detected samples, the combined held-out ArcFace range is 0.2242–0.6019 (mean 0.4808), and the SFace range is 0.4225–0.5855 (mean 0.5194). The two independent held-outs remain IMG_3031 and IMG_7369. The opening IMG_1546 is diagnostic only. The low values coincide with profile/return views; they do not by themselves establish identity drift. There is no measurable likeness result for the three face-hidden samples. The overall mean should not be treated as directly comparable with the more frontal first-clip C mean.
+
+These absolute numbers are supporting diagnostics with no acceptance threshold. They are not identity probabilities, generalization evidence, or a substitute for visual judgment. Both recognizers share the detector and alignment. The frontal held-out reference set does not establish profile recognition quality.
+
+Verified the evaluated file's SHA256 against the continuation render receipt, exact sample indices and bounds, 7 selected/3 missing samples, no zero filling, and combined mean arithmetic. FFprobe decoded all 226 frames at 768 x 1024 and 24 fps. Artifacts, evaluator code and verification are confined to evaluation-continuation. No GPU work, rendering, app changes, or changes to prior evaluation artifacts were performed.

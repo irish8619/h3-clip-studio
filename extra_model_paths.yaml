@@ -1,0 +1,10 @@
+# Explicitly enable only the four approved module-folder names in the launcher.
+# Local pins: Geiru d7e55cf978e1ae534aace58803d728fe63df9e25;
+# Prompt IDE c1667471203bc3afd0385e0711230ec968ff3dae.
+# Reuse shared KJNodes and VideoHelperSuite without modifying either checkout.
+clip_studio_nodes:
+  base_path: D:/AI/H3 Clip Studio
+  custom_nodes: custom_nodes
+shared_nodes:
+  base_path: D:/AI/ComfyUI
+  custom_nodes: custom_nodes

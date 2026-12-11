@@ -1,0 +1,17 @@
+0.15 STATUS Preparing a separate take and keeping its reference on disk
+0.156 STATUS Take prepared; seed 102602068207; 141 native frames
+4.316 STATUS Preparing reference, text encoding and native motion context
+27.242 STATUS Generating picture (8 sampling steps)
+73.07 PROGRESS 1/8
+112.999 PROGRESS 2/8
+152.697 PROGRESS 3/8
+192.438 PROGRESS 4/8
+232.142 PROGRESS 5/8
+271.839 PROGRESS 6/8
+311.546 PROGRESS 7/8
+351.29 PROGRESS 8/8
+351.442 STATUS Decoding picture
+394.792 STATUS Saving the video and continuation state
+399.421 STATUS Assembling and verifying the cumulative video
+399.954 OUTPUT D:\AI\H3 Clip Studio\clips\Long videos\2026-12-06 22-54-56-850d4f4c\Long video.mp4
+CONTINUATION COMPLETE GPU FREE {"label": "D-C-with-continuation", "parent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.mp4", "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-54-56-850d4f4c\\Long video.mp4", "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\D-C-with-continuation.mp4", "seed": 102602068207, "cli_argv": ["C:\\AI\\Comfy-runtime-cu130\\Scripts\\python.exe", "-u", "D:\\AI\\H3 Clip Studio\\geiru_app_engine.py", "render", "--source", "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.mp4", "--frames", "141", "--prompts-file", "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\D-continuation-prompt.txt", "--seed", "102602068207"], "exit_code": 0, "total_cli_seconds_including_export": 399.97755020001205, "verification_seconds": 1.0301196000073105, "inherited_model": "triprism_her", "inherited_audio_mode": "silent", "inherited_references": {"subject": "her", "pictures": ["D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-1-Her-in-daylight---IMG_0976.png", "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-2-Her-alternate-angle---IMG_5299.png"], "videos": [], "audios": [], "picture_roles": ["her", "her"]}, "shot_number": 2, "parent_frames": 124, "new_native_frames": 141, "added_usable_frames": 102, "output_frames": 226, "fps": 24, "duration_seconds": "9.416667", "join_frame_index": 124, "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-54-56-850d4f4c", "phone_local_range_check": {"status": 206, "content_type": "video/mp4", "content_range": "bytes 0-1023/6883591", "received_bytes": 1024}, "parent_hashes_unchanged": true, "sha256": "d7937ee6a69c2a6e33cbba5b357958a167432a665e3b9408912f921c19c76aab", "queue_after": {"queue_running": [], "queue_pending": []}}

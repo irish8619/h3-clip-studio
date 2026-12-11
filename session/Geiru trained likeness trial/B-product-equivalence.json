@@ -1,0 +1,8 @@
+{
+  "equal_after_node_rename": true,
+  "only_rename": [
+    "trial_identity_lora",
+    "her_identity_lora"
+  ],
+  "differences": {}
+}

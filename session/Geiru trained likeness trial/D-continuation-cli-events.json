@@ -1,0 +1,66 @@
+[
+  {
+    "elapsed_seconds": 0.15021779999369755,
+    "line": "STATUS Preparing a separate take and keeping its reference on disk"
+  },
+  {
+    "elapsed_seconds": 0.15550809999695048,
+    "line": "STATUS Take prepared; seed 102602068207; 141 native frames"
+  },
+  {
+    "elapsed_seconds": 4.316296700009843,
+    "line": "STATUS Preparing reference, text encoding and native motion context"
+  },
+  {
+    "elapsed_seconds": 27.242245000001276,
+    "line": "STATUS Generating picture (8 sampling steps)"
+  },
+  {
+    "elapsed_seconds": 73.07034619999467,
+    "line": "PROGRESS 1/8"
+  },
+  {
+    "elapsed_seconds": 112.99890440001036,
+    "line": "PROGRESS 2/8"
+  },
+  {
+    "elapsed_seconds": 152.69728069999837,
+    "line": "PROGRESS 3/8"
+  },
+  {
+    "elapsed_seconds": 192.43833689999883,
+    "line": "PROGRESS 4/8"
+  },
+  {
+    "elapsed_seconds": 232.14235989999725,
+    "line": "PROGRESS 5/8"
+  },
+  {
+    "elapsed_seconds": 271.83860560000176,
+    "line": "PROGRESS 6/8"
+  },
+  {
+    "elapsed_seconds": 311.54582749999827,
+    "line": "PROGRESS 7/8"
+  },
+  {
+    "elapsed_seconds": 351.2897874000191,
+    "line": "PROGRESS 8/8"
+  },
+  {
+    "elapsed_seconds": 351.44230110000353,
+    "line": "STATUS Decoding picture"
+  },
+  {
+    "elapsed_seconds": 394.7918045000115,
+    "line": "STATUS Saving the video and continuation state"
+  },
+  {
+    "elapsed_seconds": 399.42052869999316,
+    "line": "STATUS Assembling and verifying the cumulative video"
+  },
+  {
+    "elapsed_seconds": 399.95405780000146,
+    "line": "OUTPUT D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-54-56-850d4f4c\\Long video.mp4"
+  }
+]

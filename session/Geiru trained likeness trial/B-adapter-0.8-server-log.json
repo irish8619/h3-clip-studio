@@ -1,0 +1,102 @@
+[
+  {
+    "t": "2026-12-06T22:38:56.415229",
+    "m": "\u001b[32m[INFO]\u001b[0m got prompt\n"
+  },
+  {
+    "t": "2026-12-06T22:38:56.461883",
+    "m": "\u001b[1m\u001b[33m[WARNING]\u001b[0m WARNING: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'\n"
+  },
+  {
+    "t": "2026-12-06T22:38:56.655038",
+    "m": "[Geiru Context Experimental] shot 1 is the first shot (first_shot = 1) - previous latent ignored, latent passed through unchanged"
+  },
+  {
+    "t": "2026-12-06T22:38:56.655038",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:38:56.665335",
+    "m": "[Geiru Context Noise] nothing held (first shot?) - latent passed through"
+  },
+  {
+    "t": "2026-12-06T22:38:56.665335",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:38:56.666838",
+    "m": "[Geiru Keystone] shot 1 is the source clip (clip 1) or earlier - nothing to graft yet, latent passed through"
+  },
+  {
+    "t": "2026-12-06T22:38:56.666838",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:38:56.667820",
+    "m": "[Geiru Keystone Attention] no keystone on this shot (first shot, Keystone off or not in front) - passing through"
+  },
+  {
+    "t": "2026-12-06T22:38:56.667820",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:38:56.692328",
+    "m": "\u001b[32m[INFO]\u001b[0m Requested to load MiniMaxH3\n"
+  },
+  {
+    "t": "2026-12-06T22:38:56.694269",
+    "m": "\u001b[32m[INFO]\u001b[0m 0 models unloaded.\n"
+  },
+  {
+    "t": "2026-12-06T22:38:56.774683",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 200 patches attached. Force pre-loaded 210 weights: 1175 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:42:40.359339",
+    "m": "\r100%|##########| 8/8 [03:39<00:00, 27.83s/it]"
+  },
+  {
+    "t": "2026-12-06T22:42:40.359339",
+    "m": "\r100%|##########| 8/8 [03:39<00:00, 27.48s/it]"
+  },
+  {
+    "t": "2026-12-06T22:42:40.360315",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:42:41.043910",
+    "m": "\u001b[32m[INFO]\u001b[0m Geiru Save Latent: saved AV latent to D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\latents\\clip_00001.safetensors (video (1, 24, 42, 64, 48), audio (1, 32, 2, 235))\n"
+  },
+  {
+    "t": "2026-12-06T22:42:41.043910",
+    "m": "[Geiru Save Latent] saved D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\latents\\clip_00001.safetensors"
+  },
+  {
+    "t": "2026-12-06T22:42:41.043910",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:42:41.095387",
+    "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+  },
+  {
+    "t": "2026-12-06T22:43:24.135122",
+    "m": "[Geiru Context Trim] shot 1 of 1..99999: first clip"
+  },
+  {
+    "t": "2026-12-06T22:43:24.135122",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:43:24.135122",
+    "m": "[Geiru Context Trim] kept frames 0..123 of 141 (cut 0 off the front, 17 off the end)"
+  },
+  {
+    "t": "2026-12-06T22:43:24.135122",
+    "m": "\n"
+  },
+  {
+    "t": "2026-12-06T22:43:27.003547",
+    "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 270.58 seconds\u001b[0m\n"
+  }
+]

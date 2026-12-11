@@ -1,0 +1,21 @@
+subject_definitions:
+<Picture 1> is the original scene photograph.
+Show exactly one person: the person the user identifies as "her". Use the solo portrait identified in the prompt, or <Picture 1> as the identity reference by default. Keep that person recognizable throughout.
+
+summary:
+[keyframe completion + reference generation]
+Use <Picture 1> for the starting scene and composition. Begin in the photographed pose.
+
+retention_analysis:
+Preserve each visible person's own facial features across changes of angle and expression. Keep the appearance and setting from <Picture 1> except for changes requested in the shot. Follow the actions in the order described. Keep the established cast, props and framing unless the shot calls for a change. Once the action finishes, hold its end state.
+
+detailed_description:
+Natural, coherent live-action footage.
+[Shot 1] ohwx woman. She turns slightly to her right, raises one open hand in a small wave, lowers it and looks back toward the camera.
+Throughout the shot, each visible person keeps their lips gently together and their jaw still. They express themselves through their eyes, cheeks and gestures as they carry out the action.
+
+overall_soundscape:
+N/A
+
+non_diegetic_music:
+N/A

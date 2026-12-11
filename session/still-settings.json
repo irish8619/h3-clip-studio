@@ -1,0 +1,13 @@
+{
+  "folder": "Her",
+  "shape": "tall",
+  "same_person": true,
+  "selections": {
+    "Her": [
+      "01 Front smiling, straight hair, storefront.png",
+      "02 Front smiling, cream sweater, seated.png",
+      "03 Three-quarter left, earring, deck.png",
+      "04 Three-quarter, white blouse, fence.png"
+    ]
+  }
+}

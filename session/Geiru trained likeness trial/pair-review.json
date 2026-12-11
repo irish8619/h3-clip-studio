@@ -1,0 +1,198 @@
+{
+  "started": "2026-12-06T22:34:12.960026-05:00",
+  "seed": 102602068206,
+  "raw_frames": 141,
+  "expected_usable_frames": 124,
+  "fps": 24,
+  "steps": 8,
+  "source": "D:\\AI\\H3 Clip Studio\\input\\Solo studio - cruise deck IMG_1546.png",
+  "source_size": [
+    768,
+    1024
+  ],
+  "crop_xyxy": [
+    180,
+    275,
+    570,
+    795
+  ],
+  "crop_size": [
+    390,
+    520
+  ],
+  "native_canvas_expected": [
+    768,
+    1024
+  ],
+  "input": "D:\\AI\\H3 Clip Studio\\input\\geiru-likeness-heldout-crop-8ee8fd53.png",
+  "input_sha256": "b6dc02717b2ab0ea9e309e9c23394f160a94caf6035f38881d81f47ed2311b2b",
+  "heldout_evidence": "D:\\AI\\H3 Clip Studio\\input\\natural-reference-prep-20261206\\training-curation.json",
+  "action": "ohwx woman. She turns slightly to her right, raises one open hand in a small wave, lowers it and looks back toward the camera.",
+  "adapter": "Her H3 Ref2VA 100 102602dd.safetensors",
+  "strength": 0.8,
+  "timing_caveat": "A runs first and may incur cold model/text/VAE loading. B reuses caches. Compare sampling and load stages separately; total difference is not adapter overhead.",
+  "results": [
+    {
+      "label": "A-baseline",
+      "native_seconds_including_load_and_mux": 282.5069346000091,
+      "assembly_export_seconds": 0.29502160000265576,
+      "total_seconds_through_assembly": 282.8044077999948,
+      "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\Long video.mp4",
+      "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\A-baseline.mp4",
+      "latent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-34-12-31693245\\latents\\clip_00001.safetensors",
+      "patched_consumers": [],
+      "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-34-12-31693245",
+      "sha256": "889da4adb392d5ef94a0cb17ea1adf3917f0e56aab1436d33823d29cef84cbfc",
+      "sampler_node_seconds": 220.2539065000019,
+      "step_seconds": [
+        32.176,
+        23.793,
+        26.775,
+        29.637,
+        26.764,
+        26.82,
+        26.809,
+        26.826
+      ],
+      "node_start_seconds": {
+        "16": 0.18172180000692606,
+        "13": 0.18238530002417974,
+        "94": 0.1829042000172194,
+        "98": 0.1830813999986276,
+        "92:86": 0.18421770000713877,
+        "92:84": 0.3618313000188209,
+        "92:79": 0.4952773000113666,
+        "92:80": 0.5003653000167105,
+        "92:81": 0.5019320000137668,
+        "92:83": 0.502781999995932,
+        "17": 0.5038456000038423,
+        "65": 0.5074228000012226,
+        "92:85": 0.5294883000024129,
+        "107": 1.0819239999982528,
+        "116": 1.0839719000214245,
+        "106": 1.0852750000194646,
+        "105": 1.087059200013755,
+        "78": 1.0876652000006288,
+        "77": 1.0890070000023115,
+        "27": 1.0898531000129879,
+        "93": 13.693070600013016,
+        "99": 13.69585650000954,
+        "100": 13.707913599995663,
+        "opening_fit": 13.710160300019197,
+        "opening_guide": 13.744662600016454,
+        "101": 14.252843900001608,
+        "14": 14.255245200009085,
+        "8": 14.257594900002005,
+        "95": 234.46924269999727,
+        "49": 234.5115014000039,
+        "97": 277.6389461000217,
+        "102": 277.65762600000016,
+        "null": 280.47721979999915
+      },
+      "patch_evidence": [
+        {
+          "t": "2026-12-06T22:34:14.157746",
+          "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+        },
+        {
+          "t": "2026-12-06T22:34:14.503442",
+          "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 25882MB Staged. 0 patches attached. Force pre-loaded 310 weights: 1272 KB.\n"
+        },
+        {
+          "t": "2026-12-06T22:34:26.853248",
+          "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+        },
+        {
+          "t": "2026-12-06T22:34:27.425585",
+          "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.\n"
+        },
+        {
+          "t": "2026-12-06T22:38:07.559897",
+          "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+        },
+        {
+          "t": "2026-12-06T22:38:53.477318",
+          "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 280.31 seconds\u001b[0m\n"
+        }
+      ],
+      "phone_local_range_check": {
+        "status": 206,
+        "content_type": "video/mp4",
+        "content_range": "bytes 0-1023/3559208",
+        "received_bytes": 1024
+      }
+    },
+    {
+      "label": "B-adapter-0.8",
+      "native_seconds_including_load_and_mux": 272.6234521000006,
+      "assembly_export_seconds": 0.29604240000480786,
+      "total_seconds_through_assembly": 272.92231439999887,
+      "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\Long video.mp4",
+      "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\B-adapter-0.8.mp4",
+      "latent": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-38-56-1dad57c8\\latents\\clip_00001.safetensors",
+      "patched_consumers": [
+        [
+          "92:79",
+          "model"
+        ]
+      ],
+      "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-38-56-1dad57c8",
+      "sha256": "49fa9a48ca1d94f0d47e1c313955be24a0a5c3075960b289a97eee2a0a227d67",
+      "continuation_model": "triprism_her",
+      "product_graph_matches_after_loader_node_rename": true,
+      "sampler_node_seconds": 224.3748038999911,
+      "step_seconds": [
+        29.127,
+        25.275,
+        27.782,
+        30.276,
+        27.821,
+        27.718,
+        27.864,
+        27.827
+      ],
+      "node_start_seconds": {
+        "94": 0.05748469999525696,
+        "98": 0.1654227999970317,
+        "trial_identity_lora": 0.1666372999898158,
+        "92:79": 0.237143800011836,
+        "92:80": 0.23804580001160502,
+        "92:81": 0.23922650000895374,
+        "92:83": 0.24081670001032762,
+        "17": 0.2418564000108745,
+        "93": 0.24283730000024661,
+        "99": 0.2443269999930635,
+        "100": 0.25391379999928176,
+        "101": 0.2549855000106618,
+        "14": 0.25612880001426674,
+        "8": 0.25768070001504384,
+        "95": 224.62789689999772,
+        "49": 224.63248460000614,
+        "97": 267.7224683999957,
+        "102": 267.7389295999892,
+        "null": 270.5901942999917
+      },
+      "patch_evidence": [
+        {
+          "t": "2026-12-06T22:38:56.774683",
+          "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 200 patches attached. Force pre-loaded 210 weights: 1175 KB.\n"
+        },
+        {
+          "t": "2026-12-06T22:42:41.095387",
+          "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+        },
+        {
+          "t": "2026-12-06T22:43:27.003547",
+          "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 270.58 seconds\u001b[0m\n"
+        }
+      ],
+      "phone_local_range_check": {
+        "status": 206,
+        "content_type": "video/mp4",
+        "content_range": "bytes 0-1023/3599590",
+        "received_bytes": 1024
+      }
+    }
+  ],
+  "finished": "2026-12-06T22:43:29.936766-05:00"
+}

@@ -1,0 +1,72 @@
+C-trained-with-portraits PROMPT 6c4cee07-a7d4-4d03-8b93-15d65a3a6424
+C-trained-with-portraits 0.06 executing {'node': '16', 'display_node': '16', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.06 executing {'node': '13', 'display_node': '13', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.06 executing {'node': '94', 'display_node': '94', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.06 executing {'node': '98', 'display_node': '98', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.06 executing {'node': '92:86', 'display_node': '92:86', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.23 executing {'node': '92:84', 'display_node': '92:84', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.35 executing {'node': 'her_identity_lora', 'display_node': 'her_identity_lora', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.39 executing {'node': '92:79', 'display_node': '92:79', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.39 executing {'node': '92:80', 'display_node': '92:80', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.39 executing {'node': '92:81', 'display_node': '92:81', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.4 executing {'node': '92:83', 'display_node': '92:83', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.4 executing {'node': '17', 'display_node': '17', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.4 executing {'node': 'ref_picture_3', 'display_node': 'ref_picture_3', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.46 executing {'node': 'ref_picture_2', 'display_node': 'ref_picture_2', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.52 executing {'node': '65', 'display_node': '65', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 0.54 executing {'node': '92:85', 'display_node': '92:85', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 1.1 executing {'node': '107', 'display_node': '107', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 1.1 executing {'node': '116', 'display_node': '116', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 1.1 executing {'node': '106', 'display_node': '106', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 1.1 executing {'node': '105', 'display_node': '105', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 1.1 executing {'node': '78', 'display_node': '78', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 1.1 executing {'node': '77', 'display_node': '77', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 1.1 executing {'node': '27', 'display_node': '27', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 22.37 executing {'node': '93', 'display_node': '93', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 22.37 executing {'node': '99', 'display_node': '99', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 22.38 executing {'node': '100', 'display_node': '100', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 22.39 executing {'node': 'opening_fit', 'display_node': 'opening_fit', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 22.41 executing {'node': 'opening_guide', 'display_node': 'opening_guide', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 22.86 executing {'node': '101', 'display_node': '101', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 22.87 executing {'node': '14', 'display_node': '14', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 22.87 executing {'node': '8', 'display_node': '8', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 59.96 progress {'value': 1, 'max': 8, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '8'}
+C-trained-with-portraits 90.11 progress {'value': 2, 'max': 8, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '8'}
+C-trained-with-portraits 122.01 progress {'value': 3, 'max': 8, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '8'}
+C-trained-with-portraits 154.64 progress {'value': 4, 'max': 8, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '8'}
+C-trained-with-portraits 186.45 progress {'value': 5, 'max': 8, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '8'}
+C-trained-with-portraits 218.17 progress {'value': 6, 'max': 8, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '8'}
+C-trained-with-portraits 249.79 progress {'value': 7, 'max': 8, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '8'}
+C-trained-with-portraits 281.61 progress {'value': 8, 'max': 8, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '8'}
+C-trained-with-portraits 283.01 executing {'node': '95', 'display_node': '95', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 283.01 executing {'node': '49', 'display_node': '49', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 326.06 executing {'node': '97', 'display_node': '97', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 326.08 executing {'node': '102', 'display_node': '102', 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C-trained-with-portraits 326.1 progress {'value': 1, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 326.22 progress {'value': 4, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 326.32 progress {'value': 9, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 326.44 progress {'value': 15, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 326.56 progress {'value': 21, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 326.66 progress {'value': 26, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 326.77 progress {'value': 31, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 326.88 progress {'value': 37, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 326.99 progress {'value': 42, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.09 progress {'value': 47, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.19 progress {'value': 52, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.3 progress {'value': 57, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.4 progress {'value': 62, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.5 progress {'value': 67, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.61 progress {'value': 72, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.71 progress {'value': 77, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.82 progress {'value': 82, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 327.92 progress {'value': 87, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 328.03 progress {'value': 92, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 328.13 progress {'value': 97, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 328.24 progress {'value': 102, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 328.36 progress {'value': 108, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 328.46 progress {'value': 113, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 328.56 progress {'value': 118, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 328.67 progress {'value': 123, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 328.69 progress {'value': 124, 'max': 124, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424', 'node': '102'}
+C-trained-with-portraits 329.23 executing {'node': None, 'prompt_id': '6c4cee07-a7d4-4d03-8b93-15d65a3a6424'}
+C COMPLETE GPU FREE {"label": "C-trained-with-portraits", "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.mp4", "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\C-trained-with-portraits.mp4", "model": "triprism_her", "seed": 102602068206, "raw_frames": 141, "usable_frames": 124, "fps": 24, "audio_mode": "silent", "original_portraits": ["D:\\AI\\H3 Clip Studio\\identity-presets\\Her in daylight - IMG_0976.png", "D:\\AI\\H3 Clip Studio\\identity-presets\\Her alternate angle - IMG_5299.png"], "managed_references": {"subject": "her", "pictures": ["D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-1-Her-in-daylight---IMG_0976.png", "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-2-Her-alternate-angle---IMG_5299.png"], "videos": [], "audios": [], "picture_roles": ["her", "her"]}, "native_seconds_including_load_and_mux": 329.25236879999284, "assembly_export_seconds": 0.30278769999858923, "total_seconds_including_reference_snapshot_through_assembly": 330.1008834000095, "sampler_node_seconds": 260.140047199995, "node_start_seconds": {"16": 0.0562723999901209, "13": 0.05696799998986535, "94": 0.05723030000808649, "98": 0.05807470000581816, "92:86": 0.05908000000636093, "92:84": 0.2301846999907866, "her_identity_lora": 0.3492717999906745, "92:79": 0.38979240000480786, "92:80": 0.39110119998804294, "92:81": 0.39400500000920147, "92:83": 0.3956618999945931, "17": 0.39707730000372976, "ref_picture_3": 0.3998208999983035, "ref_picture_2": 0.45797610000590794, "65": 0.5196631000144407, "92:85": 0.5365858000004664, "107": 1.0957046000112314, "116": 1.0965820999990683, "106": 1.097683700005291, "105": 1.0987189000006765, "78": 1.0996358999982476, "77": 1.1004132000089157, "27": 1.1018796999996994, "93": 22.370490900008008, "99": 22.371575800003484, "100": 22.382854900002712, "opening_fit": 22.38540160001139, "opening_guide": 22.408690300013404, "101": 22.86453980000806, "14": 22.866061700013233, "8": 22.867330900015077, "95": 283.00719870001194, "49": 283.0073781000101, "97": 326.0552626000135, "102": 326.07966889999807, "null": 329.22598509999807}, "step_seconds": [37.088, 30.154, 31.902, 32.634, 31.804, 31.725, 31.617, 31.817], "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-45-40-44a227a3", "phone_local_range_check": {"status": 206, "content_type": "video/mp4", "content_range": "bytes 0-1023/3751047", "received_bytes": 1024}, "sha256": "a555867ef5667ee9e27142dc98ec359931d78a2aba80ae70199c16145ee2bb71", "comparison_note": "Same action, seed, opening, native canvas and model as B; normal native prompt adds Picture 2/3 identity labels for the two extra portraits. C follows model unload and includes cold loading, so total is not a pure cost of extra references.", "patch_evidence": [{"t": "2026-12-06T22:45:42.165930", "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"}, {"t": "2026-12-06T22:45:42.480090", "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"}, {"t": "2026-12-06T22:45:42.814413", "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"}, {"t": "2026-12-06T22:45:43.228683", "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 25882MB Staged. 0 patches attached. Force pre-loaded 310 weights: 1272 KB.\n"}, {"t": "2026-12-06T22:46:03.472793", "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"}, {"t": "2026-12-06T22:46:03.967345", "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 200 patches attached. Force pre-loaded 210 weights: 1175 KB.\n"}, {"t": "2026-12-06T22:50:24.035197", "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"}, {"t": "2026-12-06T22:51:09.922324", "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 328.91 seconds\u001b[0m\n"}]}

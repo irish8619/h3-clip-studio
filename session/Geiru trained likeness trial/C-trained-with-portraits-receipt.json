@@ -1,0 +1,123 @@
+{
+  "label": "C-trained-with-portraits",
+  "final": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3\\Long video.mp4",
+  "trial_copy": "D:\\AI\\H3 Clip Studio\\session\\Geiru trained likeness trial\\C-trained-with-portraits.mp4",
+  "model": "triprism_her",
+  "seed": 102602068206,
+  "raw_frames": 141,
+  "usable_frames": 124,
+  "fps": 24,
+  "audio_mode": "silent",
+  "original_portraits": [
+    "D:\\AI\\H3 Clip Studio\\identity-presets\\Her in daylight - IMG_0976.png",
+    "D:\\AI\\H3 Clip Studio\\identity-presets\\Her alternate angle - IMG_5299.png"
+  ],
+  "managed_references": {
+    "subject": "her",
+    "pictures": [
+      "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-1-Her-in-daylight---IMG_0976.png",
+      "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-2-Her-alternate-angle---IMG_5299.png"
+    ],
+    "videos": [],
+    "audios": [],
+    "picture_roles": [
+      "her",
+      "her"
+    ]
+  },
+  "native_seconds_including_load_and_mux": 329.25236879999284,
+  "assembly_export_seconds": 0.30278769999858923,
+  "total_seconds_including_reference_snapshot_through_assembly": 330.1008834000095,
+  "sampler_node_seconds": 260.140047199995,
+  "node_start_seconds": {
+    "16": 0.0562723999901209,
+    "13": 0.05696799998986535,
+    "94": 0.05723030000808649,
+    "98": 0.05807470000581816,
+    "92:86": 0.05908000000636093,
+    "92:84": 0.2301846999907866,
+    "her_identity_lora": 0.3492717999906745,
+    "92:79": 0.38979240000480786,
+    "92:80": 0.39110119998804294,
+    "92:81": 0.39400500000920147,
+    "92:83": 0.3956618999945931,
+    "17": 0.39707730000372976,
+    "ref_picture_3": 0.3998208999983035,
+    "ref_picture_2": 0.45797610000590794,
+    "65": 0.5196631000144407,
+    "92:85": 0.5365858000004664,
+    "107": 1.0957046000112314,
+    "116": 1.0965820999990683,
+    "106": 1.097683700005291,
+    "105": 1.0987189000006765,
+    "78": 1.0996358999982476,
+    "77": 1.1004132000089157,
+    "27": 1.1018796999996994,
+    "93": 22.370490900008008,
+    "99": 22.371575800003484,
+    "100": 22.382854900002712,
+    "opening_fit": 22.38540160001139,
+    "opening_guide": 22.408690300013404,
+    "101": 22.86453980000806,
+    "14": 22.866061700013233,
+    "8": 22.867330900015077,
+    "95": 283.00719870001194,
+    "49": 283.0073781000101,
+    "97": 326.0552626000135,
+    "102": 326.07966889999807,
+    "null": 329.22598509999807
+  },
+  "step_seconds": [
+    37.088,
+    30.154,
+    31.902,
+    32.634,
+    31.804,
+    31.725,
+    31.617,
+    31.817
+  ],
+  "phone_url": "https://jimipc.tail045a49.ts.net:8458/media/2026-12-06%2022-45-40-44a227a3",
+  "phone_local_range_check": {
+    "status": 206,
+    "content_type": "video/mp4",
+    "content_range": "bytes 0-1023/3751047",
+    "received_bytes": 1024
+  },
+  "sha256": "a555867ef5667ee9e27142dc98ec359931d78a2aba80ae70199c16145ee2bb71",
+  "comparison_note": "Same action, seed, opening, native canvas and model as B; normal native prompt adds Picture 2/3 identity labels for the two extra portraits. C follows model unload and includes cold loading, so total is not a pure cost of extra references.",
+  "patch_evidence": [
+    {
+      "t": "2026-12-06T22:45:42.165930",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:45:42.480090",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:45:42.814413",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:45:43.228683",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 25882MB Staged. 0 patches attached. Force pre-loaded 310 weights: 1272 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:46:03.472793",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:46:03.967345",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 200 patches attached. Force pre-loaded 210 weights: 1175 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:50:24.035197",
+      "m": "\u001b[32m[INFO]\u001b[0m Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 4965MB Staged. 0 patches attached. Force pre-loaded 128 weights: 352 KB.\n"
+    },
+    {
+      "t": "2026-12-06T22:51:09.922324",
+      "m": "\u001b[32m[INFO]\u001b[0m \u001b[32mPrompt executed in 328.91 seconds\u001b[0m\n"
+    }
+  ]
+}

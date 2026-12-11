@@ -1,0 +1,25 @@
+{
+  "source": "D:\\AI\\H3 Clip Studio\\input\\geiru-likeness-heldout-crop-8ee8fd53.png",
+  "reference": "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\reference.png",
+  "original_portraits": [
+    "D:\\AI\\H3 Clip Studio\\identity-presets\\Her in daylight - IMG_0976.png",
+    "D:\\AI\\H3 Clip Studio\\identity-presets\\Her alternate angle - IMG_5299.png"
+  ],
+  "managed_references": {
+    "subject": "her",
+    "pictures": [
+      "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-1-Her-in-daylight---IMG_0976.png",
+      "D:\\AI\\H3 Clip Studio\\input\\Geiru projects\\2026-12-06 22-45-40-44a227a3\\References\\references-pkil_yam\\picture-2-Her-alternate-angle---IMG_5299.png"
+    ],
+    "videos": [],
+    "audios": [],
+    "picture_roles": [
+      "her",
+      "her"
+    ]
+  },
+  "seed": 102602068206,
+  "frames": 141,
+  "folder": "D:\\AI\\H3 Clip Studio\\clips\\Long videos\\2026-12-06 22-45-40-44a227a3",
+  "model": "triprism_her"
+}

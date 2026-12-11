@@ -1,0 +1,259 @@
+===== SHOT 1 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the first frame of [Shot 1], showing <Subject 1> standing beside the dresser with one hand resting on it and the other hand on her hip.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[keyframe completion + reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 1]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1> ([Shot 1] first frame): fully_preserved - the opening pose, composition, and camera distance match the picture.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 1] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from <Picture 1>: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, standing beside the dresser with one hand resting on it and the other hand on her hip. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] Hey baby, I know you're sitting on that toilet with the wand pressed to your pathetic cock.</d> She closes her lips into a satisfied smirk. First she tilts her head a little to one side with her eyes on the lens. Next, she lifts her hand off the dresser and steps one bare foot out to the side. Next, she makes one slow wide circle with her hips while her hand slides from her hip up her side. Next, she raises both hands into her hair, lifts it off her neck, and lets it fall. Next, she lowers both hands to the hem of her white T-shirt and curls her fingers under it. She finishes holding the T-shirt hem, watching the camera with closed lips as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 2 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 2]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 2]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 2] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, holding the hem of her white T-shirt beside the dresser, one foot stepped out. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] Already leaking like a slut for your wife, and I've barely even started.</d> She closes her lips into a satisfied smirk. First she takes one easy breath and settles her weight on both feet. Next, she slides both hands over the white T-shirt at her waist. Next, she rolls her hips once from left to right. Next, she presses her palms flat on her stomach through the shirt. She finishes both hands pressed on her stomach through the shirt as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 3 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 3]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 3]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 3] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, facing the camera with both hands on her stomach through the white T-shirt. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] Stuck on that toilet with nowhere to hide from me, husband.</d> She closes her lips into a satisfied smirk. First she turns a quarter to her left so her profile shows. Next, she shifts her weight onto her back foot. Next, she places one hand back on the dresser for balance. Next, she looks at the lens over her near shoulder. She finishes in three-quarter profile with one hand on the dresser as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 4 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 4]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 4]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 4] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, in three-quarter profile with one hand on the dresser. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] So fucking needy already. Embarrassing for your wife to watch you.</d> She closes her lips into a satisfied smirk. First she turns until her back faces the camera. Next, she looks over her right shoulder at the lens. Next, she plants both bare feet apart on the hardwood. Next, she pushes her hips back once, then returns upright. She finishes back to camera, looking over her shoulder as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 5 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 5]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 5]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 5] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, back to camera, looking over her shoulder with feet planted apart. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] Ache for your wife. You're not going anywhere from that toilet.</d> She closes her lips into a satisfied smirk. First she turns to face the camera again. Next, she takes three slow steps toward the bed across the rug. Next, she stops with both feet together. Next, she rests both hands loosely on her jeans pockets. She finishes standing closer to the bed with hands on her pockets as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 6 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 6]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 6]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 6] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, standing closer to the bed with hands on her jeans pockets. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] Look at these tits. Stare at nothing else for your wife, husband.</d> She closes her lips into a satisfied smirk. First she turns and walks back to the dresser. Next, she sets her left hand on the dresser top. Next, she squares her shoulders to the camera. Next, she lifts her chin slightly. She finishes left hand on the dresser, chin lifted toward the camera as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 7 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 7]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 7]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 7] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, left hand on the dresser, facing the camera. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] Good boy trapped there, desperate for your wife like this.</d> She closes her lips into a satisfied smirk. First she brings both hands up under her breasts through the white T-shirt. Next, she cups and lifts them once through the fabric. Next, she slides her palms outward along the underside. Next, she returns her hands to her waist. She finishes both hands resting at her waist over the shirt as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 8 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 8]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 8]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 8] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, both hands at her waist over the white T-shirt. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] That cock is twitching under the wand, pathetic for me already.</d> She closes her lips into a satisfied smirk. First she pinches the hem of the shirt between her fingers. Next, she lifts the hem to her ribs and holds it there. Next, she keeps the jeans closed and still. Next, she shifts her weight once onto her right foot. She finishes holding the shirt hem at her ribs as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 9 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: white crew-neck T-shirt, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 9]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 9]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 9] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, white crew-neck T-shirt, cropped blue jeans, and bare feet, holding the shirt hem at her ribs. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains in a white crew-neck T-shirt, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] Suffer on that toilet while your wife takes her sweet time.</d> She closes her lips into a satisfied smirk. First she pulls the white T-shirt up over her large breasts. Next, she holds the bunched shirt above her chest. Next, she keeps the blue jeans closed. Next, she stands still with her eyes on the lens. She finishes shirt held above her breasts, jeans still closed as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.
+
+===== SHOT 10 =====
+subject_definitions:
+<Subject 1> is the adult woman in <Picture 1>, <Picture 2>, and <Picture 3>, with long straight dark hair. <Picture 2> and <Picture 3> show her face. In this shot she wears or shows: bare large breasts, cropped blue jeans, and bare feet.
+<Subject 2> is the bedroom in <Picture 1>, with a wooden dresser in the left foreground, a bed with pale linen bedding, a woven rug on a hardwood floor, a lit bedside lamp, and a curtained window.
+<Picture 1> is the project's original visual reference for <Subject 1> and <Subject 2>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1).
+
+summary:
+[reference generation + audio reference] One continuous static shot. <Subject 1> stays alone in <Subject 2>, says one teasing line in the voice timbre of <Audio 1>, then completes a short sequence of distinct physical beats.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 10]): fully_preserved - her face from <Picture 2> and <Picture 3>, her long dark hair, and the wardrobe state described for this shot.
+<Subject 2> (appears in [Shot 10]): fully_preserved - the dresser, bed, rug, lamp, window, and warm indoor light are retained.
+<Picture 1>: weak_reference - face and body likeness only; continue from the prior end state.
+<Audio 1>: reference - its vocal timbre guides the dialogue delivery of <Subject 1> without copying the original signal.
+
+detailed_description:
+The target video is realistic live-action home video with warm, soft indoor light.
+[Shot 10] The camera holds a static wide full-body shot at the same distance for the whole clip, with <Subject 1> in view from her head to her bare feet. The shot begins from the previous clip's exact end pose and framing: <Subject 1>, bare large breasts, cropped blue jeans, and bare feet, shirt held above her breasts, jeans closed. For about one to two seconds she only breathes and makes a tiny weight shift, then starts the new actions. <Subject 1> remains with bare large breasts, cropped blue jeans, and bare feet through the last frame. Facing the camera, <Subject 1> (S1), using a low unhurried female voice timbre referenced from <Audio 1> in a confident teasing tone, says, <d>[English] Leaking all over yourself already. Easy for your wife to see.</d> She closes her lips into a satisfied smirk. First she pulls the white T-shirt the rest of the way off over her head. Next, she drops the shirt onto the dresser. Next, she lets her bare breasts settle naturally. Next, she stands in only the blue jeans with arms at her sides. She finishes topless in blue jeans, arms at her sides as the clip ends.
+
+overall_soundscape:
+Quiet bedroom room tone continues throughout. Soft fabric or skin sound on movement, one bare foot or sheet shift when she moves, and one soft breath after her line. No extra spoken words after the tagged dialogue.
+
+non_diegetic_music:
+A slow, sparse electric-piano figure over a soft sustained bass note at low volume, staying underneath her voice with no swell.

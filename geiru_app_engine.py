@@ -18,6 +18,7 @@ import uuid
 
 from geiru_models import (DEFAULT_MODEL, FAST_H3_OMNI_CHECKPOINT, HER_LORA, HER_LORA_STRENGTH,
                           HER_MODEL, HER_TRIGGER, MODEL_LABELS, W6A8_MODEL, W6A8_CHECKPOINT, resolve_model)
+from geiru_production import apply_engine_env_defaults, load_production_defaults
 
 STUDIO = Path(__file__).resolve().parent
 OUTPUT = STUDIO / "clips"
@@ -32,6 +33,8 @@ FRAME_CHOICES = (141, 192, 243, 277, 294, 345)
 SHOT_ATTEMPTS = 10
 SHOT_RETRY_SECONDS = 20
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+# Apply config/production_defaults.json into GEIRU_* env when unset (env wins).
+_PRODUCTION_APPLIED = apply_engine_env_defaults()
 
 
 def status(message: str) -> None:
@@ -256,7 +259,9 @@ W6A8_SPARSE = True
 # 0.0 = VSA across the whole schedule (default). 0.25 = keep dense for the first
 # quarter of steps (protects airlock + mouth shapes), then VSA 10% afterward.
 # Override per process with GEIRU_SPARSE_START=0.25 for A/B tests.
+# Production GEIRU_* env was applied at import from config/production_defaults.json.
 W6A8_SPARSE_START_PERCENT = float((os.environ.get("GEIRU_SPARSE_START") or "0").strip() or 0)
+ATTENTION_LOADED = "unset"
 
 
 def _wire_sparse(graph):
@@ -280,6 +285,87 @@ def _wire_sparse(graph):
     graph["99"]["inputs"]["model"] = ["omni_vsa", 0]
 
 
+def _extra_lora_specs() -> list[dict]:
+    raw = (os.environ.get("GEIRU_EXTRA_LORAS") or "").strip()
+    if raw:
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"GEIRU_EXTRA_LORAS must be JSON: {error}") from error
+        if not isinstance(payload, list):
+            raise ValueError("GEIRU_EXTRA_LORAS must be a JSON list of {name, strength}.")
+        return [
+            {"name": str(item["name"]).strip(), "strength": float(item.get("strength", 1.0))}
+            for item in payload
+            if isinstance(item, dict) and str(item.get("name") or "").strip()
+        ]
+    single = (os.environ.get("GEIRU_EXTRA_LORA") or "").strip()
+    if not single:
+        return []
+    strength = float((os.environ.get("GEIRU_EXTRA_LORA_STRENGTH") or "0.5").strip() or 0.5)
+    return [{"name": single, "strength": strength}]
+
+
+def _wire_extra_loras(graph) -> None:
+    """Chain LoraLoaderModelOnly nodes between UNET and ModelAttentionBackend."""
+    specs = _extra_lora_specs()
+    if not specs:
+        return
+    attention = graph["92:79"]["inputs"]
+    if attention.get("model") != ["92:84", 0]:
+        raise ValueError("The saved Geiru model path changed; check the extra LoRA connection.")
+    for key in list(graph):
+        if key == "extra_lora" or key.startswith("extra_lora_"):
+            raise ValueError("The saved Geiru model path changed; check the extra LoRA connection.")
+    previous = ["92:84", 0]
+    for index, spec in enumerate(specs):
+        node_id = "extra_lora" if index == 0 and len(specs) == 1 else f"extra_lora_{index}"
+        graph[node_id] = {"class_type": "LoraLoaderModelOnly", "inputs": {
+            "model": previous, "lora_name": spec["name"], "strength_model": spec["strength"]}}
+        previous = [node_id, 0]
+        status(f"LoRA loaded: {spec['name']} @ {spec['strength']}")
+    attention["model"] = previous
+
+
+def _wire_attention_backend(graph) -> None:
+    """Prefer SageAttention when requested; fall back to Comfy Kitchen / workflow default."""
+    global ATTENTION_LOADED
+    raw = (os.environ.get("GEIRU_ATTENTION_BACKEND") or "").strip()
+    try:
+        prefs = json.loads(raw) if raw.startswith("[") else ([raw] if raw else [])
+    except json.JSONDecodeError:
+        prefs = [raw] if raw else []
+    if not prefs:
+        prefs = ["comfy kitchen attention"]
+    current = graph["92:79"]["inputs"].get("attention") or "comfy kitchen attention"
+    # Probe installed attention names from the live W6A8 (or studio) Comfy object_info when possible.
+    available = {current}
+    for base in (W6A8_URL, BASE_URL):
+        try:
+            info = api_if_ready("/object_info/ModelAttentionBackend", base=base, timeout=3) or {}
+            node = info.get("ModelAttentionBackend") or next(iter(info.values()), {})
+            choices = (((node.get("input") or {}).get("required") or {}).get("attention") or [None])[0]
+            if isinstance(choices, list):
+                available.update(str(item) for item in choices)
+            break
+        except Exception:  # noqa: BLE001
+            continue
+    chosen = current
+    for name in prefs:
+        # Case-insensitive match against available backends.
+        match = next((item for item in available if item.lower() == name.lower()), None)
+        if match is None and "sage" in name.lower():
+            match = next((item for item in available if "sage" in item.lower()), None)
+        if match is not None:
+            chosen = match
+            break
+        if "sage" in name.lower():
+            status(f"SageAttention requested but not in ModelAttentionBackend choices; trying next ({sorted(available)})")
+    graph["92:79"]["inputs"]["attention"] = chosen
+    ATTENTION_LOADED = chosen
+    status(f"Attention backend: {chosen}")
+
+
 def _wire_model(graph, model):
     if model == DEFAULT_MODEL:
         return
@@ -292,17 +378,14 @@ def _wire_model(graph, model):
             raise ValueError(f"Saved Geiru workflow changed at node {node_id}; expected {kind}.")
     if model == W6A8_MODEL:
         graph["92:84"]["inputs"]["unet_name"] = W6A8_CHECKPOINT
-        # Optional clarity/beauty LoRA for A/B tests (e.g. MiniMaxH3 Enhancer).
-        # GEIRU_EXTRA_LORA=<filename in models/loras> GEIRU_EXTRA_LORA_STRENGTH=0.5
-        extra_lora = (os.environ.get("GEIRU_EXTRA_LORA") or "").strip()
-        if extra_lora:
-            strength = float((os.environ.get("GEIRU_EXTRA_LORA_STRENGTH") or "0.5").strip() or 0.5)
-            attention = graph["92:79"]["inputs"]
-            if attention.get("model") != ["92:84", 0] or "extra_lora" in graph:
-                raise ValueError("The saved Geiru model path changed; check the extra LoRA connection.")
-            graph["extra_lora"] = {"class_type": "LoraLoaderModelOnly", "inputs": {
-                "model": ["92:84", 0], "lora_name": extra_lora, "strength_model": strength}}
-            attention["model"] = ["extra_lora", 0]
+        _wire_attention_backend(graph)
+        # Optional polish LoRAs on the model path before attention.
+        # GEIRU_EXTRA_LORAS='[{"name":"...","strength":0.8},{"name":"...","strength":0.5}]'
+        # Legacy: GEIRU_EXTRA_LORA + GEIRU_EXTRA_LORA_STRENGTH (single LoRA).
+        _wire_extra_loras(graph)
+        steps = (os.environ.get("GEIRU_TURBO_STEPS") or "").strip()
+        if steps.isdigit():
+            graph["17"]["inputs"]["steps"] = int(steps)
         if W6A8_SPARSE:
             # Keystone Attention (101) stays on: it keeps its own lighting blocks
             # on normal attention, so the chain's brightness protection is kept.
@@ -812,10 +895,16 @@ def render(args):
             "model": resolve_model(getattr(take, "model", DEFAULT_MODEL)),
             "diffusion_checkpoint": graph.get("92:84", {}).get("inputs", {}).get("unet_name"),
             "sparse_attention": "omni_vsa" in graph,
+            "sparse_start_percent": W6A8_SPARSE_START_PERCENT,
+            "attention_backend": ATTENTION_LOADED,
+            "turbo_steps": graph.get("17", {}).get("inputs", {}).get("steps"),
+            "extra_loras": _extra_lora_specs(),
+            "production_env": _PRODUCTION_APPLIED,
             **({"identity_lora": HER_LORA, "identity_lora_strength": HER_LORA_STRENGTH}
                if "her_identity_lora" in graph else {}),
         }, indent=2), encoding="utf-8")
-        status(f"Take prepared; seed {seed}; {args.frames} native frames")
+        status(f"Take prepared; seed {seed}; {args.frames} native frames; "
+               f"sparse_start={W6A8_SPARSE_START_PERCENT}; attention={ATTENTION_LOADED}")
         w6a8 = getattr(take, "model", DEFAULT_MODEL) == W6A8_MODEL
         base = W6A8_URL if w6a8 else BASE_URL
         ensure_server(base)

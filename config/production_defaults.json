@@ -1,0 +1,41 @@
+{
+  "frame_count": 192,
+  "sparse_start_percent": 0.25,
+  "enhancer_lora": "MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors",
+  "enhancer_strength": 0.5,
+  "realism_slider_lora": "MMH3_Realism_Slider_V2_ref2va.safetensors",
+  "realism_slider_strength": 0.8,
+  "production_polish_enabled": true,
+  "turbo_steps": 8,
+  "turbo_4step_draft_only": true,
+  "full_20step": false,
+  "sage_attention": true,
+  "attention_backend_preference": [
+    "sageattention",
+    "comfy kitchen attention"
+  ],
+  "text_encoder": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+  "text_encoder_note": "Do NOT swap to Qwen4 or Heretic — dialogue gibberish / no H3 DiT trained on that space.",
+  "geiru": {
+    "keystone": true,
+    "late_lock": true,
+    "context_noise": true
+  },
+  "presets": {
+    "production_polish": {
+      "description": "Realism Slider V2 @ 0.8 + Epoch5 Enhancer @ 0.5",
+      "loras": [
+        {
+          "name": "MMH3_Realism_Slider_V2_ref2va.safetensors",
+          "strength": 0.8,
+          "role": "realism_slider_v2"
+        },
+        {
+          "name": "MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors",
+          "strength": 0.5,
+          "role": "epoch5_enhancer"
+        }
+      ]
+    }
+  }
+}

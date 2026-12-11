@@ -1,7 +1,9 @@
 # Large / private media — keep local only
 clips/
 input/
-models/
+models/**
+!models/loras/
+!models/loras/README.md
 identity-presets/
 Photo library/
 session/phone-uploads/

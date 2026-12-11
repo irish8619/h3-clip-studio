@@ -16,11 +16,15 @@ from tkinter import filedialog, messagebox, scrolledtext, simpledialog, ttk
 
 from geiru_references import ReferenceSet, SUBJECT_LABELS
 from geiru_models import HER_MODEL, MODEL_LABELS
+from geiru_production import apply_engine_env_defaults, default_frame_count
 
 ROOT = Path(__file__).resolve().parent
+# Match engine: fill GEIRU_* from config/production_defaults.json when unset.
+apply_engine_env_defaults()
 FRAME_CHOICES = (141, 192, 243, 277, 294, 345)
 FRAME_LABELS = {frames: f"{(frames - 17) / 24:.1f}s first shot · {(frames - 39) / 24:.1f}s each after"
                 for frames in FRAME_CHOICES}
+DEFAULT_FRAMES = default_frame_count() if default_frame_count() in FRAME_CHOICES else 192
 PHOTO_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 SOUND_MODES = {"Picture and sound": "generated", "Background only": "reduce_voices", "Silent": "silent"}
 # A failed queue shot is tried again. The list stays on that shot until its video is saved.
@@ -157,8 +161,8 @@ class GeiruApp:
         self.sound_source = None
         self.model_label = tk.StringVar(value=MODEL_LABELS["triprism_w6a8"])
         self.model_source = None
-        self.frames = tk.StringVar(value="141")
-        self.frame_label = tk.StringVar(value=FRAME_LABELS[141])
+        self.frames = tk.StringVar(value=str(DEFAULT_FRAMES))
+        self.frame_label = tk.StringVar(value=FRAME_LABELS[DEFAULT_FRAMES])
         self.duration_hint = tk.StringVar()
         self.result_label = tk.StringVar()
         self.status = tk.StringVar(value="Choose a photo, or a video you already made.")

@@ -9,6 +9,35 @@ Use the Video model menu to choose TriPRISM TurboFusion or FastH3 Omni before
 starting a shot or prompt queue. Every shot in a queue uses the selected
 model. Opening a saved timeline selects the model used for its last shot.
 
+Production defaults (config\production_defaults.json)
+
+Default shot length is 192 frames (replaces 141). Dense-first sparse stays
+at 0.25. Turbo sampling is 8 steps for production chains; 4-step is draft
+only; full 20-step stays off. SageAttention is preferred when ComfyUI
+exposes it; otherwise the engine falls back to Comfy Kitchen attention and
+logs which backend loaded. Geiru Keystone + Late Lock + Context Noise are
+unchanged. Per-run overrides still work via the UI and GEIRU_* env vars.
+
+Production polish
+
+Realism Slider V2 (ref2va) @ 0.8 is required for production chains, plus
+Epoch5 enhancer @ 0.5. Both are local .safetensors files in ComfyUI
+models\loras — not tracked in git. See models\loras\README.md. The named
+preset production_polish in config\production_defaults.json bundles both;
+set production_polish_enabled to false to disable. Env override:
+GEIRU_EXTRA_LORAS as a JSON list of {name, strength}.
+
+Text encoder stays the official Qwen3-VL quant (INT8 ConvRot or NVFP4).
+Qwen4 and Heretic encoders are disproven for this project (dialogue
+gibberish / no H3 DiT trained on that embedding space).
+
+Test in progress
+
+Side-by-side Geiru vs H3 Long Video (ooizj) comparison instructions live in
+test_workflows\h3_long_video_side_by_side.md. Same start still, same soft
+clips 1–10, 192 frames, dense-first 0.25, production polish, turbo 8.
+Compare clip 1 vs clip 10 for skin, lighting, feet/soles, and join artifacts.
+
 1. Choose photo, write the whole prompt, choose a shot length and click
    Generate first shot. The frame adapts to your photo.
    Open People & references to choose Just me, Just her, Both of us, or

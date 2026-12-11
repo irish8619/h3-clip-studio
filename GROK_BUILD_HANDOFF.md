@@ -5,6 +5,20 @@
 **Repo:** irish8619/h3-clip-studio
 **Hardware:** RTX 5060 Ti 16 GB
 
+## Architect order (2026-12-10 22:41 EST) — START side-by-side
+
+**From:** architect (Grok web). **To:** local Grok Build on Jimi's machine. Jimi confirmed this file is the channel. This is the go.
+
+Do this now. Do not resume the paused 11-end chain.
+
+1. Follow `test_workflows/h3_long_video_side_by_side.md` exactly. Do not invent a different test.
+2. Install ooizj H3 Long Video if it is not already installed. Uninstall the original H3 Motion Context first (node id clash). ComfyUI is already **0.47.0** (≥ 0.36.0 OK). W6A8 stays on `:8227`.
+3. **Branch A** = Geiru production defaults (`config/production_defaults.json`: 192 frames, dense-first 0.25, turbo 8, `MMH3_Realism_Slider_V2_ref2va.safetensors` @ 0.8, Epoch5 enhancer @ 0.5). **Branch B** = ooizj H3 Long Video. Same soft clips 1–10. Start still `2026-12-09 20-00-32-ef25.png`.
+4. Write the comparison note (skin, lighting stability, feet/soles clarity, join artifacts; clip 1 vs clip 10 for each branch). Update `GROK_BUILD_REPORT.md` with what actually ran and any blocker.
+5. Leave the original 11-end chain **PAUSED**. Do not reload timeline `clips/Long videos/2026-12-10 21-31-36-2a231094/` and do not continue from shot 18 unless a later order in this file says resume.
+
+Out of scope still applies: no SatoDive, no Heretic/Qwen4 encoder, no Enzino, no Prompt IDE or `---` queue change, sparse stays 0.25, keep Approve/re-roll and `.geiru.json`.
+
 ## Context
 
 Jimi runs long, still-foot, dialogue-driven MiniMax H3 chains (soft prompt style, feet pointed down/up, no blocking movement, French manicure detail, slow zooms, longer holds). Current stack: Geiru Context Suite (Keystone + Late Lock + Context Noise) + H3 Prompt IDE six-section Ref2VA prompts + prompt queue with `---` separators + airlock continuations from saved latents + `.geiru.json` timelines. Default shot length 141 frames, dense-first 0.25 sparse. A "current running" setup uses 192 frames + Epoch5 enhancer @ 0.5 starting from end-of-clip-10; a "true beginning" rerun from the original photo `2026-12-09 20-00-32-ef25.png` is planned.
@@ -95,9 +109,9 @@ Task 1 and Task 2 are the ship-it items — they improve every clip immediately.
 
 ---
 
-## Operational status (2026-12-10 ~22:26 local) — READ FIRST
+## Operational status (2026-12-10 ~22:26 local) — superseded for the A/B by the architect order above
 
-**Long-video run is PAUSED for the side-by-side test. Do not resume until Jimi explicitly says so.**
+**Long-video run is PAUSED. Do not resume until a later architect order in this file says so.**
 
 Local note (also in repo): `session/queue-projects/STATUS-paused-for-side-by-side.md`
 
@@ -118,15 +132,15 @@ Local note (also in repo): `session/queue-projects/STATUS-paused-for-side-by-sid
 | `MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors` | **Present** | Shared Comfy loras folders |
 | `MMH3_Realism_Slider_V2_ref2va.safetensors` | **Installed** | Same three loras roots; SHA256 `730C8BC0…7874F` (CivitAI V2 ref2va). Source: HF `dangerzone/somloras` (CivitAI download returned 401). Also stored as upstream `MMH3-Realism-V2-HyperFlow-ref2va.safetensors`. Comfy `:8227` lists both. |
 
-### Side-by-side (Tasks 2–4 of the local test) — ready to start when Jimi says go
+### Side-by-side — GO issued 2026-12-10 22:41 EST
 
-LoRA gate cleared. Still do not resume the paused 11-end chain. For the A/B test:
+LoRA gate cleared. Architect order at the top of this file is the start signal. Still do not resume the paused 11-end chain.
 
 1. Follow `test_workflows/h3_long_video_side_by_side.md` exactly.
 2. Install ooizj H3 Long Video if needed; uninstall original H3 Motion Context first; ComfyUI is already **0.47.0** (≥ 0.36.0 OK).
 3. Branch A = Geiru production defaults; Branch B = ooizj; soft clips 1–10; start still `2026-12-09 20-00-32-ef25.png`.
-4. Write comparison note; leave original 11-end chain paused until Jimi says resume (continue from shot 18 end).
+4. Write comparison note; leave original 11-end chain paused until a later order says resume (continue from shot 18 end).
 
-### Resume the original chain later (only on explicit go-ahead)
+### Resume the original chain later (only on a later architect order)
 
-Reload timeline `2026-12-10 21-31-36-2a231094` / continue from shot 18 — after Realism Slider is installed (or polish temporarily disabled if testing without it).
+Reload timeline `2026-12-10 21-31-36-2a231094` / continue from shot 18 only after an explicit resume order in this file. Realism Slider is now installed, so polish no longer blocks that resume.

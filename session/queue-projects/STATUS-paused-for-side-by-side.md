@@ -26,3 +26,11 @@ Long run remains **paused** until Jimi says resume. Side-by-side can proceed whe
 ## Resume later
 
 Reload timeline `2026-12-10 21-31-36-2a231094` / continue from shot 18 end only after explicit go-ahead **and** after Realism Slider is in place (or production polish disabled if testing without it).
+
+
+## Side-by-side STARTED 2026-12-10 22:46
+
+Architect order GO. 11-end chain remains paused at shot 18.
+
+- **Branch A queue:** `side-by-side-branch-a-geiru-1-10.json` — soft clips 1–10, 192f, W6A8, start still `2026-12-09 20-00-32-ef25.png`, production polish via engine defaults.
+- **Branch B:** ooizj cloned; run after Branch A finishes (same GPU / `:8227`). No original H3 Motion Context pack was present to disable.

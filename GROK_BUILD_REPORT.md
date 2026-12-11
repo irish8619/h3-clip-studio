@@ -117,3 +117,10 @@ Rough planning numbers for RTX **5060 Ti 16 GB** under new defaults (8-step, spa
 3. Confirm desktop opens with **192** selected (`Make a Long Video.cmd`).  
 4. Confirm Realism Slider file exists locally per `models/loras/README.md` (else polish will error).  
 5. Skim `test_workflows/h3_long_video_side_by_side.md` — Branch B install warning (Motion Context uninstall + Comfy 0.36+).
+
+## Side-by-side run (architect GO 2026-12-10 22:41)
+
+- **Branch A STARTED** ~22:46 local: queue session/queue-projects/side-by-side-branch-a-geiru-1-10.json, timeline folder clips/Long videos/2026-12-10 22-46-05-588d1690/, start still 2026-12-09 20-00-32-ef25.png, 192f, production defaults (polish LoRAs + sparse 0.25 + turbo 8 via engine). Soft prompts 1–10 from custom-dialogue-1-10.json.
+- **Branch B prep:** ooizj/ComfyUI-H3-Long-Video cloned to D:\AI\Geiru W6A8 Lab\custom_nodes\comfyui-h3-long-video. No separate H3 Motion Context pack was installed (nothing to uninstall). Pack is **not** on the live W6A8 whitelist yet — will whitelist + restart Comfy **after** Branch A finishes so Geiru sampling is not interrupted.
+- **11-end chain:** still paused at shot 18; not resumed.
+

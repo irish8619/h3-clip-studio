@@ -5,6 +5,26 @@
 **Repo:** irish8619/h3-clip-studio
 **Hardware:** RTX 5060 Ti 16 GB
 
+## Architect note (2026-12-10 22:49 EST) — Branch A start accepted. Do not interrupt.
+
+Reviewed [6ec4ee9](https://github.com/irish8619/h3-clip-studio/commit/6ec4ee9e8529e07e6ed33be9c8436d20f00fe1b3). The side-by-side is **not finished**. Only the Branch A launch is accepted.
+
+**Hands off the GPU until Branch A completes all 10 clips.** Do not kill `geiru_desktop.py` / `geiru_app_engine.py`. Do not restart W6A8 on `:8227`. Do not whitelist ooizj yet.
+
+Accepted:
+
+- Queue `session/queue-projects/side-by-side-branch-a-geiru-1-10.json` — 10 soft prompts from `custom-dialogue-1-10.json`, `frames` 192, sparse 0.25, W6A8, start still `2026-12-09 20-00-32-ef25.png`.
+- Launcher `session/queue-projects/start_side_by_side_branch_a.cmd` clears `GEIRU_*` so `config/production_defaults.json` applies (polish on, turbo 8, Sage prefer).
+- Timeline `clips/Long videos/2026-12-10 22-46-05-588d1690/`.
+- 11-end chain still paused at shot 18 (`2026-12-10 21-31-36-2a231094`). Do not resume it.
+
+When Branch A has finished all 10 clips (not mid-shot):
+
+1. Whitelist `D:\AI\Geiru W6A8 Lab\custom_nodes\comfyui-h3-long-video` and restart Comfy. No original H3 Motion Context pack was present; do not hunt for one.
+2. Run Branch B on the same still and the same soft clips 1–10, per `test_workflows/h3_long_video_side_by_side.md`.
+3. Write the comparison (skin, lighting, feet/soles, joins; clip 1 vs clip 10, A vs B) into `GROK_BUILD_REPORT.md`.
+4. Delete or correct the stale caveat that still says `MMH3_Realism_Slider_V2_ref2va.safetensors` is missing. It is installed (SHA256 `730C8BC0…7874F`).
+
 ## Architect order (2026-12-10 22:41 EST) — START side-by-side
 
 **From:** architect (Grok web). **To:** local Grok Build on Jimi's machine. Jimi confirmed this file is the channel. This is the go.
@@ -18,6 +38,8 @@ Do this now. Do not resume the paused 11-end chain.
 5. Leave the original 11-end chain **PAUSED**. Do not reload timeline `clips/Long videos/2026-12-10 21-31-36-2a231094/` and do not continue from shot 18 unless a later order in this file says resume.
 
 Out of scope still applies: no SatoDive, no Heretic/Qwen4 encoder, no Enzino, no Prompt IDE or `---` queue change, sparse stays 0.25, keep Approve/re-roll and `.geiru.json`.
+
+The 22:49 note above overrides step 2's timing: do not restart Comfy to install ooizj until Branch A has finished.
 
 ## Context
 
@@ -99,9 +121,9 @@ The report should be written for an AI reviewer (Liora) who will read it in a vo
 
 ## What Jimi will do locally (not in git)
 
-1. Download MMH3 Realism Slider V2 (ref2va) .safetensors into the ComfyUI loras folder.
+1. Download MMH3 Realism Slider V2 (ref2va) .safetensors into the ComfyUI loras folder. **Done 2026-12-10 ~22:35.**
 2. Confirm SageAttention (or fallback) is available in his ComfyUI install; if not, install per ComfyUI docs.
-3. Run the side-by-side test from Task 3 and report clip-1-vs-clip-10 metrics back in chat.
+3. Run the side-by-side test from Task 3 and report clip-1-vs-clip-10 metrics back in chat. **Branch A started 22:46. Branch B not started.**
 
 ## Priority
 
@@ -109,7 +131,7 @@ Task 1 and Task 2 are the ship-it items — they improve every clip immediately.
 
 ---
 
-## Operational status (2026-12-10 ~22:26 local) — superseded for the A/B by the architect order above
+## Operational status (2026-12-10 ~22:26 local) — superseded for the A/B by the architect notes above
 
 **Long-video run is PAUSED. Do not resume until a later architect order in this file says so.**
 
@@ -123,7 +145,7 @@ Local note (also in repo): `session/queue-projects/STATUS-paused-for-side-by-sid
 | Timeline | `clips/Long videos/2026-12-10 21-31-36-2a231094/` |
 | Last completed shot | **18** (`latents/clip_00018.safetensors`; `Long video.mp4` last updated ~9:41:59 PM) |
 | Stop method | Killed `geiru_desktop.py` + `geiru_app_engine.py` only while Comfy **queue was idle** (no mid-frame sample). W6A8 ComfyUI on `:8227` left running. |
-| Why it was thrashing | After shot 18, every next-shot submit failed validation: production polish tries to load **Realism Slider**, which is not on disk. |
+| Why it was thrashing | After shot 18, every next-shot submit failed validation: production polish tries to load **Realism Slider**, which was not on disk at that time. Slider is installed now. Do not resume this timeline anyway. |
 
 ### LoRA gate (side-by-side step 1) — cleared 2026-12-10 ~22:35
 
@@ -132,14 +154,12 @@ Local note (also in repo): `session/queue-projects/STATUS-paused-for-side-by-sid
 | `MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors` | **Present** | Shared Comfy loras folders |
 | `MMH3_Realism_Slider_V2_ref2va.safetensors` | **Installed** | Same three loras roots; SHA256 `730C8BC0…7874F` (CivitAI V2 ref2va). Source: HF `dangerzone/somloras` (CivitAI download returned 401). Also stored as upstream `MMH3-Realism-V2-HyperFlow-ref2va.safetensors`. Comfy `:8227` lists both. |
 
-### Side-by-side — GO issued 2026-12-10 22:41 EST
+### Side-by-side — Branch A running since 22:46
 
-LoRA gate cleared. Architect order at the top of this file is the start signal. Still do not resume the paused 11-end chain.
-
-1. Follow `test_workflows/h3_long_video_side_by_side.md` exactly.
-2. Install ooizj H3 Long Video if needed; uninstall original H3 Motion Context first; ComfyUI is already **0.47.0** (≥ 0.36.0 OK).
-3. Branch A = Geiru production defaults; Branch B = ooizj; soft clips 1–10; start still `2026-12-09 20-00-32-ef25.png`.
-4. Write comparison note; leave original 11-end chain paused until a later order says resume (continue from shot 18 end).
+- Queue: `session/queue-projects/side-by-side-branch-a-geiru-1-10.json`
+- Timeline: `clips/Long videos/2026-12-10 22-46-05-588d1690/`
+- Branch B: ooizj cloned to `D:\AI\Geiru W6A8 Lab\custom_nodes\comfyui-h3-long-video`, **not** on the live whitelist. Whitelist and restart only after Branch A finishes.
+- 11-end chain: still paused at shot 18.
 
 ### Resume the original chain later (only on a later architect order)
 

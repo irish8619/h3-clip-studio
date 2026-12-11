@@ -60,6 +60,20 @@ Update `Start here.txt` with:
 - A "Test in progress" section pointing at Task 3's side-by-side workflow and what to compare
 - A one-line note: text encoder stays Qwen3-VL; Qwen4 and Heretic encoders are disproven for this project (dialogue gibberish / no measurable gain on nudes)
 
+## Task 5 — Post-completion report back (required)
+
+When all tasks are done, Grok Build must produce a single report file at the repo root named `GROK_BUILD_REPORT.md` containing:
+
+- What was actually changed (file paths, diffs summary, config keys added)
+- What could not be completed and why (missing local files, unsupported ComfyUI version, etc.)
+- The exact production defaults that ended up in the config
+- Which attention speedup loaded (SageAttention vs fallback) and how it was detected
+- The side-by-side test workflow status: created or blocked, and any notes on Branch B sourcing
+- Render-time estimates per clip under the new defaults if computable
+- A short "review checklist" for Liora: the 3–5 things she should verify first when she opens the repo
+
+The report should be written for an AI reviewer (Liora) who will read it in a voice conversation and then inspect the repo. Be specific with paths and values, not vague summaries. If a task was skipped due to time-boxing, say so explicitly and state what remains.
+
 ## Out of scope (explicitly do NOT do)
 
 - Do not switch continuity to SatoDive, Phase-Locked AV, or ZenHG Latent-Relay. Geiru stays.
@@ -77,4 +91,4 @@ Update `Start here.txt` with:
 
 ## Priority
 
-Task 1 and Task 2 are the ship-it items — they improve every clip immediately. Task 3 is the experiment. Task 4 is documentation hygiene. If time-boxed, do 1 → 2 → 4 → 3.
+Task 1 and Task 2 are the ship-it items — they improve every clip immediately. Task 3 is the experiment. Task 4 is documentation hygiene. Task 5 (the report) is mandatory regardless of which tasks completed. If time-boxed, do 1 → 2 → 4 → 3 → 5.

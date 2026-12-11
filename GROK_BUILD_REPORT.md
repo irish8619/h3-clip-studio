@@ -46,7 +46,7 @@ Explicit env always wins over the JSON file.
 ## Live ops update (2026-12-10 ~22:26) — also in `GROK_BUILD_HANDOFF.md`
 
 - **11-end long run PAUSED** at completed **shot 18** (`clips/Long videos/2026-12-10 21-31-36-2a231094/`). Desktop/engine stopped with Comfy queue idle. **Do not resume until Jimi says so.** See `session/queue-projects/STATUS-paused-for-side-by-side.md`.
-- **Side-by-side not started.** Blocked: `MMH3_Realism_Slider_V2_ref2va.safetensors` **MISSING**. Epoch5 Enhancer **present** under shared Comfy loras paths. Comfy was rejecting every post-18 submit for that missing LoRA name.
+- **Side-by-side LoRA gate cleared (2026-12-10 ~22:35).** `MMH3_Realism_Slider_V2_ref2va.safetensors` installed (HF mirror of CivitAI V2 ref2va; SHA256 match). Epoch5 Enhancer already present. A/B test not auto-started; 11-end chain still paused at shot 18.
 - W6A8 ComfyUI version observed: **0.47.0** (meets ≥0.36.0 for ooizj).
 
 ## What could not be completed / caveats

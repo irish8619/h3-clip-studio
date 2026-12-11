@@ -14,16 +14,14 @@
 
 Stopped `geiru_desktop.py` + `geiru_app_engine.py` only. W6A8 ComfyUI on `:8227` left running. No interrupt of an in-progress sampler.
 
-## Blocker for side-by-side (step 1)
-
-Required LoRAs under Comfy’s loras list:
+## LoRA gate (step 1) — cleared 2026-12-10 ~22:35
 
 | File | Status |
 |------|--------|
-| `MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors` | **Present** (`D:\AI\Geiru W6A8 Lab\ComfyUI\models\loras\` and `C:\AI\ComfyUI-models\loras\`) |
-| `MMH3_Realism_Slider_V2_ref2va.safetensors` | **MISSING** — not in ComfyUI loras list; not found under D:\AI / shared model roots |
+| `MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors` | **Present** |
+| `MMH3_Realism_Slider_V2_ref2va.safetensors` | **Installed** — downloaded from Hugging Face `dangerzone/somloras` (CivitAI 401 without login). SHA256 `730C8BC08184297C70B8225865778828BC935F3E1FF8BD2D7A382C737AB7874F` matches CivitAI V2 ref2va. Placed in `C:\AI\ComfyUI-models\loras\`, `D:\AI\ComfyUI\models\loras\`, and `D:\AI\Geiru W6A8 Lab\ComfyUI\models\loras\` (also kept upstream name `MMH3-Realism-V2-HyperFlow-ref2va.safetensors`). Comfy `:8227` already lists both names. |
 
-Per instructions: **stopped here**. Side-by-side Branch A/B not started until Realism Slider is installed with that exact filename.
+Long run remains **paused** until Jimi says resume. Side-by-side can proceed when instructed.
 
 ## Resume later
 

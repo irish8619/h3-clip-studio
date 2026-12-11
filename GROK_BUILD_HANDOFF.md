@@ -111,18 +111,16 @@ Local note (also in repo): `session/queue-projects/STATUS-paused-for-side-by-sid
 | Stop method | Killed `geiru_desktop.py` + `geiru_app_engine.py` only while Comfy **queue was idle** (no mid-frame sample). W6A8 ComfyUI on `:8227` left running. |
 | Why it was thrashing | After shot 18, every next-shot submit failed validation: production polish tries to load **Realism Slider**, which is not on disk. |
 
-### LoRA gate (side-by-side step 1 — blocked)
+### LoRA gate (side-by-side step 1) — cleared 2026-12-10 ~22:35
 
-| File | Status | Paths checked / found |
-|------|--------|------------------------|
-| `MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors` | **Present** | `C:\AI\ComfyUI-models\loras\`, `D:\AI\ComfyUI\models\loras\`, `D:\AI\Geiru W6A8 Lab\ComfyUI\models\loras\` |
-| `MMH3_Realism_Slider_V2_ref2va.safetensors` | **MISSING** | Not in Comfy’s lora list; not found under shared model roots / D:\AI scan |
+| File | Status | Paths |
+|------|--------|--------|
+| `MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors` | **Present** | Shared Comfy loras folders |
+| `MMH3_Realism_Slider_V2_ref2va.safetensors` | **Installed** | Same three loras roots; SHA256 `730C8BC0…7874F` (CivitAI V2 ref2va). Source: HF `dangerzone/somloras` (CivitAI download returned 401). Also stored as upstream `MMH3-Realism-V2-HyperFlow-ref2va.safetensors`. Comfy `:8227` lists both. |
 
-**Do not start Branch A/B until Realism Slider is installed with that exact filename** into a folder Comfy already indexes (same places as Enhancer above).
+### Side-by-side (Tasks 2–4 of the local test) — ready to start when Jimi says go
 
-### Side-by-side (Tasks 2–4 of the local test) — not started
-
-Blocked on missing Realism Slider. When unblocked:
+LoRA gate cleared. Still do not resume the paused 11-end chain. For the A/B test:
 
 1. Follow `test_workflows/h3_long_video_side_by_side.md` exactly.
 2. Install ooizj H3 Long Video if needed; uninstall original H3 Motion Context first; ComfyUI is already **0.47.0** (≥ 0.36.0 OK).

@@ -43,10 +43,16 @@
 
 Explicit env always wins over the JSON file.
 
+## Live ops update (2026-12-10 ~22:26) — also in `GROK_BUILD_HANDOFF.md`
+
+- **11-end long run PAUSED** at completed **shot 18** (`clips/Long videos/2026-12-10 21-31-36-2a231094/`). Desktop/engine stopped with Comfy queue idle. **Do not resume until Jimi says so.** See `session/queue-projects/STATUS-paused-for-side-by-side.md`.
+- **Side-by-side not started.** Blocked: `MMH3_Realism_Slider_V2_ref2va.safetensors` **MISSING**. Epoch5 Enhancer **present** under shared Comfy loras paths. Comfy was rejecting every post-18 submit for that missing LoRA name.
+- W6A8 ComfyUI version observed: **0.47.0** (meets ≥0.36.0 for ooizj).
+
 ## What could not be completed / caveats
 
 1. **Branch B API JSON** — Not authored. Pack must be installed locally (`https://github.com/ooizj/ComfyUI-H3-Long-Video`). Instructions are in `test_workflows/h3_long_video_side_by_side.md`. Requires ComfyUI **≥ 0.36.0**; uninstall original H3 Motion Context first (node id clash).
-2. **Realism Slider / Enhancer weights** — Not in git (by design). Jimi must place `.safetensors` in ComfyUI `models/loras`. Missing files will fail at LoRA load time.
+2. **Realism Slider / Enhancer weights** — Not in git (by design). Jimi must place `.safetensors` in ComfyUI `models/loras`. **As of 2026-12-10:** Enhancer is on disk; **Realism Slider V2 ref2va is still missing** and blocks production polish + the side-by-side gate.
 3. **SageAttention detection** — Resolved at **render** time by probing live Comfy `/object_info/ModelAttentionBackend`. This report cannot assert which backend loads on Jimi’s box until a W6A8 shot runs; engine STATUS lines and `engine-settings.json` → `attention_backend` record the choice.
 4. **Desktop one-click polish toggle UI** — No existing LoRA preset UI. Toggle is via `production_polish_enabled` / `GEIRU_EXTRA_LORAS`, not a new button.
 5. **Out of scope honored** — Geiru continuity unchanged; no Qwen4/Heretic; no Enzino; Prompt IDE / `---` queue / sparse **0.25** / Approve·reroll / `.geiru.json` left alone.

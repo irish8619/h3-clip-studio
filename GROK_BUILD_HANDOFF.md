@@ -92,3 +92,43 @@ The report should be written for an AI reviewer (Liora) who will read it in a vo
 ## Priority
 
 Task 1 and Task 2 are the ship-it items — they improve every clip immediately. Task 3 is the experiment. Task 4 is documentation hygiene. Task 5 (the report) is mandatory regardless of which tasks completed. If time-boxed, do 1 → 2 → 4 → 3 → 5.
+
+---
+
+## Operational status (2026-12-10 ~22:26 local) — READ FIRST
+
+**Long-video run is PAUSED for the side-by-side test. Do not resume until Jimi explicitly says so.**
+
+Local note (also in repo): `session/queue-projects/STATUS-paused-for-side-by-side.md`
+
+### What was stopped
+
+| Item | Detail |
+|------|--------|
+| Queue | `session/queue-projects/custom-dialogue-11-end.json` |
+| Timeline | `clips/Long videos/2026-12-10 21-31-36-2a231094/` |
+| Last completed shot | **18** (`latents/clip_00018.safetensors`; `Long video.mp4` last updated ~9:41:59 PM) |
+| Stop method | Killed `geiru_desktop.py` + `geiru_app_engine.py` only while Comfy **queue was idle** (no mid-frame sample). W6A8 ComfyUI on `:8227` left running. |
+| Why it was thrashing | After shot 18, every next-shot submit failed validation: production polish tries to load **Realism Slider**, which is not on disk. |
+
+### LoRA gate (side-by-side step 1 — blocked)
+
+| File | Status | Paths checked / found |
+|------|--------|------------------------|
+| `MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_5.safetensors` | **Present** | `C:\AI\ComfyUI-models\loras\`, `D:\AI\ComfyUI\models\loras\`, `D:\AI\Geiru W6A8 Lab\ComfyUI\models\loras\` |
+| `MMH3_Realism_Slider_V2_ref2va.safetensors` | **MISSING** | Not in Comfy’s lora list; not found under shared model roots / D:\AI scan |
+
+**Do not start Branch A/B until Realism Slider is installed with that exact filename** into a folder Comfy already indexes (same places as Enhancer above).
+
+### Side-by-side (Tasks 2–4 of the local test) — not started
+
+Blocked on missing Realism Slider. When unblocked:
+
+1. Follow `test_workflows/h3_long_video_side_by_side.md` exactly.
+2. Install ooizj H3 Long Video if needed; uninstall original H3 Motion Context first; ComfyUI is already **0.47.0** (≥ 0.36.0 OK).
+3. Branch A = Geiru production defaults; Branch B = ooizj; soft clips 1–10; start still `2026-12-09 20-00-32-ef25.png`.
+4. Write comparison note; leave original 11-end chain paused until Jimi says resume (continue from shot 18 end).
+
+### Resume the original chain later (only on explicit go-ahead)
+
+Reload timeline `2026-12-10 21-31-36-2a231094` / continue from shot 18 — after Realism Slider is installed (or polish temporarily disabled if testing without it).
